@@ -1,0 +1,19 @@
+id_tecnico,nome,equipe,status,produtividade_score
+1,Rafael Nunes,Infra,ATIVO,56.08
+2,Yara Alves,NOC,ATIVO,21.92
+3,Juliana Santos,Suporte,ATIVO,18.07
+4,Ana Beatriz Ribeiro,Instalação,ATIVO,26.97
+5,Marcia Lima,NOC,ATIVO,46.35
+6,Felipe Oliveira,NOC,ATIVO,40.23
+7,Olivia Carvalho,Infra,ATIVO,14.66
+8,Juliana Machado,Suporte,ATIVO,77.82
+9,Tatiana Costa,Suporte,ATIVO,19.82
+10,Diego Vieira,Infra,ATIVO,75.02
+11,Aline Nascimento,NOC,ATIVO,71.04
+12,Gabriela Carvalho,Suporte,ATIVO,31.33
+13,Amanda Sousa,NOC,ATIVO,27.54
+14,Maria Fernanda Gomes,NOC,ATIVO,16.59
+15,Ana Beatriz Cardoso,Suporte,ATIVO,20.12
+16,Marcia Nascimento,Infra,ATIVO,94.23
+17,Yara Fernandes,NOC,ATIVO,60.62
+18,Natalia Martins,Suporte,ATIVO,11.55

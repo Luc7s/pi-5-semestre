@@ -1,0 +1,221 @@
+id_endereco,cep,rua,numero,bairro,cidade,estado,complemento
+1,94969920,Avenida Paulista,2888,Vila Nova,Salvador,BA,Conj. 22
+2,46294788,Rua Senador Dantas,1151,Parque Industrial,Recife,PE,Apto 34
+3,22563826,Rua Amazonas,3076,Jardim América,Natal,RN,Bloco A
+4,95800238,Avenida das Américas,1360,Vila Nova,João Pessoa,PB,Apto 101
+5,24318745,Avenida Atlântica,1105,Boa Viagem,Fortaleza,CE,Sala 5
+6,97601217,Rua das Flores,4209,Centro,Recife,PE,Sala 5
+7,13721062,Rua 7 de Setembro,2076,Pinheiros,João Pessoa,PB,Apto 34
+8,60570648,Avenida Brasil,4054,Funcionários,Maceió,AL,Apto 34
+9,34767853,Avenida Rio Branco,523,Vila Nova,João Pessoa,PB,Conj. 22
+10,30161251,Rua Goiás,4232,Pituba,Natal,RN,Bloco A
+11,66491970,Avenida Atlântica,317,Santa Efigênia,João Pessoa,PB,Conj. 22
+12,13414067,Rua Professor Lima,2431,Boa Viagem,Natal,RN,Apto 101
+13,37049307,Rua Coronel Fausto,4131,Boa Viagem,Fortaleza,CE,Bloco A
+14,84675090,Avenida Getúlio Vargas,4405,Vila Nova,João Pessoa,PB,Sala 5
+15,30884023,Avenida Paulista,2788,Copacabana,Maceió,AL,Bloco A
+16,41529565,Rua 15 de Novembro,3803,Copacabana,Maceió,AL,
+17,44361307,Avenida das Américas,2738,Barra da Tijuca,João Pessoa,PB,Apto 34
+18,52993224,Rua Paraná,3220,Lourdes,João Pessoa,PB,
+19,12768901,Rua 7 de Setembro,2100,Copacabana,Recife,PE,
+20,62347389,Rua Goiás,344,Barra da Tijuca,Natal,RN,Apto 34
+21,79748402,Rua Amazonas,3300,Meireles,Salvador,BA,Apto 12
+22,99514676,Avenida Getúlio Vargas,2266,Funcionários,Recife,PE,Bloco A
+23,33530703,Avenida JK,2791,Lourdes,Maceió,AL,Apto 34
+24,67142546,Rua 7 de Setembro,165,Jardim América,João Pessoa,PB,Casa
+25,54146083,Rua Tiradentes,4553,Lourdes,Natal,RN,Casa
+26,20116604,Rua Coronel Fausto,2547,Barra da Tijuca,Natal,RN,Apto 34
+27,72444212,Rua Coronel Fausto,4160,Alto da Boa Vista,Natal,RN,Apto 34
+28,80009424,Avenida das Américas,92,Parque Industrial,Maceió,AL,Conj. 22
+29,25321413,Rua Santos Dumont,3718,Aldeota,Recife,PE,Apto 101
+30,10734482,Rua 7 de Setembro,989,Copacabana,Salvador,BA,Conj. 22
+31,20488658,Rua Tiradentes,3207,Meireles,Recife,PE,
+32,99502774,Rua Paraná,2048,Pituba,João Pessoa,PB,Conj. 22
+33,96498092,Rua 7 de Setembro,182,Vila Nova,Salvador,BA,Apto 12
+34,29044100,Rua Santos Dumont,4842,Alto da Boa Vista,Salvador,BA,Casa
+35,23077153,Rua 7 de Setembro,2273,Copacabana,Recife,PE,Sala 5
+36,89728376,Avenida JK,1523,Pinheiros,Natal,RN,Bloco A
+37,61356168,Avenida Paulista,3629,Boa Viagem,Natal,RN,Bloco A
+38,58093458,Rua Goiás,2654,Barra da Tijuca,João Pessoa,PB,Bloco A
+39,31056673,Rua Goiás,4210,Aldeota,Natal,RN,Bloco A
+40,87209962,Rua Minas Gerais,299,Aldeota,Natal,RN,Sala 5
+41,81606756,Rua Tiradentes,1052,Savassi,João Pessoa,PB,Apto 101
+42,73913594,Avenida Paulista,4163,Pinheiros,Fortaleza,CE,
+43,74342696,Rua Santos Dumont,3467,Alto da Boa Vista,Salvador,BA,Sala 5
+44,19240830,Rua Amazonas,4967,Funcionários,Fortaleza,CE,
+45,57160813,Rua Goiás,2345,Boa Viagem,Recife,PE,Apto 12
+46,91357047,Avenida Getúlio Vargas,4189,Serra,Recife,PE,Apto 12
+47,33292868,Avenida Rio Branco,3770,Copacabana,Salvador,BA,Casa
+48,52364993,Rua Tiradentes,424,Pituba,Fortaleza,CE,Sala 5
+49,30107307,Rua Paraná,1490,Jardim América,Salvador,BA,
+50,68272472,Avenida Brasil,2697,Casa Forte,João Pessoa,PB,Conj. 22
+51,11491517,Avenida Rio Branco,622,Parque Industrial,Fortaleza,CE,
+52,76141464,Rua Paraná,2176,Vila Nova,Maceió,AL,Apto 12
+53,37510674,Avenida JK,4583,Pituba,Fortaleza,CE,Apto 34
+54,77304152,Rua Senador Dantas,4859,Serra,Natal,RN,Casa
+55,42784042,Avenida Atlântica,1756,Aldeota,Salvador,BA,Apto 101
+56,91971771,Avenida das Américas,2745,Aldeota,João Pessoa,PB,
+57,72938996,Rua Amazonas,472,Barra da Tijuca,Natal,RN,Bloco A
+58,81185072,Rua Paraná,2323,Centro,Natal,RN,Bloco A
+59,11022950,Rua 7 de Setembro,4606,Savassi,Natal,RN,Apto 12
+60,54658475,Avenida Paulista,4723,Copacabana,João Pessoa,PB,Apto 101
+61,81820710,Rua Professor Lima,4021,Pinheiros,João Pessoa,PB,Casa
+62,49830057,Rua Professor Lima,3868,Centro,João Pessoa,PB,Bloco A
+63,98297460,Rua Amazonas,4987,Vila Nova,Salvador,BA,Sala 5
+64,17308426,Rua 15 de Novembro,2188,Parque Industrial,Salvador,BA,Sala 5
+65,69833769,Rua 7 de Setembro,4341,Moema,Fortaleza,CE,Bloco A
+66,12542218,Rua das Flores,726,Santa Efigênia,Recife,PE,Sala 5
+67,28587362,Rua Minas Gerais,4326,Boa Viagem,Maceió,AL,Apto 34
+68,71057671,Avenida Rio Branco,931,Serra,Natal,RN,Sala 5
+69,32978815,Rua Santos Dumont,4298,Pituba,Salvador,BA,Apto 12
+70,34935738,Rua Goiás,3864,Jardim América,Fortaleza,CE,
+71,78189204,Avenida Atlântica,4486,Casa Forte,Natal,RN,Sala 5
+72,91482756,Avenida Paulista,2191,Meireles,Salvador,BA,Apto 12
+73,50179998,Rua Coronel Fausto,897,Lourdes,João Pessoa,PB,Apto 12
+74,43174162,Avenida das Américas,2051,Alto da Boa Vista,Fortaleza,CE,Bloco A
+75,19897777,Rua Boa Viagem,2369,Boa Viagem,Natal,RN,Casa
+76,33455662,Rua Coronel Fausto,4412,Aldeota,Maceió,AL,Casa
+77,81162865,Avenida Brasil,3019,Boa Viagem,Maceió,AL,Sala 5
+78,95796843,Rua Paraná,1829,Savassi,Maceió,AL,Apto 101
+79,74711475,Avenida das Américas,5,Centro,Salvador,BA,Sala 5
+80,60476875,Avenida Paulista,3461,Boa Viagem,Maceió,AL,Bloco A
+81,15102494,Avenida Rio Branco,1482,Serra,Salvador,BA,Casa
+82,36748098,Avenida das Américas,1276,Moema,Natal,RN,Bloco A
+83,88057034,Rua Professor Lima,4898,Santa Efigênia,João Pessoa,PB,Apto 34
+84,52013867,Avenida das Américas,3780,Parque Industrial,Recife,PE,Casa
+85,31694045,Rua Goiás,3964,Boa Viagem,Recife,PE,Conj. 22
+86,78739742,Avenida Paulista,2564,Boa Viagem,João Pessoa,PB,Sala 5
+87,66869474,Avenida Rio Branco,4062,Boa Viagem,Salvador,BA,Sala 5
+88,98316706,Rua Amazonas,2720,Centro,Recife,PE,Apto 12
+89,53934843,Rua Goiás,1960,Savassi,Recife,PE,Apto 34
+90,94454659,Avenida Getúlio Vargas,2657,Casa Forte,Salvador,BA,Conj. 22
+91,37789439,Rua 15 de Novembro,3070,Parque Industrial,Maceió,AL,
+92,46101886,Rua Senador Dantas,613,Serra,Salvador,BA,Apto 101
+93,91344084,Rua Minas Gerais,788,Aldeota,Natal,RN,Apto 34
+94,71710145,Avenida Paulista,830,Copacabana,Recife,PE,Bloco A
+95,41446053,Rua 15 de Novembro,4514,Barra da Tijuca,Natal,RN,Sala 5
+96,67948943,Avenida Paulista,463,Moema,Fortaleza,CE,Apto 12
+97,32876374,Rua Tiradentes,873,Moema,Maceió,AL,Sala 5
+98,67173631,Rua das Flores,1274,Boa Viagem,Recife,PE,Apto 12
+99,97884933,Rua Goiás,1406,Casa Forte,João Pessoa,PB,Casa
+100,23174055,Avenida das Américas,4621,Boa Viagem,Recife,PE,Apto 101
+101,52416782,Rua Amazonas,803,Serra,Fortaleza,CE,Bloco A
+102,55820051,Rua Paraná,1514,Serra,Fortaleza,CE,Apto 101
+103,86650457,Avenida Brasil,3891,Alto da Boa Vista,João Pessoa,PB,
+104,65315481,Rua 15 de Novembro,406,Lourdes,Recife,PE,Apto 34
+105,14261948,Rua Senador Dantas,1420,Copacabana,Salvador,BA,Bloco A
+106,85709949,Rua Tiradentes,4099,Vila Nova,Recife,PE,Apto 101
+107,91688360,Avenida Rio Branco,3423,Pituba,Salvador,BA,Conj. 22
+108,76779384,Rua 15 de Novembro,3550,Lourdes,João Pessoa,PB,Conj. 22
+109,34428020,Rua Paraná,4863,Meireles,Maceió,AL,Casa
+110,62818217,Rua Senador Dantas,4506,Pinheiros,João Pessoa,PB,Apto 12
+111,81606797,Avenida das Américas,3951,Centro,João Pessoa,PB,Casa
+112,19053461,Avenida Brasil,4125,Copacabana,Maceió,AL,
+113,15757852,Rua Tiradentes,4083,Centro,Fortaleza,CE,Casa
+114,13383180,Avenida Atlântica,1321,Santa Efigênia,Maceió,AL,Casa
+115,95202630,Avenida JK,2374,Moema,Natal,RN,Apto 12
+116,53795630,Rua Coronel Fausto,3189,Savassi,Recife,PE,Sala 5
+117,61103055,Avenida Brasil,3854,Funcionários,Recife,PE,Bloco A
+118,39505900,Rua Coronel Fausto,817,Boa Viagem,Salvador,BA,Apto 101
+119,91622623,Rua Tiradentes,4582,Jardim América,Recife,PE,Casa
+120,37077335,Rua 15 de Novembro,758,Meireles,Fortaleza,CE,Sala 5
+121,55798946,Avenida Atlântica,322,Meireles,Fortaleza,CE,Apto 34
+122,24234530,Rua Professor Lima,3656,Alto da Boa Vista,Recife,PE,Conj. 22
+123,57852711,Rua 15 de Novembro,4258,Lourdes,Recife,PE,Apto 34
+124,27124776,Rua Goiás,1672,Copacabana,Natal,RN,Apto 34
+125,14922821,Avenida Atlântica,1435,Casa Forte,Maceió,AL,Apto 12
+126,12962884,Avenida Brasil,2437,Funcionários,Recife,PE,Apto 12
+127,87880429,Rua 15 de Novembro,3078,Jardim América,Salvador,BA,Bloco A
+128,27003543,Avenida Paulista,2896,Funcionários,João Pessoa,PB,
+129,36117217,Rua Boa Viagem,70,Copacabana,Recife,PE,
+130,51732455,Avenida das Américas,4359,Parque Industrial,Recife,PE,Bloco A
+131,13366333,Rua Santos Dumont,1234,Alto da Boa Vista,Maceió,AL,Sala 5
+132,25781591,Avenida Brasil,3452,Pituba,Natal,RN,Apto 34
+133,67382460,Avenida Paulista,1883,Barra da Tijuca,Natal,RN,Bloco A
+134,43616482,Rua Professor Lima,266,Funcionários,Natal,RN,Casa
+135,53449478,Avenida Atlântica,4368,Moema,Salvador,BA,
+136,46341581,Avenida Paulista,737,Casa Forte,Recife,PE,Apto 34
+137,27388555,Avenida Paulista,2644,Barra da Tijuca,Salvador,BA,Sala 5
+138,68640683,Avenida Paulista,316,Centro,Salvador,BA,Casa
+139,67980928,Avenida Brasil,4006,Barra da Tijuca,Maceió,AL,Sala 5
+140,38696870,Rua Santos Dumont,3124,Parque Industrial,Fortaleza,CE,Apto 12
+141,94572042,Rua 7 de Setembro,2755,Alto da Boa Vista,Salvador,BA,Apto 101
+142,82783585,Rua 15 de Novembro,3869,Funcionários,Recife,PE,Apto 12
+143,72097837,Avenida Atlântica,2966,Casa Forte,Natal,RN,Sala 5
+144,38088447,Avenida Brasil,500,Aldeota,João Pessoa,PB,Apto 34
+145,20083306,Avenida Atlântica,4369,Boa Viagem,Maceió,AL,Apto 12
+146,12896071,Avenida JK,156,Boa Viagem,Maceió,AL,Apto 12
+147,34626683,Rua Professor Lima,1368,Aldeota,Maceió,AL,Apto 12
+148,72085632,Avenida Rio Branco,3828,Copacabana,Fortaleza,CE,Conj. 22
+149,91391022,Rua Professor Lima,4250,Funcionários,João Pessoa,PB,Apto 101
+150,85267963,Avenida Rio Branco,4569,Moema,Fortaleza,CE,Bloco A
+151,41098217,Rua 7 de Setembro,3973,Centro,Natal,RN,Apto 12
+152,22357578,Rua Professor Lima,1884,Serra,Fortaleza,CE,Conj. 22
+153,71852294,Rua Paraná,2460,Alto da Boa Vista,Salvador,BA,Conj. 22
+154,72581625,Rua Boa Viagem,1180,Boa Viagem,Maceió,AL,Conj. 22
+155,33418088,Avenida Rio Branco,2665,Lourdes,Natal,RN,Casa
+156,92647755,Rua 7 de Setembro,305,Funcionários,Salvador,BA,Apto 34
+157,34389083,Avenida Brasil,4054,Serra,Maceió,AL,Sala 5
+158,52165200,Rua 7 de Setembro,359,Alto da Boa Vista,Recife,PE,Bloco A
+159,55092220,Avenida Rio Branco,4020,Vila Nova,João Pessoa,PB,
+160,33180400,Rua Tiradentes,830,Santa Efigênia,Fortaleza,CE,
+161,97894552,Avenida Paulista,4985,Parque Industrial,Fortaleza,CE,Apto 101
+162,48634064,Rua Minas Gerais,3911,Vila Nova,João Pessoa,PB,Apto 34
+163,64787195,Rua Paraná,102,Vila Nova,Salvador,BA,Apto 101
+164,89029882,Rua Amazonas,417,Copacabana,Fortaleza,CE,Apto 12
+165,65505895,Rua Senador Dantas,3607,Savassi,Fortaleza,CE,Bloco A
+166,59203731,Avenida JK,3263,Copacabana,Salvador,BA,Conj. 22
+167,41526743,Avenida Atlântica,4397,Pituba,João Pessoa,PB,Bloco A
+168,61734649,Rua das Flores,200,Moema,Recife,PE,Apto 12
+169,53433453,Avenida Brasil,4185,Moema,Recife,PE,Bloco A
+170,87481217,Rua Professor Lima,1542,Funcionários,Maceió,AL,Bloco A
+171,88539863,Avenida das Américas,1512,Moema,Recife,PE,Bloco A
+172,33585986,Avenida Rio Branco,410,Vila Nova,Natal,RN,Apto 12
+173,39663258,Rua Professor Lima,2947,Pinheiros,Natal,RN,Sala 5
+174,33336172,Avenida Brasil,2801,Copacabana,João Pessoa,PB,Apto 34
+175,97262638,Avenida Getúlio Vargas,1503,Funcionários,Maceió,AL,Apto 34
+176,98474777,Rua 15 de Novembro,3829,Funcionários,João Pessoa,PB,Sala 5
+177,20199915,Rua Paraná,4212,Jardim América,Recife,PE,Apto 12
+178,91884733,Rua Paraná,4801,Pinheiros,João Pessoa,PB,Apto 101
+179,79588647,Avenida JK,4238,Alto da Boa Vista,Natal,RN,Apto 12
+180,89534355,Rua das Flores,4105,Jardim América,Recife,PE,Apto 34
+181,13432850,Rua Professor Lima,3884,Jardim América,Maceió,AL,Bloco A
+182,48623889,Avenida Paulista,3913,Copacabana,Maceió,AL,Apto 34
+183,96158007,Rua Santos Dumont,568,Jardim América,Recife,PE,Apto 12
+184,16176576,Avenida JK,3634,Aldeota,João Pessoa,PB,
+185,52328890,Rua Amazonas,1999,Savassi,Salvador,BA,Conj. 22
+186,15634310,Rua Amazonas,1911,Parque Industrial,Natal,RN,
+187,88727413,Rua Professor Lima,1046,Savassi,Recife,PE,Apto 12
+188,82849828,Rua Amazonas,2400,Centro,João Pessoa,PB,Apto 101
+189,81027877,Rua Paraná,3630,Centro,Recife,PE,Apto 34
+190,21604772,Rua Tiradentes,4003,Moema,Fortaleza,CE,
+191,25502640,Avenida Getúlio Vargas,1944,Serra,Fortaleza,CE,
+192,20499397,Avenida Brasil,4381,Pituba,Salvador,BA,
+193,78049374,Avenida Atlântica,4363,Serra,Recife,PE,Conj. 22
+194,36468301,Rua Coronel Fausto,895,Pituba,João Pessoa,PB,Conj. 22
+195,24763647,Avenida Paulista,4441,Pituba,Fortaleza,CE,Casa
+196,63733251,Rua Goiás,4372,Moema,Maceió,AL,Bloco A
+197,27129929,Rua Coronel Fausto,2805,Aldeota,Recife,PE,Bloco A
+198,37760043,Rua Senador Dantas,1196,Pituba,Recife,PE,Casa
+199,16641967,Rua Amazonas,2056,Santa Efigênia,João Pessoa,PB,Bloco A
+200,96855667,Avenida Brasil,809,Santa Efigênia,Natal,RN,Apto 34
+201,18129227,Avenida Getúlio Vargas,655,Aldeota,Natal,RN,
+202,59241368,Rua Paraná,1390,Casa Forte,Natal,RN,Conj. 22
+203,79101068,Rua Coronel Fausto,240,Santa Efigênia,Fortaleza,CE,
+204,31744114,Rua Boa Viagem,1873,Jardim América,Recife,PE,Apto 34
+205,51546610,Rua Boa Viagem,3256,Aldeota,Maceió,AL,Apto 101
+206,32559057,Rua das Flores,993,Copacabana,Maceió,AL,Sala 5
+207,27392958,Avenida Atlântica,1718,Jardim América,Salvador,BA,Casa
+208,88413402,Avenida Getúlio Vargas,631,Pinheiros,Salvador,BA,Apto 12
+209,72129633,Avenida Brasil,380,Boa Viagem,Natal,RN,Apto 12
+210,24513791,Rua Tiradentes,1958,Moema,Recife,PE,Casa
+211,48128787,Avenida Brasil,4102,Pituba,Natal,RN,
+212,19016667,Avenida Paulista,3526,Serra,João Pessoa,PB,Apto 101
+213,74252696,Rua Santos Dumont,3474,Boa Viagem,Fortaleza,CE,Bloco A
+214,73558857,Rua Minas Gerais,2793,Savassi,Salvador,BA,Bloco A
+215,57390124,Avenida das Américas,4482,Santa Efigênia,Maceió,AL,Apto 34
+216,31649965,Rua Goiás,1055,Moema,Recife,PE,Conj. 22
+217,42934962,Rua 7 de Setembro,551,Lourdes,Recife,PE,
+218,89437350,Rua 7 de Setembro,4401,Savassi,Fortaleza,CE,Apto 101
+219,63561139,Rua Coronel Fausto,3039,Serra,Maceió,AL,Apto 12
+220,80924810,Rua Santos Dumont,4624,Alto da Boa Vista,Natal,RN,Apto 12

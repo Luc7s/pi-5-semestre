@@ -1,0 +1,351 @@
+id_endereco,cep,rua,numero,bairro,cidade,estado,complemento
+1,35038527,Avenida Rio Branco,702,Serra,Osasco,SP,Apto 12
+2,67576912,Rua Santos Dumont,2075,Parque Industrial,Santos,SP,Apto 101
+3,40432800,Rua Amazonas,3361,Pinheiros,Campinas,SP,Sala 5
+4,38103817,Avenida JK,559,Parque Industrial,Guarulhos,SP,Apto 12
+5,64775650,Avenida Paulista,4333,Savassi,Campinas,SP,Apto 101
+6,71189261,Rua Professor Lima,976,Savassi,São Paulo,SP,Conj. 22
+7,73072293,Avenida Getúlio Vargas,4300,Boa Viagem,Osasco,SP,Casa
+8,74792613,Avenida JK,2302,Aldeota,São Bernardo do Campo,SP,Apto 12
+9,59169422,Rua 15 de Novembro,4112,Parque Industrial,Guarulhos,SP,
+10,89520282,Rua 15 de Novembro,4199,Jardim América,Guarulhos,SP,Apto 34
+11,15808522,Avenida Getúlio Vargas,119,Pinheiros,São Bernardo do Campo,SP,Sala 5
+12,87327679,Avenida Rio Branco,67,Vila Nova,Osasco,SP,
+13,10833743,Avenida das Américas,885,Moema,Campinas,SP,Bloco A
+14,26538441,Avenida Getúlio Vargas,3491,Santa Efigênia,São Paulo,SP,Casa
+15,10609642,Avenida Getúlio Vargas,118,Pituba,São Paulo,SP,Casa
+16,72050427,Avenida Rio Branco,3232,Centro,Campinas,SP,Sala 5
+17,85305680,Avenida Getúlio Vargas,2148,Vila Nova,Campinas,SP,Conj. 22
+18,87200235,Rua 15 de Novembro,3046,Casa Forte,São Bernardo do Campo,SP,Conj. 22
+19,68001441,Rua Professor Lima,2923,Casa Forte,Osasco,SP,
+20,28393326,Rua Coronel Fausto,1480,Serra,Guarulhos,SP,Bloco A
+21,52531471,Rua Amazonas,3346,Savassi,Guarulhos,SP,Conj. 22
+22,75705297,Avenida Paulista,4822,Serra,Campinas,SP,Sala 5
+23,21995275,Avenida Getúlio Vargas,4869,Vila Nova,Osasco,SP,Casa
+24,84177635,Rua Paraná,162,Alto da Boa Vista,Guarulhos,SP,Conj. 22
+25,48745376,Rua Boa Viagem,1263,Alto da Boa Vista,Campinas,SP,
+26,93254765,Avenida Getúlio Vargas,1056,Funcionários,Campinas,SP,Sala 5
+27,30573629,Rua Santos Dumont,4563,Lourdes,Campinas,SP,Apto 34
+28,45821222,Rua das Flores,3336,Pinheiros,Guarulhos,SP,Sala 5
+29,38035481,Rua Senador Dantas,970,Meireles,São Bernardo do Campo,SP,Conj. 22
+30,85131807,Avenida JK,1354,Meireles,Osasco,SP,Sala 5
+31,66266368,Rua Senador Dantas,2183,Vila Nova,Guarulhos,SP,Apto 34
+32,93859752,Rua Minas Gerais,2644,Santa Efigênia,São Bernardo do Campo,SP,Casa
+33,62002851,Rua Amazonas,3295,Parque Industrial,São Paulo,SP,Apto 34
+34,93380892,Rua 15 de Novembro,4176,Lourdes,São Paulo,SP,Sala 5
+35,23836175,Avenida Getúlio Vargas,4675,Meireles,São Bernardo do Campo,SP,Casa
+36,44878480,Avenida das Américas,2337,Pinheiros,Osasco,SP,
+37,76528558,Rua Tiradentes,1633,Vila Nova,Campinas,SP,Apto 12
+38,53374428,Rua 15 de Novembro,340,Parque Industrial,São Paulo,SP,Apto 101
+39,81714346,Rua Boa Viagem,627,Boa Viagem,Guarulhos,SP,Bloco A
+40,84028547,Rua Coronel Fausto,3662,Alto da Boa Vista,Campinas,SP,Bloco A
+41,96177191,Rua das Flores,2444,Parque Industrial,Campinas,SP,Sala 5
+42,71446855,Avenida das Américas,4003,Vila Nova,Santos,SP,Sala 5
+43,32787871,Rua das Flores,4550,Jardim América,Campinas,SP,Apto 101
+44,55836166,Rua 15 de Novembro,92,Vila Nova,São Paulo,SP,Apto 12
+45,20133885,Rua Boa Viagem,3136,Santa Efigênia,Guarulhos,SP,Sala 5
+46,17727621,Rua Coronel Fausto,1228,Moema,São Bernardo do Campo,SP,Apto 101
+47,44402463,Avenida Atlântica,3104,Barra da Tijuca,Osasco,SP,Apto 12
+48,69535833,Rua Boa Viagem,4371,Centro,Guarulhos,SP,Casa
+49,23725398,Rua Amazonas,2380,Santa Efigênia,Santos,SP,Apto 101
+50,53279555,Avenida Rio Branco,2840,Boa Viagem,São Bernardo do Campo,SP,Conj. 22
+51,32945392,Avenida JK,1610,Pituba,Campinas,SP,Apto 12
+52,27077614,Rua 7 de Setembro,3347,Boa Viagem,Guarulhos,SP,Apto 12
+53,40814449,Avenida Getúlio Vargas,3386,Santa Efigênia,São Paulo,SP,Apto 12
+54,76525707,Rua das Flores,4831,Pituba,Santos,SP,
+55,72359770,Rua Senador Dantas,4116,Serra,Osasco,SP,Apto 101
+56,72668536,Rua Coronel Fausto,2958,Centro,São Paulo,SP,Apto 34
+57,55024742,Rua Goiás,4595,Santa Efigênia,Guarulhos,SP,Apto 34
+58,75796227,Avenida Paulista,629,Copacabana,Santos,SP,Conj. 22
+59,55592108,Rua Amazonas,1104,Santa Efigênia,Osasco,SP,Sala 5
+60,71788479,Rua Minas Gerais,1487,Vila Nova,São Bernardo do Campo,SP,Apto 34
+61,94768499,Rua Amazonas,806,Serra,São Bernardo do Campo,SP,Casa
+62,75576184,Avenida das Américas,3989,Serra,São Bernardo do Campo,SP,Sala 5
+63,22866100,Rua Minas Gerais,3237,Santa Efigênia,São Paulo,SP,Apto 34
+64,61511092,Rua Professor Lima,2835,Serra,São Bernardo do Campo,SP,Apto 12
+65,39290212,Avenida das Américas,2596,Vila Nova,Campinas,SP,Apto 34
+66,22541284,Avenida Rio Branco,1941,Santa Efigênia,Santos,SP,Bloco A
+67,27938656,Rua Santos Dumont,4180,Jardim América,Osasco,SP,Apto 34
+68,46062997,Avenida JK,1019,Pituba,Campinas,SP,Sala 5
+69,68829681,Avenida das Américas,763,Pituba,Santos,SP,Sala 5
+70,14804525,Avenida Paulista,1676,Alto da Boa Vista,Santos,SP,Bloco A
+71,43228606,Avenida das Américas,122,Jardim América,Campinas,SP,Apto 101
+72,51052473,Rua Senador Dantas,1425,Savassi,São Bernardo do Campo,SP,Apto 34
+73,79683436,Rua Santos Dumont,1396,Jardim América,Campinas,SP,Sala 5
+74,95671582,Rua 7 de Setembro,1216,Casa Forte,Guarulhos,SP,Casa
+75,99012426,Rua Amazonas,1898,Jardim América,Guarulhos,SP,Sala 5
+76,27732882,Rua Tiradentes,4117,Parque Industrial,Guarulhos,SP,Apto 34
+77,85297401,Rua Coronel Fausto,447,Boa Viagem,Campinas,SP,
+78,75345107,Avenida Atlântica,749,Pituba,Osasco,SP,
+79,36550169,Avenida das Américas,3344,Copacabana,São Bernardo do Campo,SP,Apto 12
+80,43209272,Rua Goiás,572,Funcionários,Santos,SP,
+81,97284006,Rua Amazonas,3070,Lourdes,Osasco,SP,Apto 12
+82,26360478,Rua Minas Gerais,2841,Lourdes,Guarulhos,SP,Apto 101
+83,33466442,Rua Minas Gerais,2502,Casa Forte,São Bernardo do Campo,SP,
+84,99882565,Avenida Getúlio Vargas,3086,Funcionários,Campinas,SP,Bloco A
+85,83090394,Avenida das Américas,2707,Parque Industrial,Guarulhos,SP,Apto 12
+86,68187271,Rua Paraná,4177,Boa Viagem,Osasco,SP,Apto 34
+87,77575291,Avenida Rio Branco,3643,Boa Viagem,Osasco,SP,Bloco A
+88,65880611,Avenida das Américas,3975,Aldeota,São Paulo,SP,Apto 101
+89,71051041,Avenida JK,2153,Parque Industrial,Osasco,SP,Conj. 22
+90,42582662,Rua Tiradentes,3550,Parque Industrial,São Bernardo do Campo,SP,Apto 34
+91,47672307,Rua Senador Dantas,1469,Barra da Tijuca,Osasco,SP,
+92,62754174,Rua Boa Viagem,1508,Jardim América,São Paulo,SP,Apto 12
+93,24757655,Rua Coronel Fausto,3630,Jardim América,Santos,SP,Conj. 22
+94,93052802,Rua Goiás,2322,Savassi,Osasco,SP,
+95,85770508,Avenida Paulista,4003,Moema,São Bernardo do Campo,SP,Conj. 22
+96,93846907,Rua Tiradentes,4726,Savassi,Osasco,SP,Sala 5
+97,23040058,Avenida Brasil,1588,Jardim América,Santos,SP,Apto 101
+98,60500554,Rua 15 de Novembro,380,Moema,São Paulo,SP,
+99,79331080,Avenida JK,127,Pinheiros,Campinas,SP,Conj. 22
+100,78028331,Avenida das Américas,1686,Parque Industrial,Campinas,SP,Sala 5
+101,48450750,Avenida Getúlio Vargas,1767,Pinheiros,São Bernardo do Campo,SP,Casa
+102,34969740,Avenida JK,561,Alto da Boa Vista,Campinas,SP,Conj. 22
+103,82081996,Avenida Atlântica,3341,Santa Efigênia,Osasco,SP,Conj. 22
+104,48877249,Avenida Atlântica,3571,Lourdes,São Bernardo do Campo,SP,Apto 12
+105,47179607,Avenida Paulista,522,Meireles,Osasco,SP,Sala 5
+106,17426984,Rua Senador Dantas,3847,Alto da Boa Vista,São Paulo,SP,Apto 101
+107,80533188,Rua 15 de Novembro,845,Boa Viagem,Osasco,SP,Apto 34
+108,91380193,Rua Boa Viagem,1523,Pituba,Santos,SP,Apto 34
+109,25275123,Avenida Brasil,4376,Aldeota,São Paulo,SP,Sala 5
+110,49853528,Rua Senador Dantas,4744,Centro,Guarulhos,SP,Casa
+111,99864173,Rua Amazonas,4246,Aldeota,São Paulo,SP,Conj. 22
+112,27395597,Avenida JK,1916,Lourdes,Campinas,SP,Apto 34
+113,29067904,Avenida Brasil,2874,Barra da Tijuca,Santos,SP,Apto 12
+114,59955276,Avenida das Américas,2163,Copacabana,São Paulo,SP,Conj. 22
+115,16663380,Rua Tiradentes,1253,Meireles,Santos,SP,Apto 34
+116,93196779,Rua Boa Viagem,3103,Barra da Tijuca,Osasco,SP,Casa
+117,15982043,Rua 15 de Novembro,60,Jardim América,Santos,SP,Apto 12
+118,33927748,Rua Minas Gerais,1918,Funcionários,Santos,SP,Apto 101
+119,27921767,Rua Coronel Fausto,3681,Alto da Boa Vista,Santos,SP,Casa
+120,41316099,Rua Santos Dumont,4039,Barra da Tijuca,Santos,SP,Apto 101
+121,41267203,Rua Senador Dantas,4693,Boa Viagem,Osasco,SP,Casa
+122,56375562,Avenida Paulista,3314,Pinheiros,Osasco,SP,Bloco A
+123,67122506,Rua Boa Viagem,4833,Savassi,Campinas,SP,Sala 5
+124,91646127,Avenida Getúlio Vargas,2176,Pituba,Campinas,SP,Casa
+125,98365990,Rua Professor Lima,2016,Jardim América,Guarulhos,SP,
+126,51784161,Rua Professor Lima,3696,Jardim América,Osasco,SP,Bloco A
+127,45720637,Avenida Brasil,1652,Barra da Tijuca,São Bernardo do Campo,SP,Apto 101
+128,59839550,Rua Minas Gerais,850,Boa Viagem,Campinas,SP,Apto 101
+129,79270649,Avenida Atlântica,1447,Savassi,São Bernardo do Campo,SP,Conj. 22
+130,10930479,Rua Professor Lima,1957,Parque Industrial,Campinas,SP,Casa
+131,70091954,Avenida Brasil,4234,Pinheiros,Campinas,SP,
+132,83180941,Avenida Getúlio Vargas,1122,Pituba,Osasco,SP,Conj. 22
+133,98185789,Rua Professor Lima,3417,Vila Nova,Osasco,SP,Apto 101
+134,27778473,Rua 15 de Novembro,3799,Meireles,São Bernardo do Campo,SP,Bloco A
+135,75343675,Rua das Flores,1945,Copacabana,Guarulhos,SP,Apto 34
+136,79519873,Rua 7 de Setembro,4489,Boa Viagem,Guarulhos,SP,Apto 12
+137,71301227,Rua Minas Gerais,2479,Copacabana,São Bernardo do Campo,SP,Apto 101
+138,62913148,Rua 7 de Setembro,3637,Barra da Tijuca,Campinas,SP,Apto 34
+139,29847696,Rua Paraná,1687,Pinheiros,Osasco,SP,Sala 5
+140,19891588,Rua Santos Dumont,496,Jardim América,Guarulhos,SP,Casa
+141,38766733,Rua Paraná,873,Funcionários,Guarulhos,SP,Apto 101
+142,81885875,Avenida das Américas,4571,Centro,São Paulo,SP,Apto 101
+143,58365789,Rua Santos Dumont,4531,Alto da Boa Vista,Campinas,SP,Apto 101
+144,62189417,Rua Minas Gerais,1531,Aldeota,Osasco,SP,Apto 101
+145,96689317,Avenida Atlântica,2421,Barra da Tijuca,Osasco,SP,Casa
+146,39077486,Avenida Rio Branco,2901,Aldeota,Osasco,SP,Sala 5
+147,77358229,Rua Minas Gerais,1126,Copacabana,Guarulhos,SP,Sala 5
+148,90311314,Avenida Rio Branco,4287,Vila Nova,Campinas,SP,Apto 34
+149,87120991,Avenida das Américas,1716,Meireles,Santos,SP,Apto 34
+150,31036838,Rua Boa Viagem,4842,Aldeota,São Paulo,SP,Apto 12
+151,16505112,Rua Amazonas,3867,Pituba,Santos,SP,Bloco A
+152,78243928,Rua Coronel Fausto,45,Barra da Tijuca,São Bernardo do Campo,SP,Apto 12
+153,83020151,Avenida JK,2564,Savassi,Santos,SP,Apto 34
+154,49577683,Rua das Flores,2253,Parque Industrial,Guarulhos,SP,Apto 101
+155,99809028,Rua Professor Lima,3059,Alto da Boa Vista,Guarulhos,SP,Apto 34
+156,36907878,Avenida Paulista,3992,Vila Nova,Guarulhos,SP,Apto 12
+157,19623522,Avenida Brasil,1938,Santa Efigênia,Osasco,SP,Apto 34
+158,52366673,Rua Coronel Fausto,2138,Parque Industrial,Campinas,SP,Conj. 22
+159,89382518,Avenida JK,4301,Centro,Osasco,SP,Casa
+160,76805338,Avenida Paulista,1857,Parque Industrial,Santos,SP,Bloco A
+161,31682932,Rua Paraná,70,Copacabana,Santos,SP,Apto 101
+162,26122224,Avenida Rio Branco,3788,Boa Viagem,Osasco,SP,Apto 101
+163,37599632,Rua das Flores,2209,Lourdes,Campinas,SP,Bloco A
+164,31858163,Avenida Getúlio Vargas,4633,Alto da Boa Vista,São Paulo,SP,
+165,73193668,Rua das Flores,4114,Barra da Tijuca,Campinas,SP,Sala 5
+166,46523116,Avenida das Américas,2419,Jardim América,São Bernardo do Campo,SP,Apto 34
+167,19711844,Rua Santos Dumont,2348,Funcionários,Campinas,SP,
+168,16806639,Rua Minas Gerais,3996,Centro,Campinas,SP,Apto 12
+169,71105284,Rua Minas Gerais,2483,Centro,Osasco,SP,Casa
+170,49188650,Rua Professor Lima,1748,Vila Nova,Osasco,SP,Conj. 22
+171,87406812,Rua Coronel Fausto,1324,Pituba,Santos,SP,Casa
+172,24201154,Rua Paraná,3787,Meireles,Santos,SP,
+173,33788053,Rua Tiradentes,2584,Santa Efigênia,Guarulhos,SP,Apto 101
+174,67928135,Avenida das Américas,2872,Copacabana,Osasco,SP,Apto 101
+175,96331386,Rua 15 de Novembro,4880,Boa Viagem,Campinas,SP,Sala 5
+176,11848411,Rua Professor Lima,727,Vila Nova,Osasco,SP,
+177,17975468,Rua 15 de Novembro,4318,Funcionários,São Paulo,SP,Conj. 22
+178,66225708,Avenida Brasil,4052,Pituba,Santos,SP,Bloco A
+179,17753747,Avenida Brasil,3357,Jardim América,São Bernardo do Campo,SP,Conj. 22
+180,85888109,Rua Coronel Fausto,2873,Vila Nova,São Bernardo do Campo,SP,Bloco A
+181,99389888,Rua Santos Dumont,3656,Parque Industrial,Osasco,SP,Conj. 22
+182,90630362,Rua Senador Dantas,41,Pinheiros,Campinas,SP,Apto 101
+183,42564970,Rua Coronel Fausto,4288,Savassi,Guarulhos,SP,Casa
+184,30928043,Rua Santos Dumont,2547,Moema,Campinas,SP,Sala 5
+185,19870054,Avenida Atlântica,1394,Boa Viagem,São Bernardo do Campo,SP,Bloco A
+186,38258803,Rua Goiás,2526,Casa Forte,Santos,SP,Bloco A
+187,10617206,Rua Boa Viagem,4665,Serra,Osasco,SP,Apto 101
+188,90047987,Rua Minas Gerais,1887,Copacabana,São Bernardo do Campo,SP,Apto 101
+189,17868864,Rua 7 de Setembro,3329,Parque Industrial,São Bernardo do Campo,SP,
+190,20072600,Avenida Atlântica,996,Pinheiros,Osasco,SP,Conj. 22
+191,12024655,Rua Senador Dantas,1161,Funcionários,São Paulo,SP,Sala 5
+192,97895433,Rua 15 de Novembro,2432,Boa Viagem,Campinas,SP,Conj. 22
+193,36873573,Rua Amazonas,1550,Funcionários,São Paulo,SP,Apto 34
+194,75564732,Rua Boa Viagem,3244,Alto da Boa Vista,Campinas,SP,
+195,63051845,Rua Goiás,1386,Centro,São Bernardo do Campo,SP,Apto 101
+196,48547885,Rua Santos Dumont,999,Barra da Tijuca,São Bernardo do Campo,SP,Conj. 22
+197,19958589,Rua Senador Dantas,2440,Casa Forte,Santos,SP,Bloco A
+198,93508602,Rua Senador Dantas,1494,Santa Efigênia,Guarulhos,SP,Casa
+199,91612008,Avenida Getúlio Vargas,982,Savassi,Osasco,SP,
+200,75728100,Rua 15 de Novembro,3573,Pituba,Santos,SP,Conj. 22
+201,58978951,Rua Boa Viagem,3634,Centro,São Bernardo do Campo,SP,Apto 12
+202,54738098,Avenida Atlântica,3366,Boa Viagem,Osasco,SP,
+203,98417423,Rua Senador Dantas,3259,Savassi,Guarulhos,SP,Apto 12
+204,72823296,Rua Santos Dumont,3133,Parque Industrial,Santos,SP,Conj. 22
+205,96426332,Rua das Flores,128,Lourdes,Campinas,SP,Apto 12
+206,90385650,Rua Minas Gerais,2489,Centro,São Bernardo do Campo,SP,Apto 34
+207,42964282,Rua Professor Lima,2692,Parque Industrial,São Bernardo do Campo,SP,Apto 101
+208,89486933,Avenida das Américas,898,Copacabana,Campinas,SP,Apto 12
+209,53088032,Avenida JK,2646,Funcionários,São Paulo,SP,
+210,18252206,Avenida das Américas,3723,Moema,Osasco,SP,Bloco A
+211,23579069,Rua Paraná,1359,Moema,Campinas,SP,Apto 101
+212,95004306,Avenida das Américas,1247,Copacabana,Osasco,SP,Conj. 22
+213,71226619,Rua Professor Lima,2552,Centro,Campinas,SP,Apto 12
+214,80298773,Avenida Rio Branco,2571,Meireles,Guarulhos,SP,Casa
+215,28331311,Avenida Paulista,4268,Funcionários,Guarulhos,SP,Apto 101
+216,50355633,Rua 7 de Setembro,88,Meireles,São Paulo,SP,Bloco A
+217,50168272,Rua Paraná,2141,Funcionários,Osasco,SP,Apto 34
+218,85239720,Rua Coronel Fausto,2212,Lourdes,Osasco,SP,
+219,85022171,Avenida Brasil,1735,Alto da Boa Vista,Guarulhos,SP,
+220,42010769,Rua Amazonas,4741,Meireles,São Bernardo do Campo,SP,Bloco A
+221,59535846,Rua Paraná,4452,Alto da Boa Vista,Campinas,SP,
+222,80135673,Rua Boa Viagem,1655,Vila Nova,Campinas,SP,Bloco A
+223,72077712,Rua Minas Gerais,3048,Savassi,São Bernardo do Campo,SP,Casa
+224,48522584,Rua Professor Lima,3212,Casa Forte,São Bernardo do Campo,SP,Apto 34
+225,34068861,Rua 7 de Setembro,269,Pituba,São Bernardo do Campo,SP,
+226,26959092,Avenida JK,3128,Pinheiros,Campinas,SP,Apto 101
+227,51692836,Avenida Rio Branco,48,Meireles,Santos,SP,
+228,41414440,Rua Coronel Fausto,3582,Parque Industrial,São Bernardo do Campo,SP,Apto 34
+229,60951316,Rua Goiás,3589,Savassi,Osasco,SP,Casa
+230,55995820,Rua das Flores,4369,Pituba,Osasco,SP,Sala 5
+231,96537643,Avenida Paulista,4023,Meireles,Osasco,SP,Sala 5
+232,99774201,Rua 15 de Novembro,2931,Pinheiros,São Paulo,SP,Conj. 22
+233,41572841,Rua Goiás,4415,Serra,São Bernardo do Campo,SP,Apto 34
+234,77179056,Avenida Rio Branco,2568,Santa Efigênia,Santos,SP,Casa
+235,13802102,Rua Santos Dumont,542,Vila Nova,Osasco,SP,Apto 101
+236,68193767,Avenida Atlântica,4021,Boa Viagem,São Bernardo do Campo,SP,
+237,75655889,Rua Tiradentes,2964,Vila Nova,Guarulhos,SP,
+238,94401472,Rua Minas Gerais,1319,Vila Nova,Osasco,SP,
+239,25616645,Rua Amazonas,1588,Meireles,Santos,SP,Conj. 22
+240,83800550,Rua Minas Gerais,4488,Serra,Guarulhos,SP,Bloco A
+241,55194025,Avenida Atlântica,72,Casa Forte,São Paulo,SP,Sala 5
+242,14829765,Avenida Rio Branco,2194,Funcionários,Campinas,SP,
+243,31731687,Rua Santos Dumont,2946,Boa Viagem,Osasco,SP,Apto 34
+244,58774077,Rua Goiás,3976,Casa Forte,São Paulo,SP,Sala 5
+245,32890217,Rua Boa Viagem,501,Savassi,Osasco,SP,Casa
+246,76297465,Avenida Atlântica,233,Boa Viagem,Guarulhos,SP,Apto 34
+247,38410911,Rua 15 de Novembro,1470,Aldeota,Osasco,SP,
+248,79969051,Avenida Getúlio Vargas,968,Jardim América,São Paulo,SP,Apto 34
+249,48095653,Avenida Getúlio Vargas,4816,Serra,Campinas,SP,Conj. 22
+250,27023069,Rua Coronel Fausto,4171,Santa Efigênia,São Bernardo do Campo,SP,Conj. 22
+251,13613329,Rua Goiás,2345,Parque Industrial,Campinas,SP,Bloco A
+252,42175572,Avenida Brasil,3387,Santa Efigênia,Guarulhos,SP,Sala 5
+253,47283162,Rua 15 de Novembro,3868,Casa Forte,Campinas,SP,Apto 101
+254,76216791,Avenida Getúlio Vargas,1788,Lourdes,Guarulhos,SP,Casa
+255,76672537,Avenida Atlântica,695,Savassi,São Bernardo do Campo,SP,Sala 5
+256,58815197,Rua Minas Gerais,3947,Aldeota,São Bernardo do Campo,SP,Sala 5
+257,86718736,Rua Santos Dumont,67,Jardim América,Campinas,SP,Conj. 22
+258,56681171,Avenida das Américas,1092,Pituba,Santos,SP,
+259,38088087,Rua Coronel Fausto,61,Meireles,Santos,SP,
+260,93795686,Rua Santos Dumont,3752,Copacabana,Osasco,SP,Apto 101
+261,99370915,Rua Coronel Fausto,2769,Pituba,Santos,SP,Apto 34
+262,40585605,Rua 15 de Novembro,2665,Alto da Boa Vista,São Paulo,SP,Apto 12
+263,44963664,Rua Goiás,2690,Boa Viagem,Guarulhos,SP,Sala 5
+264,52664668,Rua Minas Gerais,2016,Lourdes,São Bernardo do Campo,SP,Apto 12
+265,70526242,Avenida Atlântica,153,Centro,São Paulo,SP,Sala 5
+266,77187769,Rua 7 de Setembro,4250,Parque Industrial,Osasco,SP,Apto 12
+267,15008398,Avenida Atlântica,1509,Jardim América,Santos,SP,Apto 34
+268,93392377,Avenida Getúlio Vargas,2636,Meireles,São Bernardo do Campo,SP,Bloco A
+269,28756189,Avenida JK,740,Copacabana,São Paulo,SP,Apto 12
+270,98975095,Rua 15 de Novembro,3252,Parque Industrial,Osasco,SP,
+271,10171385,Avenida Getúlio Vargas,1770,Alto da Boa Vista,São Bernardo do Campo,SP,Sala 5
+272,97603640,Avenida Brasil,2803,Casa Forte,Santos,SP,Bloco A
+273,28182159,Avenida das Américas,1056,Vila Nova,São Bernardo do Campo,SP,Apto 34
+274,84662172,Avenida Rio Branco,3557,Serra,Santos,SP,Apto 12
+275,75036407,Rua das Flores,2428,Boa Viagem,Guarulhos,SP,Apto 101
+276,45722601,Rua 7 de Setembro,3100,Lourdes,São Bernardo do Campo,SP,Sala 5
+277,39184591,Avenida Paulista,3496,Parque Industrial,São Bernardo do Campo,SP,Sala 5
+278,24594075,Avenida Atlântica,1896,Alto da Boa Vista,Santos,SP,Apto 101
+279,12901341,Rua Professor Lima,2600,Vila Nova,Santos,SP,
+280,67502294,Rua Professor Lima,2826,Boa Viagem,Guarulhos,SP,Bloco A
+281,62678216,Avenida Atlântica,3885,Meireles,Santos,SP,Apto 34
+282,47076315,Rua 15 de Novembro,2505,Boa Viagem,Osasco,SP,Conj. 22
+283,13078403,Rua Coronel Fausto,3956,Santa Efigênia,São Bernardo do Campo,SP,Conj. 22
+284,45595057,Rua Amazonas,3369,Moema,Guarulhos,SP,Apto 34
+285,63589003,Avenida Rio Branco,3980,Copacabana,São Bernardo do Campo,SP,Bloco A
+286,14211300,Avenida Atlântica,3509,Santa Efigênia,Santos,SP,Apto 12
+287,19886308,Rua 7 de Setembro,738,Alto da Boa Vista,Campinas,SP,Apto 34
+288,99751688,Avenida das Américas,1905,Aldeota,Campinas,SP,Bloco A
+289,83454255,Rua Amazonas,2992,Jardim América,Osasco,SP,Apto 12
+290,52588915,Avenida Paulista,4632,Funcionários,Santos,SP,
+291,81255287,Rua Santos Dumont,4442,Santa Efigênia,São Paulo,SP,Apto 12
+292,10248836,Rua Goiás,4037,Alto da Boa Vista,Osasco,SP,Casa
+293,94913849,Rua Professor Lima,4923,Santa Efigênia,São Paulo,SP,Apto 34
+294,41993025,Rua Santos Dumont,3195,Centro,São Paulo,SP,
+295,90294108,Rua das Flores,637,Vila Nova,Santos,SP,Conj. 22
+296,23789784,Avenida Brasil,2333,Santa Efigênia,Guarulhos,SP,
+297,83947626,Rua 15 de Novembro,4089,Savassi,Guarulhos,SP,Conj. 22
+298,53916372,Avenida Getúlio Vargas,1328,Moema,Guarulhos,SP,Apto 34
+299,19567129,Avenida Atlântica,3293,Moema,Campinas,SP,Conj. 22
+300,63275498,Rua Boa Viagem,4089,Pinheiros,Santos,SP,Conj. 22
+301,55244627,Avenida Rio Branco,709,Boa Viagem,Campinas,SP,Apto 12
+302,50832687,Rua Paraná,1861,Casa Forte,Guarulhos,SP,Bloco A
+303,58003971,Rua 7 de Setembro,3409,Savassi,Osasco,SP,Casa
+304,43711528,Avenida Getúlio Vargas,1340,Vila Nova,Guarulhos,SP,Bloco A
+305,32752768,Avenida JK,597,Jardim América,São Paulo,SP,Bloco A
+306,76594493,Avenida Paulista,3784,Funcionários,São Bernardo do Campo,SP,Apto 101
+307,64403132,Avenida JK,2538,Funcionários,São Paulo,SP,Conj. 22
+308,42411851,Rua Paraná,405,Alto da Boa Vista,Guarulhos,SP,
+309,31278351,Avenida Brasil,1359,Boa Viagem,São Bernardo do Campo,SP,Apto 12
+310,22777030,Avenida Getúlio Vargas,3239,Parque Industrial,São Bernardo do Campo,SP,Bloco A
+311,13010152,Avenida das Américas,3037,Serra,São Bernardo do Campo,SP,Apto 34
+312,97627599,Avenida Rio Branco,2782,Meireles,Santos,SP,Apto 12
+313,95939501,Rua das Flores,3200,Alto da Boa Vista,Santos,SP,Apto 12
+314,48538259,Rua Paraná,492,Pinheiros,Campinas,SP,Apto 34
+315,37000822,Avenida Rio Branco,2107,Alto da Boa Vista,Osasco,SP,Apto 12
+316,29570079,Avenida Rio Branco,2411,Aldeota,Santos,SP,Apto 12
+317,53833281,Avenida Getúlio Vargas,4651,Parque Industrial,Santos,SP,Conj. 22
+318,23758419,Rua Santos Dumont,4017,Meireles,São Bernardo do Campo,SP,Apto 101
+319,48978480,Rua Paraná,2497,Boa Viagem,São Bernardo do Campo,SP,Apto 101
+320,55982356,Rua 7 de Setembro,3052,Funcionários,Guarulhos,SP,Conj. 22
+321,69344978,Rua Tiradentes,1009,Casa Forte,Campinas,SP,Apto 34
+322,77748299,Rua Coronel Fausto,801,Pituba,Santos,SP,Conj. 22
+323,85611318,Rua Minas Gerais,2601,Boa Viagem,Santos,SP,Apto 34
+324,89094216,Rua 7 de Setembro,3367,Serra,Santos,SP,Conj. 22
+325,45108109,Rua 7 de Setembro,4070,Centro,Guarulhos,SP,Sala 5
+326,63005575,Rua 15 de Novembro,2163,Jardim América,São Paulo,SP,Apto 101
+327,43298390,Rua Boa Viagem,170,Santa Efigênia,São Paulo,SP,Apto 12
+328,56499021,Avenida Atlântica,1461,Alto da Boa Vista,São Paulo,SP,Apto 34
+329,87427253,Avenida Getúlio Vargas,3685,Copacabana,Osasco,SP,Bloco A
+330,71712586,Avenida Getúlio Vargas,1311,Barra da Tijuca,Campinas,SP,Apto 12
+331,49532276,Avenida Brasil,3489,Casa Forte,Osasco,SP,Conj. 22
+332,24372720,Rua Coronel Fausto,2819,Savassi,São Bernardo do Campo,SP,Conj. 22
+333,54736953,Avenida das Américas,56,Pinheiros,Guarulhos,SP,
+334,94126017,Rua Goiás,4449,Vila Nova,Osasco,SP,Casa
+335,89783486,Avenida JK,4133,Casa Forte,Santos,SP,Bloco A
+336,58109902,Rua Professor Lima,2946,Vila Nova,Campinas,SP,
+337,66147754,Rua Goiás,4999,Lourdes,São Bernardo do Campo,SP,Apto 101
+338,43499447,Avenida Atlântica,2665,Lourdes,São Paulo,SP,Sala 5
+339,29831722,Rua Goiás,1122,Funcionários,Santos,SP,
+340,23959749,Rua Paraná,831,Funcionários,Guarulhos,SP,Casa
+341,86816993,Rua Tiradentes,4078,Jardim América,Guarulhos,SP,Conj. 22
+342,56727763,Avenida Getúlio Vargas,32,Vila Nova,Osasco,SP,Conj. 22
+343,57783945,Rua Tiradentes,4026,Boa Viagem,Guarulhos,SP,Casa
+344,17618651,Avenida Brasil,3291,Aldeota,Guarulhos,SP,
+345,28996844,Rua 7 de Setembro,4435,Barra da Tijuca,Santos,SP,
+346,51254257,Rua Boa Viagem,1801,Vila Nova,Santos,SP,Apto 12
+347,98301209,Rua Goiás,1891,Copacabana,Guarulhos,SP,Sala 5
+348,53942805,Avenida Brasil,1770,Casa Forte,Campinas,SP,Casa
+349,83213288,Avenida Paulista,3069,Santa Efigênia,Guarulhos,SP,Apto 101
+350,48239530,Rua Paraná,1740,Lourdes,São Bernardo do Campo,SP,Casa

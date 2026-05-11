@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model CsvFile {
+  id           String   @id
+  name         String
+  uploadedAt   DateTime
+  rowCount     Int
+  rawText      String
+  hasIaCols    Boolean
+  savedOffline Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}

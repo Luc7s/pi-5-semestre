@@ -1,0 +1,361 @@
+id_chamado,id_cliente,id_tecnico,categoria,prioridade,status,abertura,fechamento,SLA_minutos,descricao
+1,116,2,CANCELAMENTO,BAIXA,EM_ATENDIMENTO,2025-10-19 23:07:41,,155,Pedido de cancelamento do serviço.
+2,38,5,LENTIDÃO,ALTA,ABERTO,2025-09-08 18:44:25,,922,Configuração de roteador necessária.
+3,13,8,FINANCEIRO,BAIXA,ABERTO,2025-02-17 00:46:39,,788,Sem acesso à internet desde ontem.
+4,62,7,CANCELAMENTO,MEDIA,ABERTO,2025-04-04 05:00:05,,1050,Solicitação de segunda via de fatura.
+5,177,1,MANUTENÇÃO,MEDIA,ABERTO,2025-11-22 04:26:06,,351,Equipamento com defeito aparente.
+6,83,5,CANCELAMENTO,BAIXA,ABERTO,2025-01-27 10:50:23,,422,Serviço indisponível há mais de 24h.
+7,136,3,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-01-11 18:02:38,,276,Cliente relata instabilidade na conexão.
+8,42,8,CANCELAMENTO,BAIXA,FECHADO,2025-08-21 04:40:25,2025-08-27 21:47:17,9666,Latência elevada em horário de pico.
+9,158,2,FINANCEIRO,ALTA,EM_ATENDIMENTO,2026-02-08 19:11:36,,157,Configuração de roteador necessária.
+10,176,2,FINANCEIRO,MEDIA,ABERTO,2025-07-12 16:40:53,,606,Solicitação de segunda via de fatura.
+11,141,5,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-04-25 09:42:53,,54,Configuração de roteador necessária.
+12,157,6,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-11-07 00:28:25,,1390,Sem acesso à internet desde ontem.
+13,74,3,INSTALAÇÃO,ALTA,FECHADO,2025-06-02 14:38:24,2025-06-10 22:24:52,11986,Configuração de roteador necessária.
+14,49,7,SEM SINAL,BAIXA,FECHADO,2025-03-21 19:19:59,2025-03-28 20:30:52,10150,Serviço indisponível há mais de 24h.
+15,3,5,FINANCEIRO,ALTA,ABERTO,2026-01-01 08:22:49,,661,Pedido de cancelamento do serviço.
+16,53,3,CANCELAMENTO,ALTA,FECHADO,2026-01-31 23:25:51,2026-02-02 18:27:52,2582,Equipamento com defeito aparente.
+17,1,8,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-08-17 07:10:37,,1293,Configuração de roteador necessária.
+18,101,2,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2026-02-24 16:27:10,,141,Solicitação de segunda via de fatura.
+19,100,1,SEM SINAL,BAIXA,ABERTO,2025-12-14 20:17:23,,1022,Serviço indisponível há mais de 24h.
+20,66,6,INSTALAÇÃO,MEDIA,ABERTO,2025-03-25 14:26:41,,449,Cliente relata instabilidade na conexão.
+21,23,2,FINANCEIRO,ALTA,ABERTO,2026-04-02 04:39:09,,1125,Configuração de roteador necessária.
+22,156,4,SEM SINAL,MEDIA,FECHADO,2025-05-06 00:43:06,2025-05-09 17:42:45,5339,Velocidade abaixo do contratado.
+23,169,5,FINANCEIRO,MEDIA,FECHADO,2026-04-05 18:32:29,2026-04-15 01:49:06,13396,Pedido de cancelamento do serviço.
+24,160,3,FINANCEIRO,BAIXA,ABERTO,2025-01-29 11:14:52,,684,Configuração de roteador necessária.
+25,175,4,CANCELAMENTO,MEDIA,EM_ATENDIMENTO,2025-04-29 13:35:19,,1117,Queda frequente de conexão.
+26,34,2,MANUTENÇÃO,MEDIA,ABERTO,2026-01-29 17:39:16,,100,Configuração de roteador necessária.
+27,113,6,CANCELAMENTO,ALTA,FECHADO,2025-11-27 16:33:56,2025-12-01 17:57:03,5843,Velocidade abaixo do contratado.
+28,134,4,CANCELAMENTO,ALTA,ABERTO,2025-08-03 11:03:46,,79,Sem acesso à internet desde ontem.
+29,32,1,CANCELAMENTO,BAIXA,ABERTO,2026-01-29 06:23:59,,1067,Sem acesso à internet desde ontem.
+30,23,5,MANUTENÇÃO,BAIXA,ABERTO,2025-12-28 09:16:18,,315,Pedido de cancelamento do serviço.
+31,82,3,MANUTENÇÃO,BAIXA,FECHADO,2025-12-12 00:00:04,2025-12-13 21:13:34,2713,Configuração de roteador necessária.
+32,63,2,MANUTENÇÃO,BAIXA,ABERTO,2025-02-11 16:14:25,,478,Latência elevada em horário de pico.
+33,67,6,INSTALAÇÃO,ALTA,ABERTO,2025-12-22 10:15:08,,1330,Queda frequente de conexão.
+34,46,3,MANUTENÇÃO,BAIXA,FECHADO,2026-02-12 16:39:51,2026-02-17 20:34:23,7434,Solicitação de segunda via de fatura.
+35,45,5,LENTIDÃO,MEDIA,FECHADO,2025-01-24 18:01:54,2025-01-25 17:48:10,1426,Equipamento com defeito aparente.
+36,102,4,FINANCEIRO,MEDIA,ABERTO,2025-08-02 16:51:56,,777,Velocidade abaixo do contratado.
+37,121,4,SEM SINAL,MEDIA,FECHADO,2025-05-22 15:42:51,2025-05-28 22:57:31,9074,Configuração de roteador necessária.
+38,137,7,LENTIDÃO,ALTA,FECHADO,2025-08-16 05:28:55,2025-08-20 03:06:40,5617,Solicitação de segunda via de fatura.
+39,29,8,FINANCEIRO,BAIXA,EM_ATENDIMENTO,2025-10-13 18:29:34,,623,Latência elevada em horário de pico.
+40,167,5,MANUTENÇÃO,MEDIA,ABERTO,2026-04-12 13:43:00,,1356,Latência elevada em horário de pico.
+41,116,6,CANCELAMENTO,MEDIA,ABERTO,2025-04-24 12:58:51,,1160,Velocidade abaixo do contratado.
+42,114,7,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-09-06 06:15:39,,959,Sem acesso à internet desde ontem.
+43,49,8,CANCELAMENTO,MEDIA,ABERTO,2026-03-16 22:14:52,,1245,Sem acesso à internet desde ontem.
+44,54,4,LENTIDÃO,ALTA,FECHADO,2025-10-03 05:11:31,2025-10-04 21:52:45,2441,Cliente relata instabilidade na conexão.
+45,150,1,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-09-04 16:03:26,,1374,Queda frequente de conexão.
+46,147,4,INSTALAÇÃO,MEDIA,ABERTO,2026-04-23 18:54:53,,705,Equipamento com defeito aparente.
+47,9,3,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-02-15 12:49:07,,1127,Solicitação de segunda via de fatura.
+48,145,8,SEM SINAL,MEDIA,FECHADO,2025-02-14 00:00:20,2025-02-17 04:45:49,4605,Cliente relata instabilidade na conexão.
+49,122,2,MANUTENÇÃO,MEDIA,ABERTO,2025-06-27 00:31:12,,1216,Sem acesso à internet desde ontem.
+50,9,3,FINANCEIRO,ALTA,FECHADO,2025-02-20 03:30:52,2025-03-01 22:22:31,14091,Configuração de roteador necessária.
+51,135,1,SEM SINAL,ALTA,FECHADO,2025-12-19 18:05:26,2025-12-24 22:10:20,7444,Configuração de roteador necessária.
+52,133,8,FINANCEIRO,MEDIA,ABERTO,2025-11-28 09:49:06,,933,Solicitação de segunda via de fatura.
+53,153,2,INSTALAÇÃO,ALTA,ABERTO,2026-01-04 22:04:26,,862,Cliente relata instabilidade na conexão.
+54,16,2,LENTIDÃO,MEDIA,ABERTO,2025-11-10 17:00:04,,1149,Velocidade abaixo do contratado.
+55,78,4,FINANCEIRO,BAIXA,ABERTO,2026-03-19 01:54:05,,1408,Queda frequente de conexão.
+56,140,7,LENTIDÃO,MEDIA,FECHADO,2026-04-08 15:43:36,2026-04-08 23:41:24,477,Sem acesso à internet desde ontem.
+57,166,1,INSTALAÇÃO,ALTA,FECHADO,2025-02-15 08:38:45,2025-02-21 10:48:55,8770,Latência elevada em horário de pico.
+58,106,1,FINANCEIRO,BAIXA,FECHADO,2026-03-04 19:48:07,2026-03-05 23:05:04,1636,Pedido de cancelamento do serviço.
+59,31,4,SEM SINAL,MEDIA,FECHADO,2025-05-01 08:37:41,2025-05-08 13:33:34,10375,Latência elevada em horário de pico.
+60,174,8,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-08-20 05:08:23,,770,Solicitação de segunda via de fatura.
+61,101,6,LENTIDÃO,ALTA,ABERTO,2025-10-24 21:59:43,,1354,Latência elevada em horário de pico.
+62,119,7,MANUTENÇÃO,BAIXA,ABERTO,2026-01-19 18:30:07,,255,Queda frequente de conexão.
+63,149,8,LENTIDÃO,ALTA,FECHADO,2025-04-23 09:12:45,2025-05-03 01:18:09,13925,Pedido de cancelamento do serviço.
+64,179,2,SEM SINAL,ALTA,FECHADO,2025-01-22 06:31:49,2025-01-24 00:32:33,2520,Velocidade abaixo do contratado.
+65,10,2,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2025-10-14 17:38:48,,490,Queda frequente de conexão.
+66,64,1,FINANCEIRO,MEDIA,FECHADO,2025-01-19 01:40:28,2025-01-25 16:25:42,9525,Velocidade abaixo do contratado.
+67,40,2,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-10-29 14:03:00,,1037,Equipamento com defeito aparente.
+68,150,3,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-07-20 09:43:11,,61,Configuração de roteador necessária.
+69,16,6,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2026-02-15 06:28:39,,696,Equipamento com defeito aparente.
+70,74,1,FINANCEIRO,BAIXA,EM_ATENDIMENTO,2026-01-03 15:44:44,,166,Sem acesso à internet desde ontem.
+71,168,6,SEM SINAL,ALTA,ABERTO,2025-10-18 07:16:48,,622,Solicitação de segunda via de fatura.
+72,7,8,FINANCEIRO,ALTA,EM_ATENDIMENTO,2026-02-03 21:47:36,,147,Configuração de roteador necessária.
+73,92,4,LENTIDÃO,ALTA,FECHADO,2025-06-15 00:16:36,2025-06-24 12:17:06,13680,Cliente relata instabilidade na conexão.
+74,38,8,FINANCEIRO,BAIXA,ABERTO,2025-12-03 03:09:04,,1291,Queda frequente de conexão.
+75,94,6,CANCELAMENTO,ALTA,FECHADO,2026-01-20 05:22:10,2026-01-29 13:23:05,13440,Sem acesso à internet desde ontem.
+76,142,7,LENTIDÃO,MEDIA,ABERTO,2025-01-12 05:23:05,,528,Latência elevada em horário de pico.
+77,43,4,MANUTENÇÃO,BAIXA,FECHADO,2025-04-14 14:34:48,2025-04-17 13:41:03,4266,Configuração de roteador necessária.
+78,40,7,LENTIDÃO,BAIXA,EM_ATENDIMENTO,2025-05-30 16:27:14,,514,Queda frequente de conexão.
+79,52,5,LENTIDÃO,ALTA,FECHADO,2025-01-11 15:38:17,2025-01-20 05:43:48,12365,Velocidade abaixo do contratado.
+80,22,4,INSTALAÇÃO,BAIXA,FECHADO,2025-10-27 11:41:41,2025-11-05 17:38:56,13317,Configuração de roteador necessária.
+81,116,6,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2025-03-11 08:17:11,,745,Equipamento com defeito aparente.
+82,146,8,FINANCEIRO,ALTA,FECHADO,2026-01-03 18:14:52,2026-01-12 19:16:06,13021,Velocidade abaixo do contratado.
+83,176,8,FINANCEIRO,MEDIA,FECHADO,2025-05-31 18:45:46,2025-06-04 02:00:40,4754,Equipamento com defeito aparente.
+84,41,1,CANCELAMENTO,BAIXA,EM_ATENDIMENTO,2025-12-02 02:23:21,,568,Queda frequente de conexão.
+85,100,5,MANUTENÇÃO,MEDIA,FECHADO,2026-01-20 11:59:24,2026-01-23 09:05:30,4146,Latência elevada em horário de pico.
+86,162,8,INSTALAÇÃO,BAIXA,ABERTO,2025-04-13 12:28:38,,209,Velocidade abaixo do contratado.
+87,81,5,INSTALAÇÃO,BAIXA,ABERTO,2025-02-12 03:53:31,,801,Sem acesso à internet desde ontem.
+88,142,2,CANCELAMENTO,ALTA,FECHADO,2025-05-17 07:13:38,2025-05-19 11:12:11,3118,Sem acesso à internet desde ontem.
+89,133,3,INSTALAÇÃO,MEDIA,ABERTO,2026-02-01 08:17:27,,1113,Equipamento com defeito aparente.
+90,101,8,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-07-27 15:46:06,,823,Pedido de cancelamento do serviço.
+91,141,4,MANUTENÇÃO,ALTA,ABERTO,2025-11-15 13:00:57,,1014,Serviço indisponível há mais de 24h.
+92,57,6,LENTIDÃO,MEDIA,FECHADO,2026-04-04 16:51:29,2026-04-12 12:43:05,11271,Serviço indisponível há mais de 24h.
+93,158,2,SEM SINAL,ALTA,FECHADO,2025-07-04 08:02:30,2025-07-09 13:02:23,7499,Equipamento com defeito aparente.
+94,51,7,MANUTENÇÃO,BAIXA,ABERTO,2025-05-03 06:03:40,,1423,Sem acesso à internet desde ontem.
+95,14,4,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-11-23 02:00:55,,864,Velocidade abaixo do contratado.
+96,168,4,LENTIDÃO,BAIXA,EM_ATENDIMENTO,2025-01-13 17:12:43,,385,Serviço indisponível há mais de 24h.
+97,84,5,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-06-13 19:57:51,,178,Pedido de cancelamento do serviço.
+98,24,3,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2025-05-19 05:39:28,,556,Cliente relata instabilidade na conexão.
+99,139,2,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-02-17 10:03:21,,1145,Solicitação de segunda via de fatura.
+100,42,8,LENTIDÃO,BAIXA,EM_ATENDIMENTO,2025-11-05 01:03:55,,80,Queda frequente de conexão.
+101,157,3,SEM SINAL,ALTA,ABERTO,2025-12-25 04:51:15,,1141,Configuração de roteador necessária.
+102,118,3,CANCELAMENTO,ALTA,FECHADO,2025-06-24 13:10:51,2025-06-30 23:07:06,9236,Queda frequente de conexão.
+103,123,3,LENTIDÃO,MEDIA,ABERTO,2025-05-10 19:59:21,,1348,Equipamento com defeito aparente.
+104,161,1,LENTIDÃO,BAIXA,ABERTO,2025-04-28 05:59:22,,167,Queda frequente de conexão.
+105,117,8,FINANCEIRO,ALTA,ABERTO,2026-03-31 03:20:02,,421,Equipamento com defeito aparente.
+106,149,5,CANCELAMENTO,BAIXA,FECHADO,2026-01-23 00:07:52,2026-02-01 11:52:06,13664,Velocidade abaixo do contratado.
+107,164,5,LENTIDÃO,MEDIA,ABERTO,2025-06-27 07:48:59,,1183,Equipamento com defeito aparente.
+108,40,1,INSTALAÇÃO,ALTA,ABERTO,2025-05-23 04:54:23,,1152,Pedido de cancelamento do serviço.
+109,99,2,LENTIDÃO,ALTA,FECHADO,2025-10-05 13:29:35,2025-10-13 23:19:09,12109,Solicitação de segunda via de fatura.
+110,5,4,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-05-21 13:48:08,,355,Serviço indisponível há mais de 24h.
+111,1,6,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-09-01 13:07:57,,1355,Cliente relata instabilidade na conexão.
+112,159,3,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2026-03-09 13:01:04,,532,Configuração de roteador necessária.
+113,161,1,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2025-08-20 08:23:21,,483,Velocidade abaixo do contratado.
+114,9,2,LENTIDÃO,MEDIA,ABERTO,2025-11-01 12:34:11,,530,Sem acesso à internet desde ontem.
+115,139,5,MANUTENÇÃO,ALTA,ABERTO,2025-05-13 06:07:15,,605,Equipamento com defeito aparente.
+116,91,4,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-05-18 09:16:18,,623,Latência elevada em horário de pico.
+117,75,6,FINANCEIRO,ALTA,FECHADO,2025-12-24 17:17:24,2025-12-25 03:45:12,627,Equipamento com defeito aparente.
+118,46,7,FINANCEIRO,MEDIA,ABERTO,2025-06-12 21:47:10,,461,Configuração de roteador necessária.
+119,126,4,FINANCEIRO,ALTA,ABERTO,2025-04-15 06:00:04,,65,Serviço indisponível há mais de 24h.
+120,133,1,FINANCEIRO,BAIXA,ABERTO,2025-08-21 12:08:07,,1255,Configuração de roteador necessária.
+121,38,4,INSTALAÇÃO,MEDIA,FECHADO,2025-12-17 07:09:45,2025-12-24 17:59:05,10729,Equipamento com defeito aparente.
+122,164,4,MANUTENÇÃO,BAIXA,ABERTO,2025-10-03 21:18:53,,1086,Cliente relata instabilidade na conexão.
+123,57,4,INSTALAÇÃO,MEDIA,FECHADO,2025-04-19 07:07:14,2025-04-23 06:03:09,5695,Cliente relata instabilidade na conexão.
+124,55,3,INSTALAÇÃO,ALTA,ABERTO,2025-12-22 01:17:11,,411,Solicitação de segunda via de fatura.
+125,67,4,SEM SINAL,BAIXA,FECHADO,2026-03-02 21:22:18,2026-03-11 08:41:00,12198,Velocidade abaixo do contratado.
+126,49,1,SEM SINAL,BAIXA,FECHADO,2025-03-14 04:01:03,2025-03-22 10:32:17,11911,Equipamento com defeito aparente.
+127,115,6,MANUTENÇÃO,BAIXA,ABERTO,2025-04-09 18:27:31,,451,Equipamento com defeito aparente.
+128,11,7,SEM SINAL,BAIXA,FECHADO,2025-08-18 04:43:46,2025-08-23 20:03:48,8120,Solicitação de segunda via de fatura.
+129,125,4,FINANCEIRO,MEDIA,FECHADO,2025-06-19 20:58:19,2025-06-27 03:29:33,10471,Pedido de cancelamento do serviço.
+130,166,3,INSTALAÇÃO,ALTA,FECHADO,2025-03-17 19:34:14,2025-03-25 19:33:14,11519,Velocidade abaixo do contratado.
+131,40,4,LENTIDÃO,ALTA,EM_ATENDIMENTO,2025-03-11 00:26:57,,100,Queda frequente de conexão.
+132,174,3,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-11-30 22:31:14,,702,Pedido de cancelamento do serviço.
+133,1,6,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-04-01 08:35:12,,627,Pedido de cancelamento do serviço.
+134,90,5,FINANCEIRO,MEDIA,ABERTO,2025-01-01 15:25:44,,778,Configuração de roteador necessária.
+135,89,1,CANCELAMENTO,ALTA,FECHADO,2025-07-21 05:05:11,2025-07-27 00:31:49,8366,Velocidade abaixo do contratado.
+136,141,1,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-12-09 21:45:19,,86,Latência elevada em horário de pico.
+137,58,5,LENTIDÃO,BAIXA,FECHADO,2025-03-08 21:24:26,2025-03-11 20:46:59,4282,Equipamento com defeito aparente.
+138,34,7,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-08-22 01:25:46,,429,Velocidade abaixo do contratado.
+139,140,2,SEM SINAL,MEDIA,FECHADO,2025-03-16 23:23:59,2025-03-22 22:31:15,8587,Pedido de cancelamento do serviço.
+140,135,3,MANUTENÇÃO,MEDIA,FECHADO,2025-01-03 15:27:56,2025-01-06 19:09:11,4541,Configuração de roteador necessária.
+141,107,4,SEM SINAL,MEDIA,FECHADO,2025-05-11 21:33:38,2025-05-17 06:36:32,7742,Queda frequente de conexão.
+142,71,6,MANUTENÇÃO,BAIXA,FECHADO,2025-12-13 00:10:34,2025-12-16 06:31:32,4700,Cliente relata instabilidade na conexão.
+143,113,5,FINANCEIRO,BAIXA,FECHADO,2025-09-24 07:02:27,2025-10-03 11:34:32,13232,Cliente relata instabilidade na conexão.
+144,62,7,SEM SINAL,MEDIA,ABERTO,2025-08-29 18:56:02,,1204,Equipamento com defeito aparente.
+145,113,5,SEM SINAL,MEDIA,ABERTO,2025-09-29 09:39:10,,1133,Cliente relata instabilidade na conexão.
+146,161,7,CANCELAMENTO,ALTA,ABERTO,2025-03-27 19:38:30,,906,Cliente relata instabilidade na conexão.
+147,177,7,SEM SINAL,BAIXA,ABERTO,2025-06-19 08:36:58,,1418,Configuração de roteador necessária.
+148,25,3,INSTALAÇÃO,BAIXA,FECHADO,2025-07-08 22:28:05,2025-07-12 19:45:13,5597,Configuração de roteador necessária.
+149,5,5,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2026-04-05 20:47:45,,1139,Serviço indisponível há mais de 24h.
+150,150,5,LENTIDÃO,MEDIA,FECHADO,2026-01-25 04:13:41,2026-01-27 13:11:53,3418,Cliente relata instabilidade na conexão.
+151,104,2,MANUTENÇÃO,MEDIA,ABERTO,2025-05-18 10:55:05,,80,Cliente relata instabilidade na conexão.
+152,68,2,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-02-02 12:49:27,,1414,Pedido de cancelamento do serviço.
+153,102,6,MANUTENÇÃO,BAIXA,ABERTO,2026-02-23 12:05:40,,904,Solicitação de segunda via de fatura.
+154,24,1,SEM SINAL,ALTA,ABERTO,2025-04-21 23:56:26,,385,Queda frequente de conexão.
+155,47,4,MANUTENÇÃO,BAIXA,FECHADO,2026-01-12 08:53:28,2026-01-21 16:08:22,13394,Configuração de roteador necessária.
+156,150,2,MANUTENÇÃO,BAIXA,FECHADO,2026-02-12 19:39:53,2026-02-19 18:58:47,10038,Pedido de cancelamento do serviço.
+157,6,8,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-10-20 14:49:10,,193,Sem acesso à internet desde ontem.
+158,20,4,INSTALAÇÃO,ALTA,ABERTO,2025-03-22 01:31:15,,1157,Equipamento com defeito aparente.
+159,72,1,CANCELAMENTO,MEDIA,FECHADO,2025-10-19 14:47:19,2025-10-20 09:53:48,1146,Serviço indisponível há mais de 24h.
+160,148,8,CANCELAMENTO,MEDIA,ABERTO,2025-11-04 01:16:57,,728,Pedido de cancelamento do serviço.
+161,141,8,FINANCEIRO,BAIXA,ABERTO,2025-04-27 14:32:56,,434,Configuração de roteador necessária.
+162,28,4,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-06-16 06:25:02,,447,Configuração de roteador necessária.
+163,64,8,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2025-06-02 00:18:14,,832,Sem acesso à internet desde ontem.
+164,94,8,LENTIDÃO,ALTA,ABERTO,2025-11-27 13:28:17,,550,Sem acesso à internet desde ontem.
+165,13,7,LENTIDÃO,BAIXA,FECHADO,2026-01-19 15:10:33,2026-01-23 11:57:43,5567,Configuração de roteador necessária.
+166,155,3,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2025-09-10 20:57:06,,504,Solicitação de segunda via de fatura.
+167,60,4,MANUTENÇÃO,MEDIA,FECHADO,2025-02-23 22:26:17,2025-02-25 07:15:22,1969,Configuração de roteador necessária.
+168,160,5,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-01-31 02:35:20,,149,Equipamento com defeito aparente.
+169,119,7,SEM SINAL,ALTA,ABERTO,2025-06-26 20:56:43,,1004,Sem acesso à internet desde ontem.
+170,180,5,FINANCEIRO,BAIXA,EM_ATENDIMENTO,2025-07-08 14:02:35,,394,Configuração de roteador necessária.
+171,44,4,FINANCEIRO,ALTA,EM_ATENDIMENTO,2025-07-09 11:37:54,,385,Pedido de cancelamento do serviço.
+172,175,6,CANCELAMENTO,ALTA,ABERTO,2025-06-21 17:15:35,,1427,Solicitação de segunda via de fatura.
+173,136,3,CANCELAMENTO,BAIXA,FECHADO,2025-11-28 15:30:58,2025-12-04 23:20:23,9109,Configuração de roteador necessária.
+174,63,3,FINANCEIRO,MEDIA,ABERTO,2025-09-28 09:25:00,,880,Equipamento com defeito aparente.
+175,16,5,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2025-10-04 18:40:33,,631,Latência elevada em horário de pico.
+176,140,7,MANUTENÇÃO,BAIXA,FECHADO,2025-06-07 05:24:17,2025-06-09 09:26:48,3122,Configuração de roteador necessária.
+177,117,4,FINANCEIRO,ALTA,ABERTO,2026-01-19 22:26:06,,1197,Queda frequente de conexão.
+178,30,6,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-08-19 23:28:58,,1119,Configuração de roteador necessária.
+179,5,4,INSTALAÇÃO,ALTA,ABERTO,2026-01-22 00:11:19,,556,Serviço indisponível há mais de 24h.
+180,10,8,INSTALAÇÃO,BAIXA,FECHADO,2025-08-01 14:52:40,2025-08-08 20:47:25,10434,Velocidade abaixo do contratado.
+181,158,3,SEM SINAL,ALTA,ABERTO,2025-11-24 23:06:58,,1260,Cliente relata instabilidade na conexão.
+182,87,8,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2025-08-27 06:32:01,,840,Solicitação de segunda via de fatura.
+183,25,8,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2026-03-19 01:49:34,,973,Velocidade abaixo do contratado.
+184,26,8,FINANCEIRO,ALTA,FECHADO,2025-09-06 03:05:38,2025-09-15 07:47:51,13242,Latência elevada em horário de pico.
+185,15,7,LENTIDÃO,MEDIA,ABERTO,2025-05-31 14:58:29,,859,Solicitação de segunda via de fatura.
+186,87,8,LENTIDÃO,ALTA,EM_ATENDIMENTO,2026-04-11 13:58:18,,69,Velocidade abaixo do contratado.
+187,18,8,LENTIDÃO,MEDIA,FECHADO,2025-04-26 02:12:25,2025-05-03 21:42:03,11249,Cliente relata instabilidade na conexão.
+188,34,4,INSTALAÇÃO,MEDIA,ABERTO,2025-11-28 20:07:38,,1018,Sem acesso à internet desde ontem.
+189,136,1,LENTIDÃO,BAIXA,FECHADO,2025-10-18 23:20:57,2025-10-26 01:40:06,10219,Serviço indisponível há mais de 24h.
+190,38,7,INSTALAÇÃO,BAIXA,FECHADO,2025-10-24 16:52:09,2025-10-29 12:45:57,6953,Pedido de cancelamento do serviço.
+191,104,4,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-06-24 04:03:35,,302,Serviço indisponível há mais de 24h.
+192,156,2,CANCELAMENTO,BAIXA,FECHADO,2025-12-20 17:03:07,2025-12-27 13:36:56,9873,Pedido de cancelamento do serviço.
+193,1,6,CANCELAMENTO,BAIXA,ABERTO,2026-01-29 16:59:55,,1331,Velocidade abaixo do contratado.
+194,65,5,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2026-01-11 12:32:00,,475,Solicitação de segunda via de fatura.
+195,141,3,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-09-05 18:47:58,,868,Equipamento com defeito aparente.
+196,151,7,FINANCEIRO,BAIXA,FECHADO,2026-02-12 16:47:20,2026-02-21 09:01:09,12493,Serviço indisponível há mais de 24h.
+197,159,4,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-08-25 11:00:39,,952,Latência elevada em horário de pico.
+198,171,4,SEM SINAL,BAIXA,ABERTO,2025-06-19 10:11:25,,66,Sem acesso à internet desde ontem.
+199,19,3,MANUTENÇÃO,ALTA,ABERTO,2025-10-18 18:07:00,,1349,Serviço indisponível há mais de 24h.
+200,103,6,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2025-05-04 09:22:11,,34,Sem acesso à internet desde ontem.
+201,34,2,LENTIDÃO,BAIXA,ABERTO,2025-09-20 15:10:54,,1079,Cliente relata instabilidade na conexão.
+202,59,4,FINANCEIRO,ALTA,EM_ATENDIMENTO,2025-02-01 04:37:55,,879,Latência elevada em horário de pico.
+203,149,8,INSTALAÇÃO,BAIXA,ABERTO,2025-01-31 23:15:33,,788,Configuração de roteador necessária.
+204,168,8,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-03-21 07:56:38,,1341,Configuração de roteador necessária.
+205,113,6,INSTALAÇÃO,BAIXA,ABERTO,2025-12-26 08:27:31,,922,Serviço indisponível há mais de 24h.
+206,92,4,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2025-06-27 12:46:16,,35,Cliente relata instabilidade na conexão.
+207,57,6,CANCELAMENTO,BAIXA,EM_ATENDIMENTO,2025-11-27 16:52:15,,1208,Queda frequente de conexão.
+208,27,3,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-03-19 02:23:28,,317,Cliente relata instabilidade na conexão.
+209,65,8,FINANCEIRO,ALTA,FECHADO,2025-09-07 18:06:44,2025-09-15 12:17:54,11171,Equipamento com defeito aparente.
+210,100,8,LENTIDÃO,MEDIA,ABERTO,2025-12-21 08:12:09,,313,Cliente relata instabilidade na conexão.
+211,8,2,CANCELAMENTO,BAIXA,FECHADO,2025-07-16 15:38:20,2025-07-18 00:15:50,1957,Serviço indisponível há mais de 24h.
+212,168,1,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2025-10-23 14:28:33,,744,Sem acesso à internet desde ontem.
+213,13,7,FINANCEIRO,ALTA,FECHADO,2025-07-31 05:02:46,2025-08-09 02:24:35,12801,Configuração de roteador necessária.
+214,116,2,CANCELAMENTO,BAIXA,ABERTO,2025-05-21 22:32:35,,1389,Sem acesso à internet desde ontem.
+215,122,3,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-12-05 12:26:36,,265,Queda frequente de conexão.
+216,176,6,FINANCEIRO,BAIXA,ABERTO,2026-03-09 03:52:07,,498,Solicitação de segunda via de fatura.
+217,152,4,LENTIDÃO,MEDIA,ABERTO,2025-08-28 17:07:51,,1215,Queda frequente de conexão.
+218,68,4,MANUTENÇÃO,ALTA,ABERTO,2025-05-10 01:13:36,,850,Cliente relata instabilidade na conexão.
+219,162,3,SEM SINAL,BAIXA,EM_ATENDIMENTO,2026-01-05 20:08:20,,821,Pedido de cancelamento do serviço.
+220,67,6,SEM SINAL,BAIXA,ABERTO,2025-04-25 07:17:15,,233,Configuração de roteador necessária.
+221,12,8,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2025-07-03 05:59:15,,307,Sem acesso à internet desde ontem.
+222,169,6,MANUTENÇÃO,MEDIA,ABERTO,2025-03-24 17:54:55,,745,Cliente relata instabilidade na conexão.
+223,105,7,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-02-23 09:53:34,,1297,Solicitação de segunda via de fatura.
+224,56,1,LENTIDÃO,ALTA,EM_ATENDIMENTO,2025-03-31 07:47:11,,410,Serviço indisponível há mais de 24h.
+225,155,8,CANCELAMENTO,MEDIA,EM_ATENDIMENTO,2025-12-03 19:46:58,,88,Pedido de cancelamento do serviço.
+226,74,4,SEM SINAL,MEDIA,FECHADO,2025-02-22 21:45:10,2025-03-02 22:18:04,11552,Serviço indisponível há mais de 24h.
+227,140,7,SEM SINAL,BAIXA,FECHADO,2025-04-01 14:53:54,2025-04-05 17:15:17,5901,Configuração de roteador necessária.
+228,71,7,INSTALAÇÃO,MEDIA,FECHADO,2026-02-21 00:25:47,2026-02-21 04:20:53,235,Queda frequente de conexão.
+229,135,8,INSTALAÇÃO,ALTA,ABERTO,2025-08-30 10:30:20,,274,Equipamento com defeito aparente.
+230,180,3,SEM SINAL,BAIXA,FECHADO,2025-04-16 16:10:22,2025-04-22 10:41:24,8311,Equipamento com defeito aparente.
+231,93,2,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-07-21 09:39:19,,261,Equipamento com defeito aparente.
+232,143,6,SEM SINAL,MEDIA,ABERTO,2026-03-24 12:39:53,,1406,Cliente relata instabilidade na conexão.
+233,129,6,MANUTENÇÃO,ALTA,ABERTO,2025-01-13 20:25:45,,1124,Latência elevada em horário de pico.
+234,114,4,SEM SINAL,MEDIA,ABERTO,2025-03-22 12:43:40,,686,Serviço indisponível há mais de 24h.
+235,144,8,LENTIDÃO,MEDIA,ABERTO,2026-04-28 17:39:05,,1171,Serviço indisponível há mais de 24h.
+236,82,8,LENTIDÃO,MEDIA,EM_ATENDIMENTO,2025-12-01 16:32:50,,33,Pedido de cancelamento do serviço.
+237,36,4,LENTIDÃO,BAIXA,ABERTO,2025-07-23 05:02:43,,975,Sem acesso à internet desde ontem.
+238,59,2,LENTIDÃO,BAIXA,EM_ATENDIMENTO,2025-09-18 08:33:24,,445,Sem acesso à internet desde ontem.
+239,7,1,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2025-07-19 02:24:58,,245,Latência elevada em horário de pico.
+240,125,1,MANUTENÇÃO,BAIXA,ABERTO,2025-12-23 01:18:00,,366,Solicitação de segunda via de fatura.
+241,168,3,INSTALAÇÃO,BAIXA,FECHADO,2025-04-17 10:59:03,2025-04-17 15:15:22,256,Cliente relata instabilidade na conexão.
+242,62,2,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2026-01-23 02:51:42,,557,Pedido de cancelamento do serviço.
+243,140,1,INSTALAÇÃO,BAIXA,ABERTO,2025-01-22 10:24:03,,562,Configuração de roteador necessária.
+244,92,2,LENTIDÃO,MEDIA,EM_ATENDIMENTO,2025-04-26 08:21:43,,1423,Velocidade abaixo do contratado.
+245,148,3,FINANCEIRO,BAIXA,EM_ATENDIMENTO,2025-10-25 10:00:12,,850,Configuração de roteador necessária.
+246,157,8,MANUTENÇÃO,MEDIA,FECHADO,2025-01-20 18:24:08,2025-01-26 06:00:39,7896,Pedido de cancelamento do serviço.
+247,6,4,MANUTENÇÃO,MEDIA,ABERTO,2025-10-03 18:20:26,,885,Velocidade abaixo do contratado.
+248,85,3,CANCELAMENTO,MEDIA,EM_ATENDIMENTO,2026-02-02 17:46:07,,1290,Cliente relata instabilidade na conexão.
+249,117,2,FINANCEIRO,BAIXA,ABERTO,2025-08-04 11:59:56,,744,Queda frequente de conexão.
+250,125,1,SEM SINAL,ALTA,FECHADO,2025-05-21 00:44:30,2025-05-21 15:34:10,889,Cliente relata instabilidade na conexão.
+251,41,3,FINANCEIRO,ALTA,FECHADO,2025-01-14 19:19:46,2025-01-15 23:17:19,1677,Pedido de cancelamento do serviço.
+252,43,3,CANCELAMENTO,ALTA,ABERTO,2025-07-17 02:04:30,,499,Configuração de roteador necessária.
+253,142,4,FINANCEIRO,ALTA,EM_ATENDIMENTO,2025-08-23 00:00:45,,1129,Serviço indisponível há mais de 24h.
+254,169,7,SEM SINAL,BAIXA,ABERTO,2025-10-04 18:43:47,,586,Configuração de roteador necessária.
+255,144,7,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2025-07-08 08:50:41,,135,Velocidade abaixo do contratado.
+256,117,3,INSTALAÇÃO,ALTA,ABERTO,2026-03-10 04:23:10,,272,Pedido de cancelamento do serviço.
+257,74,5,LENTIDÃO,ALTA,ABERTO,2026-04-01 16:15:33,,761,Pedido de cancelamento do serviço.
+258,121,1,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2025-02-11 04:46:21,,193,Configuração de roteador necessária.
+259,105,3,FINANCEIRO,ALTA,ABERTO,2025-08-27 09:43:42,,1264,Pedido de cancelamento do serviço.
+260,105,5,CANCELAMENTO,ALTA,FECHADO,2025-07-21 08:25:17,2025-07-25 06:40:03,5654,Equipamento com defeito aparente.
+261,128,3,INSTALAÇÃO,BAIXA,FECHADO,2025-10-17 04:38:51,2025-10-25 10:49:56,11891,Cliente relata instabilidade na conexão.
+262,144,6,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-06-16 00:26:49,,77,Pedido de cancelamento do serviço.
+263,101,1,MANUTENÇÃO,MEDIA,ABERTO,2025-05-28 04:21:02,,1163,Queda frequente de conexão.
+264,32,2,LENTIDÃO,ALTA,ABERTO,2025-03-08 04:05:53,,414,Equipamento com defeito aparente.
+265,137,7,LENTIDÃO,ALTA,FECHADO,2025-07-09 16:27:48,2025-07-13 16:57:42,5789,Velocidade abaixo do contratado.
+266,96,8,INSTALAÇÃO,BAIXA,FECHADO,2025-06-11 07:32:12,2025-06-16 17:39:20,7807,Sem acesso à internet desde ontem.
+267,109,4,CANCELAMENTO,MEDIA,FECHADO,2025-05-17 18:15:51,2025-05-26 17:32:52,12917,Velocidade abaixo do contratado.
+268,56,4,LENTIDÃO,ALTA,ABERTO,2026-04-20 17:41:53,,1369,Equipamento com defeito aparente.
+269,47,1,LENTIDÃO,BAIXA,FECHADO,2025-07-22 12:14:11,2025-07-25 06:58:40,4004,Velocidade abaixo do contratado.
+270,83,1,CANCELAMENTO,BAIXA,ABERTO,2025-09-25 19:59:51,,1346,Cliente relata instabilidade na conexão.
+271,91,1,INSTALAÇÃO,MEDIA,FECHADO,2025-09-03 16:24:10,2025-09-04 07:03:21,879,Velocidade abaixo do contratado.
+272,76,4,CANCELAMENTO,ALTA,FECHADO,2025-07-23 08:48:28,2025-07-31 12:59:31,11771,Queda frequente de conexão.
+273,131,4,SEM SINAL,MEDIA,FECHADO,2026-02-10 15:32:38,2026-02-12 11:05:54,2613,Equipamento com defeito aparente.
+274,80,2,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2026-04-27 04:44:46,,590,Queda frequente de conexão.
+275,7,1,LENTIDÃO,ALTA,EM_ATENDIMENTO,2025-09-10 14:10:55,,1107,Cliente relata instabilidade na conexão.
+276,58,4,SEM SINAL,BAIXA,FECHADO,2025-01-18 15:28:44,2025-01-23 20:56:49,7528,Latência elevada em horário de pico.
+277,85,1,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-10-17 03:14:44,,1006,Latência elevada em horário de pico.
+278,3,6,CANCELAMENTO,BAIXA,EM_ATENDIMENTO,2025-12-23 04:05:25,,833,Serviço indisponível há mais de 24h.
+279,108,1,MANUTENÇÃO,MEDIA,FECHADO,2025-11-05 18:41:18,2025-11-13 22:38:14,11756,Latência elevada em horário de pico.
+280,18,2,CANCELAMENTO,MEDIA,FECHADO,2025-07-14 06:12:41,2025-07-21 19:57:52,10905,Solicitação de segunda via de fatura.
+281,126,3,CANCELAMENTO,ALTA,ABERTO,2026-02-20 03:09:18,,1333,Cliente relata instabilidade na conexão.
+282,93,7,LENTIDÃO,MEDIA,FECHADO,2025-02-02 01:27:17,2025-02-03 16:21:20,2334,Latência elevada em horário de pico.
+283,19,8,FINANCEIRO,BAIXA,ABERTO,2025-10-16 04:23:52,,129,Configuração de roteador necessária.
+284,62,5,LENTIDÃO,BAIXA,FECHADO,2025-07-31 22:31:09,2025-08-02 08:30:15,2039,Cliente relata instabilidade na conexão.
+285,35,1,INSTALAÇÃO,BAIXA,FECHADO,2025-10-23 10:45:30,2025-10-29 00:05:26,7999,Serviço indisponível há mais de 24h.
+286,94,1,MANUTENÇÃO,MEDIA,ABERTO,2025-09-13 09:22:22,,493,Latência elevada em horário de pico.
+287,103,5,LENTIDÃO,BAIXA,FECHADO,2025-01-19 13:12:26,2025-01-24 07:23:28,6851,Configuração de roteador necessária.
+288,180,5,FINANCEIRO,BAIXA,ABERTO,2025-04-16 01:01:51,,864,Cliente relata instabilidade na conexão.
+289,130,1,INSTALAÇÃO,MEDIA,ABERTO,2025-10-24 14:46:11,,1017,Serviço indisponível há mais de 24h.
+290,20,7,CANCELAMENTO,ALTA,ABERTO,2026-04-16 16:34:24,,120,Serviço indisponível há mais de 24h.
+291,11,7,MANUTENÇÃO,ALTA,EM_ATENDIMENTO,2025-12-31 04:20:17,,335,Serviço indisponível há mais de 24h.
+292,14,5,LENTIDÃO,MEDIA,FECHADO,2025-01-01 18:45:08,2025-01-07 19:46:12,8701,Queda frequente de conexão.
+293,26,7,LENTIDÃO,MEDIA,FECHADO,2026-01-07 07:52:04,2026-01-09 03:46:01,2633,Cliente relata instabilidade na conexão.
+294,68,5,INSTALAÇÃO,MEDIA,ABERTO,2026-01-08 17:11:00,,1297,Solicitação de segunda via de fatura.
+295,60,7,INSTALAÇÃO,BAIXA,ABERTO,2025-01-07 17:21:01,,1112,Queda frequente de conexão.
+296,161,8,FINANCEIRO,MEDIA,FECHADO,2025-06-20 06:22:37,2025-06-27 20:19:02,10916,Serviço indisponível há mais de 24h.
+297,68,3,FINANCEIRO,BAIXA,EM_ATENDIMENTO,2026-02-11 21:34:41,,1105,Latência elevada em horário de pico.
+298,129,1,SEM SINAL,ALTA,FECHADO,2026-01-08 07:07:14,2026-01-09 19:45:11,2197,Equipamento com defeito aparente.
+299,51,3,MANUTENÇÃO,MEDIA,FECHADO,2025-02-10 16:17:31,2025-02-14 13:11:50,5574,Serviço indisponível há mais de 24h.
+300,158,7,LENTIDÃO,BAIXA,ABERTO,2025-07-22 00:51:39,,1258,Cliente relata instabilidade na conexão.
+301,20,6,FINANCEIRO,ALTA,EM_ATENDIMENTO,2025-03-28 11:03:14,,969,Equipamento com defeito aparente.
+302,113,7,INSTALAÇÃO,ALTA,FECHADO,2025-02-12 15:44:53,2025-02-12 17:01:43,76,Cliente relata instabilidade na conexão.
+303,4,7,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-08-05 12:34:41,,681,Velocidade abaixo do contratado.
+304,47,1,LENTIDÃO,MEDIA,EM_ATENDIMENTO,2025-04-30 03:10:52,,951,Pedido de cancelamento do serviço.
+305,81,2,INSTALAÇÃO,ALTA,FECHADO,2025-02-03 21:01:02,2025-02-04 20:33:51,1412,Queda frequente de conexão.
+306,45,2,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-02-12 07:09:32,,338,Configuração de roteador necessária.
+307,143,6,FINANCEIRO,ALTA,FECHADO,2025-01-01 03:04:48,2025-01-08 03:05:54,10081,Velocidade abaixo do contratado.
+308,87,1,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2025-07-28 09:05:45,,209,Configuração de roteador necessária.
+309,148,7,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2025-10-14 04:38:38,,1316,Latência elevada em horário de pico.
+310,111,4,LENTIDÃO,ALTA,EM_ATENDIMENTO,2026-01-15 08:23:12,,757,Pedido de cancelamento do serviço.
+311,45,5,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-03-17 14:52:12,,989,Queda frequente de conexão.
+312,35,1,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-07-23 17:52:37,,1156,Equipamento com defeito aparente.
+313,25,2,CANCELAMENTO,MEDIA,EM_ATENDIMENTO,2025-10-17 04:59:02,,277,Equipamento com defeito aparente.
+314,69,4,MANUTENÇÃO,MEDIA,FECHADO,2025-08-05 17:03:10,2025-08-07 08:19:15,2356,Sem acesso à internet desde ontem.
+315,70,2,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-01-24 10:27:14,,1023,Serviço indisponível há mais de 24h.
+316,85,7,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-09-14 01:43:04,,381,Pedido de cancelamento do serviço.
+317,38,6,FINANCEIRO,BAIXA,FECHADO,2025-08-01 09:38:19,2025-08-04 23:53:03,5174,Configuração de roteador necessária.
+318,10,6,MANUTENÇÃO,ALTA,ABERTO,2025-02-18 18:45:09,,1406,Serviço indisponível há mais de 24h.
+319,59,1,MANUTENÇÃO,MEDIA,ABERTO,2025-11-25 08:43:38,,839,Pedido de cancelamento do serviço.
+320,162,6,CANCELAMENTO,BAIXA,EM_ATENDIMENTO,2025-05-22 02:51:51,,495,Latência elevada em horário de pico.
+321,55,3,FINANCEIRO,MEDIA,EM_ATENDIMENTO,2025-06-20 11:56:54,,1017,Velocidade abaixo do contratado.
+322,11,1,LENTIDÃO,MEDIA,ABERTO,2025-01-22 17:14:13,,161,Queda frequente de conexão.
+323,128,4,MANUTENÇÃO,MEDIA,FECHADO,2025-04-08 18:52:31,2025-04-17 22:33:17,13180,Equipamento com defeito aparente.
+324,117,8,SEM SINAL,MEDIA,EM_ATENDIMENTO,2025-09-21 18:50:41,,552,Queda frequente de conexão.
+325,8,8,SEM SINAL,ALTA,EM_ATENDIMENTO,2025-01-29 09:04:38,,150,Pedido de cancelamento do serviço.
+326,60,5,MANUTENÇÃO,ALTA,FECHADO,2025-03-15 21:53:34,2025-03-18 13:37:17,3823,Velocidade abaixo do contratado.
+327,118,6,FINANCEIRO,ALTA,EM_ATENDIMENTO,2025-04-28 12:55:51,,80,Solicitação de segunda via de fatura.
+328,157,1,INSTALAÇÃO,ALTA,ABERTO,2026-04-08 05:55:06,,987,Pedido de cancelamento do serviço.
+329,46,4,MANUTENÇÃO,MEDIA,EM_ATENDIMENTO,2026-02-13 00:16:44,,1373,Cliente relata instabilidade na conexão.
+330,137,3,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-03-31 03:42:33,,929,Velocidade abaixo do contratado.
+331,155,6,LENTIDÃO,BAIXA,ABERTO,2025-08-12 17:25:48,,669,Queda frequente de conexão.
+332,12,3,SEM SINAL,MEDIA,EM_ATENDIMENTO,2026-03-28 04:54:34,,444,Sem acesso à internet desde ontem.
+333,9,1,CANCELAMENTO,ALTA,ABERTO,2025-09-21 00:26:55,,1240,Queda frequente de conexão.
+334,17,2,SEM SINAL,ALTA,ABERTO,2026-01-04 15:14:03,,927,Pedido de cancelamento do serviço.
+335,83,6,MANUTENÇÃO,MEDIA,FECHADO,2025-10-19 10:31:14,2025-10-29 08:14:17,14263,Queda frequente de conexão.
+336,114,6,CANCELAMENTO,MEDIA,ABERTO,2025-04-06 20:37:27,,740,Solicitação de segunda via de fatura.
+337,144,3,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2025-10-12 18:22:28,,972,Serviço indisponível há mais de 24h.
+338,124,8,MANUTENÇÃO,BAIXA,ABERTO,2025-01-03 00:26:08,,850,Pedido de cancelamento do serviço.
+339,94,5,LENTIDÃO,ALTA,FECHADO,2026-01-08 17:10:20,2026-01-17 11:45:09,12634,Queda frequente de conexão.
+340,137,8,FINANCEIRO,ALTA,FECHADO,2025-05-25 07:48:13,2025-05-25 17:27:29,579,Pedido de cancelamento do serviço.
+341,56,1,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2026-02-26 01:34:58,,1309,Configuração de roteador necessária.
+342,54,2,MANUTENÇÃO,BAIXA,FECHADO,2025-06-16 11:58:21,2025-06-24 02:51:49,10973,Latência elevada em horário de pico.
+343,72,3,LENTIDÃO,ALTA,EM_ATENDIMENTO,2025-10-13 09:15:23,,343,Configuração de roteador necessária.
+344,9,1,MANUTENÇÃO,BAIXA,EM_ATENDIMENTO,2025-01-23 23:14:15,,404,Configuração de roteador necessária.
+345,36,8,INSTALAÇÃO,ALTA,EM_ATENDIMENTO,2025-01-31 10:18:48,,1368,Velocidade abaixo do contratado.
+346,90,8,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2026-02-13 19:13:57,,534,Velocidade abaixo do contratado.
+347,153,7,INSTALAÇÃO,ALTA,ABERTO,2025-08-03 08:34:23,,1193,Queda frequente de conexão.
+348,49,3,MANUTENÇÃO,BAIXA,ABERTO,2026-04-30 22:58:59,,879,Velocidade abaixo do contratado.
+349,6,6,SEM SINAL,BAIXA,EM_ATENDIMENTO,2025-03-21 12:05:16,,958,Queda frequente de conexão.
+350,126,1,LENTIDÃO,BAIXA,ABERTO,2025-08-30 17:32:48,,650,Configuração de roteador necessária.
+351,135,6,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-05-30 21:36:18,,304,Pedido de cancelamento do serviço.
+352,135,3,CANCELAMENTO,ALTA,FECHADO,2025-09-23 00:30:34,2025-09-24 10:51:38,2061,Queda frequente de conexão.
+353,142,8,INSTALAÇÃO,MEDIA,EM_ATENDIMENTO,2025-09-11 11:42:33,,625,Cliente relata instabilidade na conexão.
+354,97,6,FINANCEIRO,MEDIA,ABERTO,2025-08-09 12:55:30,,444,Latência elevada em horário de pico.
+355,20,4,CANCELAMENTO,BAIXA,FECHADO,2025-12-04 09:53:34,2025-12-12 16:39:18,11925,Solicitação de segunda via de fatura.
+356,140,2,INSTALAÇÃO,BAIXA,EM_ATENDIMENTO,2026-02-03 07:33:29,,277,Queda frequente de conexão.
+357,138,6,CANCELAMENTO,ALTA,EM_ATENDIMENTO,2025-08-25 18:49:27,,419,Serviço indisponível há mais de 24h.
+358,66,4,INSTALAÇÃO,BAIXA,FECHADO,2025-06-15 02:03:55,2025-06-23 09:44:36,11980,Equipamento com defeito aparente.
+359,157,1,INSTALAÇÃO,ALTA,FECHADO,2025-11-10 16:01:57,2025-11-18 06:38:18,10956,Solicitação de segunda via de fatura.
+360,40,1,LENTIDÃO,BAIXA,ABERTO,2025-11-05 09:28:06,,1203,Serviço indisponível há mais de 24h.

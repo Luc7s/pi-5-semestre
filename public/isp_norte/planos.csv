@@ -1,0 +1,8 @@
+id_plano,nome,download_mbps,upload_mbps,valor,tipo_tecnologia,franquia_gb
+1,200MB Cabo,200,104,133.65,CABO,500
+2,10MB Radio,10,5,39.9,RADIO,5000
+3,100MB Cabo,100,53,77.24,CABO,200
+4,30MB Wireless,30,16,39.9,WIRELESS,100
+5,30MB Wireless,30,14,39.9,WIRELESS,500
+6,20MB Wireless,20,5,39.9,WIRELESS,500
+7,1000MB Fibra,1000,483,458.82,FIBRA,2000

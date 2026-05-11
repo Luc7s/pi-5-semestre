@@ -1,0 +1,11 @@
+id_tecnico,nome,equipe,status,produtividade_score
+1,Maria Fernanda Lopes,Instalação,ATIVO,18.18
+2,Renata Sousa,Suporte,ATIVO,24.04
+3,Katia Ferreira,NOC,ATIVO,57.04
+4,Yara Oliveira,Infra,ATIVO,71.85
+5,Patrícia Ramos,NOC,ATIVO,92.25
+6,Ubirajara Marques,NOC,ATIVO,72.8
+7,Maria Fernanda Almeida,Instalação,ATIVO,40.07
+8,Fernanda Carvalho,NOC,ATIVO,80.81
+9,Zelia Lopes,NOC,ATIVO,56.78
+10,Rodrigo Santos,NOC,ATIVO,88.08

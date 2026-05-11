@@ -1,0 +1,15 @@
+id_tecnico,nome,equipe,status,produtividade_score
+1,Eliane Cardoso,Suporte,ATIVO,87.7
+2,Camila Nunes,Infra,ATIVO,48.07
+3,Isabel Oliveira,NOC,ATIVO,27.94
+4,Leonardo Araújo,Instalação,ATIVO,87.33
+5,Aline Cardoso,Instalação,ATIVO,47.89
+6,Claudio Oliveira,Instalação,ATIVO,77.0
+7,Isabel Cardoso,Suporte,ATIVO,34.11
+8,Maria Fernanda Ribeiro,Infra,ATIVO,13.44
+9,Amanda Silva,Instalação,ATIVO,28.96
+10,Camila Pereira,NOC,ATIVO,21.35
+11,Vanessa Martins,Suporte,ATIVO,97.52
+12,Gustavo Nascimento,Instalação,ATIVO,36.59
+13,Anderson Freitas,Instalação,ATIVO,96.78
+14,João Pedro Martins,Suporte,ATIVO,44.85

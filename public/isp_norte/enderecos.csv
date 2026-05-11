@@ -1,0 +1,181 @@
+id_endereco,cep,rua,numero,bairro,cidade,estado,complemento
+1,40751628,Avenida JK,630,Boa Viagem,Macapá,AP,Apto 101
+2,72291173,Rua Goiás,4384,Parque Industrial,Manaus,AM,Bloco A
+3,59781950,Rua 15 de Novembro,78,Copacabana,Manaus,AM,Apto 34
+4,67953616,Rua Amazonas,2276,Vila Nova,Manaus,AM,Apto 34
+5,58692093,Avenida Rio Branco,3893,Boa Viagem,Macapá,AP,Conj. 22
+6,51781189,Rua Amazonas,4347,Centro,Boa Vista,RR,Apto 12
+7,14294018,Avenida Rio Branco,2833,Lourdes,Manaus,AM,Conj. 22
+8,91855543,Rua Boa Viagem,3774,Alto da Boa Vista,Manaus,AM,Apto 34
+9,83462152,Rua Coronel Fausto,1143,Vila Nova,Belém,PA,Apto 34
+10,55306080,Rua Tiradentes,554,Jardim América,Porto Velho,RO,Bloco A
+11,17716624,Rua Goiás,2283,Meireles,Macapá,AP,Apto 12
+12,30675485,Rua Paraná,3819,Pinheiros,Porto Velho,RO,Apto 101
+13,80382435,Avenida Atlântica,2002,Parque Industrial,Manaus,AM,Sala 5
+14,11625537,Rua das Flores,3240,Serra,Belém,PA,Conj. 22
+15,15967062,Avenida Atlântica,1954,Copacabana,Boa Vista,RR,Conj. 22
+16,84133428,Avenida Rio Branco,4386,Meireles,Belém,PA,Bloco A
+17,27951833,Rua Minas Gerais,2831,Aldeota,Manaus,AM,Apto 101
+18,95679511,Avenida Brasil,1806,Funcionários,Macapá,AP,Apto 12
+19,29881154,Rua Santos Dumont,1195,Meireles,Belém,PA,Apto 12
+20,13191941,Rua Coronel Fausto,1659,Aldeota,Porto Velho,RO,Casa
+21,71524073,Rua Senador Dantas,4556,Meireles,Belém,PA,Sala 5
+22,44301111,Avenida das Américas,3565,Pinheiros,Porto Velho,RO,Conj. 22
+23,15436603,Avenida das Américas,407,Savassi,Porto Velho,RO,Bloco A
+24,68856857,Avenida Brasil,2204,Lourdes,Macapá,AP,Casa
+25,72432617,Rua Boa Viagem,478,Centro,Manaus,AM,Apto 101
+26,99561915,Rua Paraná,1176,Santa Efigênia,Macapá,AP,
+27,45699119,Rua Boa Viagem,993,Vila Nova,Manaus,AM,Conj. 22
+28,79852342,Rua 7 de Setembro,1203,Santa Efigênia,Porto Velho,RO,Apto 101
+29,45591816,Rua das Flores,1954,Aldeota,Manaus,AM,Casa
+30,22898133,Avenida das Américas,1576,Boa Viagem,Boa Vista,RR,Apto 34
+31,99227093,Rua Goiás,3677,Alto da Boa Vista,Boa Vista,RR,
+32,79330847,Rua Professor Lima,1858,Parque Industrial,Belém,PA,
+33,78254154,Avenida Paulista,4726,Santa Efigênia,Porto Velho,RO,Apto 34
+34,24829153,Avenida Brasil,3673,Serra,Manaus,AM,Apto 12
+35,64078280,Avenida Paulista,489,Parque Industrial,Porto Velho,RO,Sala 5
+36,18296612,Rua Santos Dumont,2435,Barra da Tijuca,Boa Vista,RR,Casa
+37,62132767,Rua Senador Dantas,3105,Alto da Boa Vista,Belém,PA,Bloco A
+38,42231986,Rua Minas Gerais,3190,Moema,Manaus,AM,Conj. 22
+39,36895565,Avenida JK,1239,Serra,Belém,PA,Apto 34
+40,68925742,Avenida Getúlio Vargas,1587,Copacabana,Macapá,AP,
+41,54185758,Avenida Brasil,1836,Barra da Tijuca,Belém,PA,Sala 5
+42,60349491,Avenida Paulista,2085,Savassi,Manaus,AM,Bloco A
+43,92824469,Rua Paraná,455,Pituba,Macapá,AP,Sala 5
+44,33681849,Rua das Flores,3042,Santa Efigênia,Manaus,AM,
+45,15834957,Rua 15 de Novembro,465,Moema,Macapá,AP,
+46,26839968,Avenida Getúlio Vargas,3207,Parque Industrial,Macapá,AP,Apto 34
+47,98733425,Rua Coronel Fausto,2209,Aldeota,Macapá,AP,Casa
+48,48190763,Rua Tiradentes,1132,Boa Viagem,Boa Vista,RR,Conj. 22
+49,41031029,Avenida JK,4306,Jardim América,Porto Velho,RO,
+50,24407456,Rua das Flores,4014,Barra da Tijuca,Boa Vista,RR,Conj. 22
+51,93653749,Rua Minas Gerais,1118,Aldeota,Porto Velho,RO,Conj. 22
+52,28313509,Rua Coronel Fausto,525,Boa Viagem,Belém,PA,Apto 12
+53,74636506,Rua Santos Dumont,4435,Jardim América,Boa Vista,RR,Conj. 22
+54,56404232,Rua Tiradentes,1349,Vila Nova,Porto Velho,RO,Casa
+55,78437074,Avenida JK,3429,Boa Viagem,Boa Vista,RR,
+56,88416221,Rua Santos Dumont,105,Boa Viagem,Porto Velho,RO,Sala 5
+57,81015967,Avenida Paulista,4608,Barra da Tijuca,Belém,PA,Casa
+58,85590078,Rua 7 de Setembro,1581,Alto da Boa Vista,Boa Vista,RR,
+59,35194211,Avenida Getúlio Vargas,978,Serra,Boa Vista,RR,Apto 34
+60,77088976,Rua Minas Gerais,1507,Alto da Boa Vista,Macapá,AP,Apto 34
+61,76983315,Avenida JK,3941,Jardim América,Belém,PA,Apto 34
+62,20019622,Avenida Rio Branco,2055,Boa Viagem,Porto Velho,RO,
+63,53229629,Avenida Brasil,1266,Copacabana,Manaus,AM,Casa
+64,64953949,Avenida das Américas,1626,Meireles,Belém,PA,Apto 34
+65,54886394,Rua 15 de Novembro,3151,Meireles,Boa Vista,RR,Casa
+66,50487702,Rua Minas Gerais,2342,Funcionários,Boa Vista,RR,Apto 101
+67,98638016,Avenida Paulista,91,Boa Viagem,Belém,PA,Apto 12
+68,68488741,Rua Amazonas,2055,Pinheiros,Boa Vista,RR,Conj. 22
+69,87538237,Rua Goiás,1027,Parque Industrial,Macapá,AP,Apto 12
+70,63202342,Rua das Flores,2484,Boa Viagem,Macapá,AP,Apto 34
+71,89967474,Rua Tiradentes,500,Serra,Boa Vista,RR,Bloco A
+72,20993310,Rua Amazonas,1679,Lourdes,Boa Vista,RR,Sala 5
+73,33152427,Avenida Brasil,3162,Aldeota,Manaus,AM,Casa
+74,74975730,Avenida Paulista,1895,Aldeota,Boa Vista,RR,Apto 34
+75,76566136,Rua Coronel Fausto,1933,Barra da Tijuca,Manaus,AM,Conj. 22
+76,19282367,Avenida JK,3592,Aldeota,Porto Velho,RO,
+77,75456332,Avenida Brasil,593,Aldeota,Porto Velho,RO,Bloco A
+78,53925741,Rua 7 de Setembro,478,Vila Nova,Boa Vista,RR,Conj. 22
+79,50245106,Avenida das Américas,2250,Pinheiros,Macapá,AP,Apto 34
+80,37191627,Avenida Paulista,4232,Funcionários,Boa Vista,RR,Sala 5
+81,88013178,Rua Santos Dumont,1181,Aldeota,Porto Velho,RO,
+82,91995884,Avenida JK,2566,Serra,Belém,PA,Sala 5
+83,86411309,Avenida Atlântica,1193,Casa Forte,Porto Velho,RO,Casa
+84,18242138,Rua das Flores,2528,Aldeota,Macapá,AP,Casa
+85,54393596,Rua Amazonas,611,Barra da Tijuca,Belém,PA,Apto 12
+86,82297688,Rua Paraná,1247,Aldeota,Porto Velho,RO,
+87,42374083,Avenida Brasil,4331,Centro,Belém,PA,Sala 5
+88,63532724,Rua 7 de Setembro,3769,Meireles,Boa Vista,RR,Apto 12
+89,61365095,Rua Tiradentes,2749,Casa Forte,Macapá,AP,Apto 12
+90,24515359,Rua Paraná,2515,Lourdes,Boa Vista,RR,Conj. 22
+91,66202655,Rua Goiás,1264,Centro,Manaus,AM,Casa
+92,31407715,Rua Santos Dumont,699,Funcionários,Macapá,AP,Apto 34
+93,89541584,Rua Minas Gerais,1551,Boa Viagem,Boa Vista,RR,Conj. 22
+94,31516876,Rua Minas Gerais,2752,Boa Viagem,Manaus,AM,Apto 12
+95,96090236,Rua Boa Viagem,2280,Jardim América,Belém,PA,Apto 34
+96,91500887,Avenida Brasil,3322,Jardim América,Porto Velho,RO,Apto 34
+97,98874182,Rua Professor Lima,365,Lourdes,Macapá,AP,Casa
+98,36069916,Avenida Getúlio Vargas,696,Boa Viagem,Belém,PA,Apto 34
+99,33653292,Rua Tiradentes,4312,Serra,Macapá,AP,Bloco A
+100,20486273,Rua Santos Dumont,4209,Centro,Boa Vista,RR,Apto 101
+101,81955596,Rua Coronel Fausto,1294,Copacabana,Belém,PA,Conj. 22
+102,34417900,Rua Santos Dumont,3694,Boa Viagem,Manaus,AM,Casa
+103,17500132,Rua Professor Lima,4945,Centro,Belém,PA,Apto 34
+104,37352351,Avenida Atlântica,1946,Santa Efigênia,Porto Velho,RO,Apto 12
+105,16450435,Rua Goiás,2037,Santa Efigênia,Manaus,AM,Conj. 22
+106,58269360,Rua 7 de Setembro,1985,Meireles,Manaus,AM,Sala 5
+107,16843085,Rua Boa Viagem,3644,Boa Viagem,Belém,PA,Sala 5
+108,19971528,Rua das Flores,313,Parque Industrial,Boa Vista,RR,Apto 12
+109,28858096,Rua Boa Viagem,3245,Barra da Tijuca,Manaus,AM,
+110,27290252,Rua Senador Dantas,904,Santa Efigênia,Manaus,AM,Apto 101
+111,25083662,Avenida Getúlio Vargas,2697,Alto da Boa Vista,Porto Velho,RO,Bloco A
+112,87562653,Rua Boa Viagem,1948,Meireles,Macapá,AP,Apto 34
+113,94049268,Rua Coronel Fausto,3486,Copacabana,Belém,PA,
+114,94743604,Avenida das Américas,1605,Jardim América,Boa Vista,RR,Apto 34
+115,74358293,Avenida Atlântica,4553,Lourdes,Macapá,AP,Sala 5
+116,71629015,Rua Paraná,2906,Copacabana,Manaus,AM,Sala 5
+117,42840707,Avenida JK,2800,Pinheiros,Macapá,AP,Bloco A
+118,80425100,Rua Amazonas,2617,Moema,Manaus,AM,Apto 12
+119,89805051,Rua Professor Lima,4829,Funcionários,Macapá,AP,Conj. 22
+120,96969917,Avenida Atlântica,2064,Moema,Belém,PA,
+121,59167067,Rua Goiás,3472,Funcionários,Manaus,AM,Apto 12
+122,33954003,Rua Coronel Fausto,74,Copacabana,Porto Velho,RO,Apto 34
+123,62990497,Avenida Rio Branco,2340,Lourdes,Boa Vista,RR,Apto 12
+124,24208104,Rua Minas Gerais,1095,Savassi,Boa Vista,RR,
+125,76615982,Rua 7 de Setembro,2022,Centro,Belém,PA,Bloco A
+126,45614897,Avenida Getúlio Vargas,553,Moema,Porto Velho,RO,Conj. 22
+127,94273999,Avenida JK,1217,Pinheiros,Macapá,AP,Sala 5
+128,87649372,Avenida JK,4606,Serra,Boa Vista,RR,Bloco A
+129,65087719,Avenida Getúlio Vargas,932,Moema,Belém,PA,Bloco A
+130,78251084,Rua Coronel Fausto,770,Centro,Macapá,AP,Sala 5
+131,74236965,Avenida Atlântica,3027,Serra,Macapá,AP,Conj. 22
+132,53028917,Avenida Paulista,4861,Parque Industrial,Belém,PA,Sala 5
+133,92370122,Rua Senador Dantas,4580,Lourdes,Belém,PA,Apto 101
+134,43900481,Rua Minas Gerais,4256,Parque Industrial,Macapá,AP,
+135,18210716,Avenida das Américas,3069,Meireles,Macapá,AP,Casa
+136,44242624,Rua Paraná,2628,Pituba,Macapá,AP,Bloco A
+137,72330402,Avenida Brasil,4235,Aldeota,Boa Vista,RR,Apto 101
+138,66769396,Rua Minas Gerais,3007,Boa Viagem,Belém,PA,Apto 101
+139,52801233,Avenida Getúlio Vargas,4165,Serra,Macapá,AP,Apto 101
+140,25675568,Rua das Flores,592,Parque Industrial,Manaus,AM,Casa
+141,39763336,Avenida Atlântica,1628,Jardim América,Macapá,AP,
+142,17789541,Avenida das Américas,2251,Santa Efigênia,Belém,PA,Sala 5
+143,44088145,Rua Coronel Fausto,599,Aldeota,Boa Vista,RR,
+144,86810530,Rua Senador Dantas,381,Santa Efigênia,Belém,PA,Apto 34
+145,65546039,Avenida Getúlio Vargas,3312,Alto da Boa Vista,Manaus,AM,
+146,91953544,Rua Amazonas,946,Boa Viagem,Belém,PA,Sala 5
+147,83456371,Rua Goiás,2430,Casa Forte,Boa Vista,RR,Casa
+148,18920688,Avenida JK,1815,Serra,Belém,PA,Conj. 22
+149,94783729,Avenida Paulista,3923,Pituba,Boa Vista,RR,Bloco A
+150,50052825,Rua Senador Dantas,1367,Copacabana,Porto Velho,RO,Bloco A
+151,94487527,Avenida Getúlio Vargas,4229,Copacabana,Porto Velho,RO,Casa
+152,74938275,Rua Goiás,3418,Jardim América,Boa Vista,RR,Apto 101
+153,69958303,Rua 7 de Setembro,78,Aldeota,Manaus,AM,Conj. 22
+154,64064461,Avenida das Américas,2300,Centro,Porto Velho,RO,Sala 5
+155,12339577,Rua Boa Viagem,2785,Pinheiros,Belém,PA,Casa
+156,89930266,Avenida Rio Branco,1822,Funcionários,Macapá,AP,Apto 12
+157,77267485,Rua 15 de Novembro,3913,Pinheiros,Porto Velho,RO,Apto 34
+158,27309882,Avenida Brasil,2984,Jardim América,Belém,PA,Bloco A
+159,58568939,Rua Santos Dumont,790,Alto da Boa Vista,Porto Velho,RO,Bloco A
+160,27267273,Avenida das Américas,4193,Boa Viagem,Boa Vista,RR,Apto 101
+161,11421601,Rua Santos Dumont,3944,Centro,Macapá,AP,Sala 5
+162,60909751,Rua Professor Lima,4346,Savassi,Porto Velho,RO,Apto 101
+163,37289008,Rua Coronel Fausto,3657,Parque Industrial,Macapá,AP,Apto 12
+164,33213916,Rua Coronel Fausto,2955,Jardim América,Boa Vista,RR,Apto 34
+165,53583915,Rua Santos Dumont,3656,Boa Viagem,Boa Vista,RR,Sala 5
+166,89666841,Rua Santos Dumont,375,Centro,Boa Vista,RR,Apto 12
+167,64541769,Rua Tiradentes,535,Moema,Belém,PA,Apto 12
+168,56865759,Avenida das Américas,3403,Serra,Manaus,AM,Apto 12
+169,54908763,Rua Senador Dantas,2815,Casa Forte,Manaus,AM,Apto 34
+170,42359294,Avenida Brasil,4170,Centro,Manaus,AM,Apto 34
+171,96973671,Rua das Flores,4432,Moema,Macapá,AP,Sala 5
+172,57516793,Rua Santos Dumont,1887,Parque Industrial,Porto Velho,RO,Apto 101
+173,11587315,Rua 15 de Novembro,2140,Moema,Macapá,AP,Apto 34
+174,22004865,Rua Senador Dantas,3700,Centro,Belém,PA,Apto 101
+175,24754988,Rua Paraná,1837,Boa Viagem,Boa Vista,RR,Apto 12
+176,54923557,Rua 15 de Novembro,3695,Copacabana,Macapá,AP,Apto 101
+177,49142881,Rua 15 de Novembro,4172,Santa Efigênia,Boa Vista,RR,
+178,21217513,Avenida JK,1176,Moema,Macapá,AP,
+179,49428507,Rua Paraná,4409,Serra,Porto Velho,RO,Casa
+180,35698686,Rua Tiradentes,4476,Parque Industrial,Porto Velho,RO,Bloco A

@@ -1,0 +1,251 @@
+id_endereco,cep,rua,numero,bairro,cidade,estado,complemento
+1,56464435,Rua 15 de Novembro,3354,Boa Viagem,Blumenau,SC,Casa
+2,56830789,Rua 15 de Novembro,910,Pinheiros,Blumenau,SC,Bloco A
+3,20859371,Rua Professor Lima,3195,Savassi,Florianópolis,SC,Bloco A
+4,48643559,Rua Amazonas,2064,Serra,Florianópolis,SC,Conj. 22
+5,50571460,Avenida Paulista,4585,Boa Viagem,Curitiba,PR,Conj. 22
+6,69017042,Avenida Brasil,128,Boa Viagem,Joinville,SC,Bloco A
+7,97236185,Rua Coronel Fausto,3817,Serra,Curitiba,PR,Apto 34
+8,77090000,Rua Santos Dumont,1539,Savassi,Florianópolis,SC,Apto 34
+9,11721334,Avenida Brasil,717,Santa Efigênia,Curitiba,PR,Apto 101
+10,59267379,Rua Goiás,4280,Vila Nova,Florianópolis,SC,Casa
+11,72745165,Avenida Brasil,4426,Copacabana,Caxias do Sul,RS,Apto 101
+12,42692237,Avenida das Américas,3857,Serra,Caxias do Sul,RS,Apto 34
+13,40165058,Rua Coronel Fausto,3849,Serra,Florianópolis,SC,Casa
+14,84347976,Rua Goiás,162,Jardim América,Florianópolis,SC,Apto 101
+15,96845644,Avenida Atlântica,4147,Serra,Florianópolis,SC,Apto 101
+16,85742844,Avenida Getúlio Vargas,3043,Barra da Tijuca,Caxias do Sul,RS,Apto 34
+17,35564948,Rua Santos Dumont,4936,Lourdes,Joinville,SC,Conj. 22
+18,61607778,Rua Senador Dantas,4550,Parque Industrial,Caxias do Sul,RS,Sala 5
+19,95264603,Rua Minas Gerais,4028,Lourdes,Joinville,SC,Apto 12
+20,47386477,Avenida das Américas,3010,Serra,Blumenau,SC,Apto 101
+21,72424136,Avenida Paulista,427,Savassi,Blumenau,SC,Casa
+22,55619309,Avenida Atlântica,1948,Serra,Caxias do Sul,RS,Casa
+23,21075744,Rua 15 de Novembro,2104,Pinheiros,Joinville,SC,Casa
+24,36344309,Rua Amazonas,3629,Centro,Porto Alegre,RS,
+25,56124267,Rua Minas Gerais,2763,Pinheiros,Curitiba,PR,Apto 34
+26,63165583,Rua das Flores,176,Jardim América,Joinville,SC,Sala 5
+27,64404609,Avenida Atlântica,1143,Savassi,Curitiba,PR,Apto 12
+28,16629224,Avenida Rio Branco,3693,Aldeota,Caxias do Sul,RS,Apto 34
+29,45464597,Rua Senador Dantas,3494,Meireles,Porto Alegre,RS,Apto 34
+30,35227269,Rua Paraná,1748,Casa Forte,Curitiba,PR,Bloco A
+31,94611397,Avenida das Américas,2340,Pinheiros,Caxias do Sul,RS,
+32,79578512,Rua Coronel Fausto,1768,Pinheiros,Curitiba,PR,
+33,55194989,Rua Goiás,526,Funcionários,Porto Alegre,RS,Casa
+34,51582614,Rua Goiás,2993,Serra,Porto Alegre,RS,Sala 5
+35,70015596,Avenida Rio Branco,3121,Aldeota,Joinville,SC,Apto 101
+36,89248893,Rua Paraná,4429,Lourdes,Caxias do Sul,RS,Casa
+37,21783659,Rua 15 de Novembro,1816,Moema,Florianópolis,SC,Apto 34
+38,15851836,Avenida das Américas,3440,Savassi,Curitiba,PR,Sala 5
+39,42464022,Rua das Flores,545,Vila Nova,Caxias do Sul,RS,Conj. 22
+40,16959055,Avenida Atlântica,3094,Meireles,Florianópolis,SC,Sala 5
+41,45256480,Rua das Flores,2991,Moema,Joinville,SC,
+42,55960420,Rua Senador Dantas,3577,Funcionários,Joinville,SC,Casa
+43,56017744,Avenida Paulista,1607,Aldeota,Blumenau,SC,Conj. 22
+44,77701290,Avenida Paulista,118,Parque Industrial,Florianópolis,SC,Apto 34
+45,41592363,Avenida JK,4048,Lourdes,Blumenau,SC,Sala 5
+46,59046221,Rua Minas Gerais,3969,Copacabana,Curitiba,PR,Apto 34
+47,54529760,Rua 15 de Novembro,4727,Pinheiros,Florianópolis,SC,Bloco A
+48,18005588,Rua Coronel Fausto,501,Funcionários,Caxias do Sul,RS,Apto 101
+49,73869741,Avenida Paulista,1968,Alto da Boa Vista,Caxias do Sul,RS,Apto 101
+50,27776715,Rua Professor Lima,2873,Jardim América,Porto Alegre,RS,Apto 12
+51,66102541,Rua 7 de Setembro,2841,Boa Viagem,Porto Alegre,RS,Apto 34
+52,79953781,Rua Santos Dumont,516,Aldeota,Joinville,SC,
+53,19763259,Rua Senador Dantas,2088,Boa Viagem,Florianópolis,SC,Sala 5
+54,79122932,Rua Goiás,4826,Vila Nova,Caxias do Sul,RS,Apto 101
+55,50673510,Rua das Flores,139,Lourdes,Curitiba,PR,Apto 101
+56,61725619,Avenida das Américas,670,Serra,Joinville,SC,Apto 34
+57,78477053,Avenida Atlântica,3358,Boa Viagem,Florianópolis,SC,
+58,62432687,Rua Senador Dantas,2044,Savassi,Porto Alegre,RS,Bloco A
+59,31126792,Rua 15 de Novembro,195,Alto da Boa Vista,Porto Alegre,RS,Sala 5
+60,26291811,Rua Goiás,4752,Aldeota,Blumenau,SC,Apto 101
+61,23610481,Rua Paraná,1098,Vila Nova,Joinville,SC,Conj. 22
+62,61505446,Rua Coronel Fausto,307,Pituba,Blumenau,SC,Sala 5
+63,43136781,Avenida Brasil,2929,Centro,Curitiba,PR,
+64,91649608,Rua Tiradentes,1202,Barra da Tijuca,Florianópolis,SC,Conj. 22
+65,51606296,Rua Boa Viagem,3870,Casa Forte,Porto Alegre,RS,Apto 12
+66,72950549,Avenida Brasil,3458,Parque Industrial,Blumenau,SC,Apto 34
+67,33064066,Rua 15 de Novembro,3148,Pituba,Porto Alegre,RS,Apto 101
+68,88168215,Rua 15 de Novembro,1457,Casa Forte,Porto Alegre,RS,
+69,94890189,Rua Amazonas,3550,Savassi,Porto Alegre,RS,Apto 12
+70,86153691,Rua 7 de Setembro,2392,Savassi,Curitiba,PR,Conj. 22
+71,16581033,Avenida Brasil,1762,Aldeota,Joinville,SC,Apto 101
+72,96620987,Avenida das Américas,3319,Parque Industrial,Blumenau,SC,Apto 34
+73,85855005,Rua Minas Gerais,1882,Funcionários,Joinville,SC,Apto 34
+74,92462671,Avenida Rio Branco,3882,Casa Forte,Curitiba,PR,Apto 34
+75,66867325,Avenida Getúlio Vargas,3212,Pinheiros,Blumenau,SC,
+76,73620944,Rua Senador Dantas,3864,Centro,Porto Alegre,RS,Apto 101
+77,50146105,Rua 7 de Setembro,3261,Centro,Caxias do Sul,RS,Apto 12
+78,82448888,Rua Boa Viagem,3570,Serra,Blumenau,SC,Apto 34
+79,75865292,Rua Professor Lima,4677,Pituba,Florianópolis,SC,Apto 34
+80,25224287,Avenida Getúlio Vargas,832,Casa Forte,Caxias do Sul,RS,
+81,71985984,Rua Minas Gerais,4594,Serra,Joinville,SC,Bloco A
+82,53428418,Avenida das Américas,2194,Serra,Curitiba,PR,Casa
+83,37366402,Rua Goiás,2987,Boa Viagem,Porto Alegre,RS,Apto 101
+84,33911385,Rua 7 de Setembro,1302,Serra,Caxias do Sul,RS,Apto 101
+85,64864502,Rua 15 de Novembro,1888,Boa Viagem,Florianópolis,SC,Apto 12
+86,58153511,Avenida Atlântica,2531,Boa Viagem,Florianópolis,SC,Casa
+87,99237804,Rua Minas Gerais,4985,Savassi,Joinville,SC,Casa
+88,46718451,Avenida Brasil,2595,Funcionários,Blumenau,SC,Apto 34
+89,12172367,Rua Goiás,4547,Casa Forte,Curitiba,PR,
+90,64925485,Rua 7 de Setembro,3465,Lourdes,Porto Alegre,RS,Conj. 22
+91,17286760,Avenida Brasil,3087,Lourdes,Blumenau,SC,Sala 5
+92,88822229,Rua Amazonas,4874,Pituba,Blumenau,SC,Sala 5
+93,17464786,Rua Boa Viagem,2481,Lourdes,Porto Alegre,RS,Sala 5
+94,38997876,Avenida Getúlio Vargas,2641,Pinheiros,Curitiba,PR,
+95,25915968,Rua 7 de Setembro,846,Serra,Florianópolis,SC,
+96,73015371,Rua Paraná,1643,Copacabana,Blumenau,SC,Casa
+97,20071199,Rua Santos Dumont,1854,Moema,Caxias do Sul,RS,Casa
+98,35350115,Rua Senador Dantas,3902,Boa Viagem,Caxias do Sul,RS,
+99,25148564,Rua Goiás,1574,Boa Viagem,Porto Alegre,RS,Casa
+100,43774236,Rua Santos Dumont,386,Vila Nova,Joinville,SC,Bloco A
+101,23822591,Rua Professor Lima,3270,Boa Viagem,Blumenau,SC,Apto 101
+102,81068762,Avenida das Américas,3955,Lourdes,Joinville,SC,Sala 5
+103,76903970,Avenida Atlântica,2965,Vila Nova,Florianópolis,SC,
+104,17007406,Rua Professor Lima,2952,Casa Forte,Joinville,SC,Apto 12
+105,91216038,Avenida Brasil,3977,Boa Viagem,Porto Alegre,RS,
+106,12044140,Rua Santos Dumont,1996,Centro,Caxias do Sul,RS,Casa
+107,67402338,Rua Paraná,2324,Santa Efigênia,Florianópolis,SC,Conj. 22
+108,98056843,Rua Paraná,3444,Pituba,Porto Alegre,RS,Apto 12
+109,89458125,Avenida Getúlio Vargas,2836,Casa Forte,Caxias do Sul,RS,Apto 101
+110,92358272,Avenida Paulista,2786,Parque Industrial,Caxias do Sul,RS,Bloco A
+111,88087582,Rua Professor Lima,2647,Parque Industrial,Joinville,SC,Apto 12
+112,54242517,Rua Boa Viagem,4184,Alto da Boa Vista,Porto Alegre,RS,Sala 5
+113,70182764,Rua Paraná,305,Barra da Tijuca,Florianópolis,SC,Casa
+114,80414038,Rua Minas Gerais,4453,Serra,Blumenau,SC,
+115,99577583,Rua Santos Dumont,4573,Pinheiros,Florianópolis,SC,Apto 34
+116,48669052,Rua 7 de Setembro,4688,Casa Forte,Joinville,SC,Conj. 22
+117,82052275,Rua das Flores,4558,Boa Viagem,Caxias do Sul,RS,Sala 5
+118,50719416,Avenida Brasil,2909,Meireles,Curitiba,PR,
+119,33693838,Rua Coronel Fausto,1198,Pituba,Porto Alegre,RS,Bloco A
+120,98603597,Avenida Atlântica,925,Pinheiros,Joinville,SC,
+121,47462090,Avenida Rio Branco,3709,Casa Forte,Blumenau,SC,Casa
+122,57098415,Rua Minas Gerais,4969,Savassi,Caxias do Sul,RS,Sala 5
+123,27528821,Avenida Atlântica,274,Barra da Tijuca,Porto Alegre,RS,Casa
+124,83248447,Rua Santos Dumont,2480,Pituba,Joinville,SC,Apto 12
+125,16243506,Rua Tiradentes,4719,Boa Viagem,Joinville,SC,Apto 101
+126,41950604,Rua Senador Dantas,1618,Boa Viagem,Caxias do Sul,RS,Apto 34
+127,83551856,Rua Paraná,4233,Boa Viagem,Caxias do Sul,RS,Bloco A
+128,28001464,Rua Santos Dumont,201,Serra,Caxias do Sul,RS,Bloco A
+129,58065039,Rua Tiradentes,637,Savassi,Caxias do Sul,RS,Apto 34
+130,21833020,Rua Senador Dantas,2262,Copacabana,Caxias do Sul,RS,
+131,28221207,Rua Senador Dantas,2295,Centro,Caxias do Sul,RS,Apto 101
+132,27748484,Avenida das Américas,2676,Aldeota,Caxias do Sul,RS,Bloco A
+133,57553243,Rua Santos Dumont,1094,Meireles,Florianópolis,SC,Conj. 22
+134,62394840,Rua Senador Dantas,4514,Funcionários,Curitiba,PR,Apto 34
+135,81245113,Rua Boa Viagem,2407,Moema,Caxias do Sul,RS,Apto 34
+136,75098966,Rua 7 de Setembro,189,Aldeota,Porto Alegre,RS,Bloco A
+137,71091876,Rua 7 de Setembro,4358,Moema,Caxias do Sul,RS,Apto 101
+138,88301447,Rua Amazonas,2955,Aldeota,Florianópolis,SC,
+139,52899450,Rua Goiás,3035,Lourdes,Joinville,SC,Apto 12
+140,65025210,Rua Paraná,4552,Lourdes,Blumenau,SC,Sala 5
+141,33832831,Rua 15 de Novembro,2132,Moema,Joinville,SC,Apto 101
+142,98885109,Rua Coronel Fausto,4659,Copacabana,Joinville,SC,Conj. 22
+143,13864269,Rua das Flores,1444,Boa Viagem,Joinville,SC,Conj. 22
+144,66332089,Rua 15 de Novembro,4304,Barra da Tijuca,Florianópolis,SC,Apto 101
+145,30733532,Avenida Paulista,3019,Parque Industrial,Curitiba,PR,Apto 12
+146,23349769,Rua Coronel Fausto,32,Moema,Blumenau,SC,Apto 101
+147,57123028,Rua Amazonas,3811,Meireles,Florianópolis,SC,Casa
+148,38154450,Avenida Paulista,3520,Meireles,Porto Alegre,RS,Casa
+149,73140041,Rua Paraná,2871,Boa Viagem,Blumenau,SC,Conj. 22
+150,99139075,Rua Santos Dumont,2149,Boa Viagem,Porto Alegre,RS,Apto 34
+151,58916271,Rua 7 de Setembro,3662,Copacabana,Caxias do Sul,RS,Apto 101
+152,32352745,Rua Santos Dumont,1913,Jardim América,Florianópolis,SC,
+153,64565324,Avenida Atlântica,3193,Savassi,Blumenau,SC,Sala 5
+154,99556261,Avenida Rio Branco,2475,Funcionários,Blumenau,SC,Apto 34
+155,49780923,Rua Senador Dantas,1299,Savassi,Blumenau,SC,Casa
+156,39634302,Rua 7 de Setembro,4301,Copacabana,Porto Alegre,RS,Conj. 22
+157,52778027,Rua Amazonas,2770,Boa Viagem,Porto Alegre,RS,
+158,48707342,Avenida Brasil,2283,Barra da Tijuca,Curitiba,PR,Bloco A
+159,77559172,Rua Professor Lima,4150,Savassi,Porto Alegre,RS,Conj. 22
+160,44879758,Rua das Flores,2394,Copacabana,Blumenau,SC,
+161,71399953,Rua 15 de Novembro,685,Casa Forte,Caxias do Sul,RS,Conj. 22
+162,89897807,Rua das Flores,2605,Boa Viagem,Florianópolis,SC,Apto 101
+163,46349576,Rua Tiradentes,98,Boa Viagem,Joinville,SC,
+164,26827727,Rua Coronel Fausto,4437,Lourdes,Joinville,SC,
+165,88741878,Rua Santos Dumont,4007,Copacabana,Caxias do Sul,RS,Apto 12
+166,80249855,Rua 15 de Novembro,4862,Funcionários,Joinville,SC,Apto 34
+167,51814493,Rua Boa Viagem,1363,Vila Nova,Curitiba,PR,Apto 101
+168,72645564,Rua Amazonas,2889,Parque Industrial,Caxias do Sul,RS,Conj. 22
+169,87939730,Rua Santos Dumont,2157,Aldeota,Florianópolis,SC,Apto 101
+170,62148151,Rua Amazonas,1308,Barra da Tijuca,Blumenau,SC,Bloco A
+171,51485768,Rua Senador Dantas,2786,Pinheiros,Caxias do Sul,RS,Sala 5
+172,11012041,Rua Professor Lima,1280,Jardim América,Joinville,SC,
+173,65677723,Rua Santos Dumont,498,Boa Viagem,Curitiba,PR,
+174,62380468,Avenida JK,2118,Jardim América,Blumenau,SC,Apto 34
+175,20005813,Avenida Getúlio Vargas,3537,Serra,Florianópolis,SC,Casa
+176,45830710,Rua das Flores,176,Parque Industrial,Porto Alegre,RS,
+177,20886287,Rua Professor Lima,1723,Lourdes,Caxias do Sul,RS,Casa
+178,52631821,Rua das Flores,4797,Pituba,Blumenau,SC,
+179,97606037,Avenida Rio Branco,353,Pituba,Porto Alegre,RS,Apto 101
+180,99803164,Rua das Flores,2948,Copacabana,Porto Alegre,RS,Apto 12
+181,35027325,Rua 15 de Novembro,1028,Savassi,Blumenau,SC,
+182,63681471,Avenida Paulista,4328,Vila Nova,Caxias do Sul,RS,
+183,41202525,Rua Goiás,558,Boa Viagem,Florianópolis,SC,Apto 12
+184,81763796,Rua das Flores,1508,Barra da Tijuca,Caxias do Sul,RS,Conj. 22
+185,57901207,Rua 7 de Setembro,3109,Boa Viagem,Florianópolis,SC,Conj. 22
+186,79767641,Avenida Getúlio Vargas,4980,Casa Forte,Caxias do Sul,RS,Apto 12
+187,14405028,Avenida JK,17,Vila Nova,Curitiba,PR,Casa
+188,36979561,Rua 15 de Novembro,222,Savassi,Joinville,SC,Casa
+189,66229907,Rua Boa Viagem,28,Meireles,Caxias do Sul,RS,Casa
+190,54318656,Rua 15 de Novembro,4861,Vila Nova,Porto Alegre,RS,Apto 34
+191,45916442,Rua 15 de Novembro,3574,Pituba,Porto Alegre,RS,Conj. 22
+192,82696512,Rua Professor Lima,3487,Lourdes,Blumenau,SC,
+193,89399662,Avenida Brasil,1827,Funcionários,Blumenau,SC,Bloco A
+194,40470544,Avenida Paulista,3787,Copacabana,Blumenau,SC,
+195,71185771,Rua 15 de Novembro,73,Pinheiros,Florianópolis,SC,Apto 34
+196,54945327,Rua Boa Viagem,633,Santa Efigênia,Caxias do Sul,RS,
+197,97985070,Avenida Getúlio Vargas,546,Serra,Caxias do Sul,RS,
+198,30952652,Rua 7 de Setembro,2604,Boa Viagem,Porto Alegre,RS,Bloco A
+199,42425659,Rua Goiás,3764,Centro,Joinville,SC,Apto 101
+200,52421858,Rua Coronel Fausto,1323,Parque Industrial,Caxias do Sul,RS,Sala 5
+201,37390460,Rua Coronel Fausto,1342,Funcionários,Curitiba,PR,Conj. 22
+202,35192632,Avenida Atlântica,4008,Funcionários,Caxias do Sul,RS,Bloco A
+203,92537078,Rua Boa Viagem,957,Serra,Curitiba,PR,Sala 5
+204,40954206,Avenida das Américas,3112,Casa Forte,Florianópolis,SC,Casa
+205,75699841,Rua 7 de Setembro,1282,Lourdes,Porto Alegre,RS,Bloco A
+206,88246298,Avenida JK,2216,Moema,Curitiba,PR,Casa
+207,54772121,Avenida Rio Branco,1264,Copacabana,Joinville,SC,
+208,21569145,Rua Paraná,2615,Boa Viagem,Joinville,SC,Bloco A
+209,37164481,Rua Coronel Fausto,2078,Copacabana,Joinville,SC,Bloco A
+210,67910526,Avenida Atlântica,1305,Aldeota,Porto Alegre,RS,Apto 12
+211,99598254,Rua Paraná,187,Pituba,Curitiba,PR,
+212,51466299,Rua Senador Dantas,4480,Lourdes,Florianópolis,SC,Conj. 22
+213,95665140,Rua Boa Viagem,2365,Lourdes,Curitiba,PR,Casa
+214,12514873,Avenida Atlântica,4288,Serra,Joinville,SC,Casa
+215,10855043,Rua Paraná,4622,Casa Forte,Florianópolis,SC,Apto 101
+216,94282302,Rua Senador Dantas,3342,Funcionários,Joinville,SC,Apto 12
+217,51989005,Avenida Paulista,1319,Jardim América,Florianópolis,SC,
+218,51391355,Rua Minas Gerais,1536,Pituba,Caxias do Sul,RS,Bloco A
+219,52404054,Rua 15 de Novembro,4830,Pinheiros,Porto Alegre,RS,Bloco A
+220,24663816,Avenida Atlântica,2206,Pinheiros,Joinville,SC,Casa
+221,45843234,Avenida Atlântica,1516,Savassi,Porto Alegre,RS,Casa
+222,19585261,Avenida Atlântica,3044,Pituba,Joinville,SC,
+223,29918355,Rua das Flores,1970,Boa Viagem,Porto Alegre,RS,Sala 5
+224,77934292,Avenida Paulista,335,Centro,Caxias do Sul,RS,Apto 34
+225,10963777,Rua Amazonas,3485,Lourdes,Porto Alegre,RS,Apto 12
+226,29154051,Avenida Getúlio Vargas,4370,Funcionários,Curitiba,PR,
+227,79245737,Avenida Getúlio Vargas,1017,Pituba,Porto Alegre,RS,Apto 34
+228,40701584,Rua 15 de Novembro,2889,Copacabana,Porto Alegre,RS,Bloco A
+229,65777806,Avenida Atlântica,3048,Moema,Blumenau,SC,Apto 101
+230,80583382,Avenida Getúlio Vargas,2504,Casa Forte,Porto Alegre,RS,Conj. 22
+231,36012350,Rua 15 de Novembro,1821,Copacabana,Caxias do Sul,RS,Apto 34
+232,98385615,Avenida Paulista,1019,Centro,Blumenau,SC,Apto 34
+233,65060029,Rua das Flores,2535,Lourdes,Blumenau,SC,Apto 101
+234,81038281,Rua das Flores,3256,Parque Industrial,Curitiba,PR,Apto 34
+235,73425313,Avenida Rio Branco,2069,Lourdes,Blumenau,SC,
+236,43999319,Avenida Atlântica,4497,Meireles,Joinville,SC,Apto 101
+237,69384913,Rua Amazonas,2642,Moema,Joinville,SC,Bloco A
+238,93695393,Avenida das Américas,2856,Casa Forte,Joinville,SC,Bloco A
+239,14032923,Avenida Getúlio Vargas,3916,Boa Viagem,Porto Alegre,RS,Apto 12
+240,33597563,Avenida das Américas,3870,Boa Viagem,Joinville,SC,Sala 5
+241,62470437,Avenida Atlântica,3662,Moema,Joinville,SC,Bloco A
+242,64435570,Rua Senador Dantas,1761,Lourdes,Florianópolis,SC,
+243,13888430,Avenida Atlântica,3609,Copacabana,Caxias do Sul,RS,Apto 12
+244,44945722,Avenida Rio Branco,2908,Aldeota,Caxias do Sul,RS,
+245,31522197,Rua 7 de Setembro,796,Copacabana,Curitiba,PR,Apto 34
+246,21831256,Rua Amazonas,2744,Casa Forte,Curitiba,PR,Conj. 22
+247,33855354,Rua das Flores,4448,Jardim América,Blumenau,SC,Conj. 22
+248,52931887,Rua Santos Dumont,4405,Lourdes,Porto Alegre,RS,Bloco A
+249,14924966,Rua Minas Gerais,1822,Boa Viagem,Caxias do Sul,RS,Casa
+250,13995934,Rua Senador Dantas,1593,Serra,Porto Alegre,RS,Apto 12

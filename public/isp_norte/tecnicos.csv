@@ -1,0 +1,9 @@
+id_tecnico,nome,equipe,status,produtividade_score
+1,Sergio Martins,NOC,ATIVO,51.58
+2,Ximena Gonçalves,Instalação,ATIVO,63.58
+3,Natalia Ramos,Instalação,ATIVO,39.28
+4,Isabel Rodrigues,NOC,ATIVO,27.2
+5,Rafael Mendes,NOC,ATIVO,27.05
+6,Aline Lopes,Suporte,ATIVO,47.58
+7,Larissa Machado,Suporte,ATIVO,37.08
+8,Marcos Dias,NOC,ATIVO,45.12
