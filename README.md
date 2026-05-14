@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 BusinessData
 
-## Getting Started
+> Sistema de análise e visualização de dados de vendas, baseado em histórico temporal — **Projeto Integrador V · PUC-Campinas 2026**
 
-First, run the development server:
+---
+
+## 👥 Equipe
+
+| Nome | RA |
+|------|----|
+| Lucas Ferro do Prado | 24003629 |
+| Gabriel Jesus Vilares | 24024988 |
+| Andrez Ferreira Lucietto | 21007601 |
+| Jorge Miguel Lisboa | 22006679 |
+
+**Professor:** Felipe Cavaleiro · Sistemas de Informação
+
+---
+
+## 🧠 Sobre o Projeto
+
+O **BusinessData** é um sistema com inteligência artificial para analisar o histórico de vendas de lojas virtuais (e-commerce). O usuário faz upload de um arquivo CSV com seus dados de vendas e o sistema automaticamente:
+
+- 🔍 Limpa e padroniza os dados
+- 📈 Treina um modelo de **Regressão** (RandomForestRegressor) para prever volumes de venda
+- 🎯 Treina um modelo de **Classificação** (HistGradientBoostingClassifier) para identificar produtos em alta/baixa
+- 💡 Gera **insights automáticos** com métricas interpretáveis (MAE, R², AUC-ROC, F1)
+- 📊 Exibe tudo em um **dashboard interativo** e responsivo
+
+---
+
+## 🛠️ Stack Tecnológica
+
+### Front-end & Back-end
+| Tecnologia | Versão | Uso |
+|------------|--------|-----|
+| Next.js | 16 | Framework full-stack (UI + API Routes) |
+| React | 19 | Componentes do dashboard |
+| TypeScript | 5 | Tipagem estática |
+| Tailwind CSS | 4 | Estilização mobile-first |
+| Recharts | 3 | Gráficos interativos |
+| Prisma ORM | — | Acesso ao banco de dados |
+| SQLite (better-sqlite3) | — | Banco de dados local |
+| PapaParse | 5 | Parsing de CSV no browser |
+
+### Motor de IA (Python)
+| Tecnologia | Versão | Uso |
+|------------|--------|-----|
+| Python | — | Linguagem do pipeline de IA |
+| Pandas | ≥ 2.0 | Manipulação e limpeza dos dados |
+| Scikit-Learn | ≥ 1.4 | Modelos de ML (RandomForest, HistGradientBoosting) |
+| NumPy | ≥ 1.26 | Cálculos numéricos |
+| Joblib | ≥ 1.3 | Serialização dos modelos |
+
+---
+
+## 🗂️ Estrutura do Projeto
+
+```
+pi-5-semestre/
+├── src/                    # Código Next.js (páginas, componentes, API routes)
+├── prisma/                 # Schema do banco de dados (Prisma)
+├── public/                 # Assets estáticos
+├── modelo_isp.py           # Motor de IA (regressão + classificação)
+├── requirements.txt        # Dependências Python
+├── package.json            # Dependências Node.js
+├── dev.db                  # Banco SQLite local
+└── isp_historico.db        # Banco de histórico de dados
+```
+
+---
+
+## ⚙️ Como Rodar
+
+### Pré-requisitos
+- Node.js 20+
+- Python 3.10+
+- pip
+
+### 1. Instale as dependências
+
+```bash
+# Dependências do Next.js
+npm install
+
+# Dependências do Python
+pip install -r requirements.txt
+```
+
+### 2. Configure o banco de dados
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 3. Rode o servidor de desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🤖 Usando o Modelo de IA
 
-## Learn More
+O script `modelo_isp.py` pode ser executado diretamente:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Saída em texto (para desenvolvimento)
+python modelo_isp.py --csv seu_arquivo.csv
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Saída em JSON (usada pela API do Next.js)
+python modelo_isp.py --csv seu_arquivo.csv --json
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O modelo detecta automaticamente colunas numéricas (regressão) e binárias (classificação) no CSV, sem precisar de configuração manual.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📋 Requisitos do CSV
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Mínimo de **40 linhas** para treinar os modelos
+- Pelo menos uma coluna numérica ou binária (0/1)
+- Colunas de ID são ignoradas automaticamente
+
+---
+
+## 🚀 Deploy
+
+O projeto pode ser publicado na [Vercel](https://vercel.com) com um único comando:
+
+```bash
+vercel deploy
+```
+
+---
+
+## 📄 Documentação
+
+A documentação completa do projeto (visão geral, requisitos funcionais/não funcionais, cronograma, benchmark, arquitetura, personas) está disponível no repositório da equipe.
