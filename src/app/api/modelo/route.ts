@@ -3,7 +3,7 @@ import { writeFile, unlink } from "fs/promises"
 import { tmpdir } from "os"
 import { join } from "path"
 
-const PYTHON = process.env.PYTHON_PATH ?? "python"
+const PYTHON = process.env.PYTHON_PATH ?? "py"
 
 export async function POST(request: Request) {
   const formData = await request.formData()

@@ -5,6 +5,7 @@ import Papa from "papaparse"
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, Cell, LabelList, Legend,
+  LineChart, Line, AreaChart, Area, PieChart, Pie,
 } from "recharts"
 
 type CsvRow = Record<string, string>
@@ -22,16 +23,32 @@ interface CsvEntry {
   savedOffline: boolean // true = rawText foi persistido com sucesso
 }
 
-interface IaResultado {
-  lineares: Record<string, { MAE: number; R2: number }>
-  logisticos: Record<string, { AUC_ROC: number; precision: number; recall: number; f1: number }>
+interface RegResultado {
+  MAE:             number
+  R2:              number
+  media_prevista:  number
+  min_previsto:    number
+  max_previsto:    number
+  total_registros: number
+  distribuicao:    { faixa: string; total: number }[]
+  comparativo:     { real: number; previsto: number }[]
 }
-
-interface Insight {
-  titulo: string
-  texto: string
-  qualidade: "alta" | "media" | "baixa"
-  tipo: "previsao" | "risco"
+interface ClsResultado {
+  AUC_ROC:         number
+  precision:       number
+  recall:          number
+  f1:              number
+  positivos:       number
+  negativos:       number
+  total_registros: number
+  pct_positivos:   number
+}
+interface IaResultado {
+  regressao:       Record<string, RegResultado>
+  classificacao:   Record<string, ClsResultado>
+  features_usadas: string[]
+  linhas_treino:   number
+  linhas_teste:    number
 }
 
 // ── helpers para leigos ───────────────────────────────────────────────────────
@@ -206,15 +223,6 @@ function getSazonalidade(rows: CsvRow[]) {
 
 // ── componentes visuais para leigos ───────────────────────────────────────────
 
-function SectionHeader({ titulo, descricao }: { titulo: string; descricao?: string }) {
-  return (
-    <div className="mb-4">
-      <h2 className="text-base font-bold text-gray-900">{titulo}</h2>
-      {descricao && <p className="text-sm text-gray-500 mt-0.5">{descricao}</p>}
-    </div>
-  )
-}
-
 function PainelCarteira({ resumo }: { resumo: ReturnType<typeof getResumoGeral> }) {
   const gravidade = resumo.taxaRisco >= 0.3 ? "red" : resumo.taxaRisco >= 0.15 ? "amber" : "green"
   const msg = gravidade === "red"
@@ -300,103 +308,33 @@ function CardAlerta({ label, valor, sub, cor }: { label: string; valor: string; 
   )
 }
 
-function InsightCard({ insight }: { insight: Insight }) {
-  const styles = {
-    alta:  { wrap: "bg-green-50 border-green-200", dot: "bg-green-500", label: "text-green-700", tag: "Alta precisão" },
-    media: { wrap: "bg-amber-50 border-amber-200", dot: "bg-amber-400", label: "text-amber-700", tag: "Precisão moderada" },
-    baixa: { wrap: "bg-red-50 border-red-200",     dot: "bg-red-400",   label: "text-red-700",   tag: "Precisão baixa" },
-  }
-  const s = styles[insight.qualidade]
-  return (
-    <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-3">
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-sm font-semibold text-gray-800">{insight.titulo}</h3>
-        <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border shrink-0 ${s.wrap} ${s.label}`}>
-          <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
-          {s.tag}
-        </span>
-      </div>
-      <p className="text-sm text-gray-600 leading-relaxed">{insight.texto}</p>
-    </div>
-  )
-}
-
-function gerarInsights(resultado: IaResultado, rows: CsvRow[]): Insight[] {
-  const insights: Insight[] = []
-  const { lineares, logisticos } = resultado
-  const n = rows.length || 1
-
-  const nivel = (score: number, t: [number, number]): "alta" | "media" | "baixa" =>
-    score >= t[0] ? "alta" : score >= t[1] ? "media" : "baixa"
-
-  const nAtrasou  = rows.filter(r => r.atrasou  === "1").length
-  const nCancelou = rows.filter(r => r.cancelou === "1").length
-
-  const lf = lineares.valor_fatura
-  if (lf) {
-    insights.push({
-      tipo: "previsao", qualidade: nivel(lf.R2, [0.7, 0.4]),
-      titulo: "Quanto cada cliente será faturado",
-      texto: `O sistema estima o valor que será cobrado de cada cliente antes mesmo do faturamento acontecer, com uma margem de erro média de apenas ${brl(lf.MAE)}. Isso ajuda a projetar o faturamento do mês com antecedência.`,
-    })
-  }
-
-  const lp = lineares.valor_pago
-  if (lp) {
-    insights.push({
-      tipo: "previsao", qualidade: nivel(lp.R2, [0.7, 0.4]),
-      titulo: "Quanto cada cliente vai de fato pagar",
-      texto: `Com base no histórico, o sistema prevê o valor real que cada cliente irá quitar — diferente do que foi faturado. A variação média é de ${brl(lp.MAE)}, o que permite estimar o caixa com mais precisão.`,
-    })
-  }
-
-  const la = lineares.atraso_dias
-  if (la) {
-    insights.push({
-      tipo: "previsao", qualidade: nivel(la.R2, [0.7, 0.4]),
-      titulo: "Quantos dias o pagamento vai atrasar",
-      texto: `Para clientes com tendência a atrasar, o sistema consegue estimar quantos dias o pagamento ficará em aberto, com margem de ${la.MAE.toFixed(1)} dia(s). Use isso para priorizar a régua de cobrança.`,
-    })
-  }
-
-  const ra = logisticos.atrasou
-  if (ra) {
-    const emRisco = Math.round(nAtrasou * (1 - ra.recall))
-    insights.push({
-      tipo: "risco", qualidade: nivel(ra.AUC_ROC, [0.8, 0.6]),
-      titulo: "Quem vai atrasar o pagamento",
-      texto: `O sistema identifica antecipadamente ${Math.round(ra.recall * 100)}% dos clientes que irão atrasar — ou seja, de cada 10 casos de atraso, ${Math.round(ra.recall * 10)} são detectados antes de acontecer. Nos dados analisados, havia ${nAtrasou.toLocaleString("pt-BR")} clientes nessa situação.`,
-    })
-  }
-
-  const rc = logisticos.cancelou
-  if (rc) {
-    insights.push({
-      tipo: "risco", qualidade: nivel(rc.AUC_ROC, [0.8, 0.6]),
-      titulo: "Quem está prestes a cancelar o contrato",
-      texto: `${Math.round(rc.recall * 100)}% dos clientes com risco de cancelamento são identificados com antecedência. Isso dá tempo para a equipe comercial agir — seja com uma oferta, desconto ou ligação — antes de perder o cliente. Nos dados: ${nCancelou.toLocaleString("pt-BR")} cancelamentos registrados.`,
-    })
-  }
-
-  const rb = logisticos.bloqueado
-  if (rb) {
-    const nBloq = rows.filter(r => r.bloqueado === "1").length
-    insights.push({
-      tipo: "risco", qualidade: nivel(rb.AUC_ROC, [0.8, 0.6]),
-      titulo: "Quem corre risco de bloqueio por inadimplência",
-      texto: `O sistema detecta ${Math.round(rb.recall * 100)}% dos clientes que serão bloqueados antes do bloqueio acontecer. Com isso, é possível entrar em contato para negociar a dívida e evitar o bloqueio — que prejudica tanto o cliente quanto a empresa. Nos dados: ${nBloq.toLocaleString("pt-BR")} bloqueios.`,
-    })
-  }
-
-  return insights
-}
-
 const PALETTE = [
   "#4f46e5", "#f59e0b", "#10b981", "#ef4444", "#06b6d4",
   "#f97316", "#8b5cf6", "#84cc16", "#ec4899", "#14b8a6",
 ]
 
 const REQUIRED_IA_COLS = ["valor_pago", "atraso_dias", "atrasou", "cancelou", "bloqueado"]
+
+function detectCsvType(rows: CsvRow[]): string {
+  if (!rows.length) return ""
+  const cols = new Set(Object.keys(rows[0]).map(c => c.toLowerCase()))
+  if (cols.has("latitude") || cols.has("longitude"))              return "clientes"
+  if (cols.has("complemento"))                                     return "enderecos"
+  if (cols.has("vencimento") && cols.has("juros"))                return "faturas"
+  if (cols.has("fidelidade_meses") || cols.has("data_ativacao"))  return "contratos"
+  return ""
+}
+
+const CSV_TYPE_CONFIG: Record<string, {
+  excludeCols?: string[]
+  hideDateCharts?: boolean
+  hideNumHistograms?: boolean
+}> = {
+  clientes:  { excludeCols: ["latitude", "longitude"], hideDateCharts: true },
+  contratos: { hideDateCharts: true },
+  enderecos: { excludeCols: ["complemento"], hideNumHistograms: true },
+  faturas:   { hideDateCharts: true },
+}
 
 const brl = (v: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v)
@@ -476,13 +414,6 @@ function getPrevalenciaRiscos(rows: CsvRow[]) {
   ]
 }
 
-function getDeteccaoRiscos(resultado: IaResultado) {
-  return [
-    { risco: "Atraso",       detecta: Math.round((resultado.logisticos.atrasou?.recall   ?? 0) * 100) },
-    { risco: "Cancelamento", detecta: Math.round((resultado.logisticos.cancelou?.recall  ?? 0) * 100) },
-    { risco: "Bloqueio",     detecta: Math.round((resultado.logisticos.bloqueado?.recall ?? 0) * 100) },
-  ]
-}
 
 function getComparativoValores(rows: CsvRow[]) {
   const n = rows.length || 1
@@ -665,124 +596,284 @@ function getSuporteResumo(rows: CsvRow[]) {
 
 // ── gráfico customizado (genérico) ────────────────────────────────────────────
 
-type Metric = "count" | "total_fatura" | "total_pago"
+type ChartType  = "bar-v" | "bar-h" | "line" | "area" | "pie"
+type MetricType = "count" | "sum" | "avg"
 type ChartStyle = "grouped" | "stacked"
 
-function getMetricValue(r: CsvRow, metric: Metric): number {
-  if (metric === "total_fatura") return parseFloat(r.valor_fatura || "0")
-  if (metric === "total_pago")   return parseFloat(r.valor_pago   || "0")
-  return 1
-}
+function buildChartData(
+  rows: CsvRow[],
+  xField: string,
+  groupField: string,
+  metricType: MetricType,
+  valueField: string,
+) {
+  const getValue = (r: CsvRow) => {
+    if (metricType === "count") return 1
+    const v = parseFloat(r[valueField] || "0")
+    return isNaN(v) ? 0 : v
+  }
+  const agg = (sum: number, count: number) =>
+    metricType === "avg" ? Math.round(sum / count * 100) / 100 : Math.round(sum * 100) / 100
 
-function buildCustomData(rows: CsvRow[], xField: string, groupField: string, metric: Metric) {
   if (!groupField) {
-    const map: Record<string, number> = {}
+    const map: Record<string, { sum: number; count: number }> = {}
     rows.forEach(r => {
-      const key = r[xField] || "(vazio)"
-      map[key] = (map[key] ?? 0) + getMetricValue(r, metric)
+      const k = r[xField] || "(vazio)"
+      if (!map[k]) map[k] = { sum: 0, count: 0 }
+      map[k].sum += getValue(r); map[k].count++
     })
-    const keys = Object.keys(map).sort((a, b) => map[b] - map[a])
+    const sorted = Object.entries(map).sort((a, b) => agg(b[1].sum, b[1].count) - agg(a[1].sum, a[1].count))
     return {
-      data: keys.map(k => ({ __x: k, valor: Math.round(map[k] * 100) / 100 })),
+      data: sorted.slice(0, 20).map(([k, d]) => ({ __x: k, valor: agg(d.sum, d.count) })),
       groups: null as string[] | null,
     }
   }
 
   const groupTotals: Record<string, number> = {}
-  rows.forEach(r => {
-    const g = r[groupField] || "(vazio)"
-    groupTotals[g] = (groupTotals[g] ?? 0) + getMetricValue(r, metric)
-  })
-  const topGroups = Object.entries(groupTotals)
-    .sort((a, b) => b[1] - a[1]).slice(0, 10).map(([g]) => g)
+  rows.forEach(r => { const g = r[groupField] || "(vazio)"; groupTotals[g] = (groupTotals[g] ?? 0) + getValue(r) })
+  const topGroups = Object.entries(groupTotals).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([g]) => g)
 
-  const pivot: Record<string, Record<string, number>> = {}
+  const pivot: Record<string, Record<string, { sum: number; count: number }>> = {}
   rows.forEach(r => {
-    const xKey = r[xField] || "(vazio)"
-    const gKey = r[groupField] || "(vazio)"
+    const xKey = r[xField] || "(vazio)"; const gKey = r[groupField] || "(vazio)"
     if (!topGroups.includes(gKey)) return
     if (!pivot[xKey]) pivot[xKey] = {}
-    pivot[xKey][gKey] = (pivot[xKey][gKey] ?? 0) + getMetricValue(r, metric)
+    if (!pivot[xKey][gKey]) pivot[xKey][gKey] = { sum: 0, count: 0 }
+    pivot[xKey][gKey].sum += getValue(r); pivot[xKey][gKey].count++
   })
-
-  const xKeys = Object.keys(pivot).sort()
-  const data = xKeys.map(xKey => {
+  const data = Object.keys(pivot).sort().slice(0, 20).map(xKey => {
     const row: Record<string, number | string> = { __x: xKey }
-    topGroups.forEach(g => { row[g] = Math.round((pivot[xKey]?.[g] ?? 0) * 100) / 100 })
+    topGroups.forEach(g => { const d = pivot[xKey]?.[g]; row[g] = d ? agg(d.sum, d.count) : 0 })
     return row
   })
   return { data, groups: topGroups }
 }
 
-function metricLabel(metric: Metric) {
-  if (metric === "total_fatura") return "Valor Faturado"
-  if (metric === "total_pago")   return "Valor Pago"
+function fmtMetric(metricType: MetricType) {
+  return (v: number) => metricType === "count" ? v.toLocaleString("pt-BR") : v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })
+}
+
+function labelMetric(metricType: MetricType, valueField: string) {
+  if (metricType === "sum") return `Soma de ${valueField}`
+  if (metricType === "avg") return `Média de ${valueField}`
   return "Contagem"
 }
 
-function metricFmt(metric: Metric) {
-  return (v: number) => metric !== "count" ? brl(v) : v.toLocaleString("pt-BR")
-}
+const CHART_TYPES: { id: ChartType; label: string; icon: string }[] = [
+  { id: "bar-v", label: "Barras",      icon: "▐█ █▌" },
+  { id: "bar-h", label: "Horizontal",  icon: "≡"      },
+  { id: "line",  label: "Linha",       icon: "∿"      },
+  { id: "area",  label: "Área",        icon: "◭"      },
+  { id: "pie",   label: "Pizza",       icon: "◕"      },
+]
 
 function CustomChartBuilder({ rows }: { rows: CsvRow[] }) {
-  const columns = useMemo(() => (rows.length > 0 ? Object.keys(rows[0]) : []), [rows])
-  const [cfg, setCfg] = useState({ xField: columns[0] ?? "", groupField: "", metric: "count" as Metric, style: "grouped" as ChartStyle })
+  const columns    = useMemo(() => rows.length > 0 ? Object.keys(rows[0]) : [], [rows])
+  const numericCols = useMemo(() =>
+    columns.filter(col => {
+      const vals = rows.slice(0, 50).map(r => r[col]).filter(v => v !== "" && v !== undefined)
+      return vals.length > 0 && vals.filter(v => !isNaN(parseFloat(v))).length / vals.length >= 0.8
+    }), [rows, columns])
+
+  const [cfg, setCfg] = useState({
+    chartType:  "bar-v"    as ChartType,
+    xField:     columns[0] ?? "",
+    metricType: "count"    as MetricType,
+    valueField: numericCols[0] ?? "",
+    groupField: "",
+    style:      "grouped"  as ChartStyle,
+  })
   const [built, setBuilt] = useState<typeof cfg | null>(null)
 
   const result = useMemo(() => {
     if (!built?.xField) return null
-    return buildCustomData(rows, built.xField, built.groupField, built.metric)
+    return buildChartData(rows, built.xField, built.chartType === "pie" ? "" : built.groupField, built.metricType, built.valueField)
   }, [rows, built])
 
-  const fmt = built ? metricFmt(built.metric) : (v: number) => v
+  const tooltipStyle = { borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }
+
+  function renderChart() {
+    if (!result || !built || result.data.length === 0)
+      return <p className="text-sm text-gray-400 text-center py-12">Nenhum dado encontrado.</p>
+
+    const fmt     = fmtMetric(built.metricType)
+    const mlabel  = labelMetric(built.metricType, built.valueField)
+    const { data, groups } = result
+    const isH     = built.chartType === "bar-h"
+
+    if (built.chartType === "pie") {
+      const pieData = data.map(d => ({ name: String(d.__x), value: Number(d.valor) }))
+      return (
+        <ResponsiveContainer width="100%" height={400}>
+          <PieChart>
+            <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={150}
+              label={({ name, percent }) => `${name} (${((percent ?? 0) * 100).toFixed(0)}%)`} labelLine>
+              {pieData.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
+            </Pie>
+            <Tooltip formatter={v => [fmt(v as number), ""]} contentStyle={tooltipStyle} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+          </PieChart>
+        </ResponsiveContainer>
+      )
+    }
+
+    if (built.chartType === "line") {
+      return (
+        <ResponsiveContainer width="100%" height={360}>
+          <LineChart data={data} margin={{ top: 16, right: 16, left: 4, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+            <XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+            <Tooltip formatter={(v, n) => [fmt(v as number), n as string]} contentStyle={tooltipStyle} />
+            {groups
+              ? <>{groups.map((g, i) => <Line key={g} type="monotone" dataKey={g} stroke={PALETTE[i % PALETTE.length]} dot={false} strokeWidth={2} />)}<Legend wrapperStyle={{ fontSize: 12 }} /></>
+              : <Line type="monotone" dataKey="valor" name={mlabel} stroke={PALETTE[0]} dot={false} strokeWidth={2} />
+            }
+          </LineChart>
+        </ResponsiveContainer>
+      )
+    }
+
+    if (built.chartType === "area") {
+      return (
+        <ResponsiveContainer width="100%" height={360}>
+          <AreaChart data={data} margin={{ top: 16, right: 16, left: 4, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+            <XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+            <Tooltip formatter={(v, n) => [fmt(v as number), n as string]} contentStyle={tooltipStyle} />
+            {groups
+              ? <>{groups.map((g, i) => <Area key={g} type="monotone" dataKey={g} stroke={PALETTE[i % PALETTE.length]} fill={PALETTE[i % PALETTE.length]} fillOpacity={0.2} dot={false} strokeWidth={2} />)}<Legend wrapperStyle={{ fontSize: 12 }} /></>
+              : <Area type="monotone" dataKey="valor" name={mlabel} stroke={PALETTE[0]} fill={PALETTE[0]} fillOpacity={0.2} dot={false} strokeWidth={2} />
+            }
+          </AreaChart>
+        </ResponsiveContainer>
+      )
+    }
+
+    // bar-v / bar-h
+    if (groups) {
+      return (
+        <ResponsiveContainer width="100%" height={360}>
+          <BarChart data={data} layout={isH ? "vertical" : "horizontal"} margin={{ top: 16, right: 16, left: isH ? 90 : 4, bottom: 4 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={isH} horizontal={!isH} />
+            {isH ? <><XAxis type="number" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="__x" tick={{ fontSize: 11 }} width={90} axisLine={false} tickLine={false} /></>
+                 : <><XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /></>}
+            <Tooltip formatter={(v, n) => [fmt(v as number), n as string]} contentStyle={tooltipStyle} />
+            <Legend wrapperStyle={{ fontSize: 12 }} />
+            {groups.map((g, i) => (
+              <Bar key={g} dataKey={g} fill={PALETTE[i % PALETTE.length]}
+                stackId={built.style === "stacked" ? "s" : undefined}
+                radius={isH ? [0, 3, 3, 0] : [3, 3, 0, 0]} />
+            ))}
+          </BarChart>
+        </ResponsiveContainer>
+      )
+    }
+
+    return (
+      <ResponsiveContainer width="100%" height={360}>
+        <BarChart data={data} layout={isH ? "vertical" : "horizontal"} margin={{ top: 16, right: isH ? 16 : 8, left: isH ? 110 : 4, bottom: 4 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={isH} horizontal={!isH} />
+          {isH ? <><XAxis type="number" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis type="category" dataKey="__x" tick={{ fontSize: 11 }} width={110} axisLine={false} tickLine={false} /></>
+               : <><XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /><YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} /></>}
+          <Tooltip formatter={v => [fmt(v as number), mlabel]} contentStyle={tooltipStyle} />
+          <Bar dataKey="valor" radius={isH ? [0, 4, 4, 0] : [4, 4, 0, 0]}>
+            <LabelList dataKey="valor" position={isH ? "right" : "top"} formatter={(v: unknown) => fmt(v as number)}
+              style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
+            {data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    )
+  }
 
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
-        <h2 className="text-sm font-semibold text-gray-800">Configure seu gráfico</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            { label: "Eixo X", key: "xField" as const, opts: columns, hint: "Eixo horizontal" },
-          ].map(({ label, key, opts, hint }) => (
-            <div key={key} className="flex flex-col gap-1.5">
-              <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">{label}</label>
-              <select value={cfg[key]} onChange={e => setCfg(p => ({ ...p, [key]: e.target.value }))}
-                className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
-                {opts.map(c => <option key={c} value={c}>{c}</option>)}
-              </select>
-              <p className="text-[11px] text-gray-400">{hint}</p>
-            </div>
-          ))}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">Agrupar por</label>
-            <select value={cfg.groupField} onChange={e => setCfg(p => ({ ...p, groupField: e.target.value }))}
-              className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
-              <option value="">(sem agrupamento)</option>
-              {columns.filter(c => c !== cfg.xField).map(c => <option key={c} value={c}>{c}</option>)}
-            </select>
-            <p className="text-[11px] text-gray-400">Separa as barras por categoria</p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">Métrica</label>
-            <select value={cfg.metric} onChange={e => setCfg(p => ({ ...p, metric: e.target.value as Metric }))}
-              className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
-              <option value="count">Contagem</option>
-              <option value="total_fatura">Soma valor faturado</option>
-              <option value="total_pago">Soma valor pago</option>
-            </select>
-            <p className="text-[11px] text-gray-400">O que medir em cada barra</p>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label className={`text-xs font-medium uppercase tracking-widest ${cfg.groupField ? "text-gray-500" : "text-gray-300"}`}>Estilo</label>
-            <select value={cfg.style} onChange={e => setCfg(p => ({ ...p, style: e.target.value as ChartStyle }))}
-              disabled={!cfg.groupField}
-              className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-40">
-              <option value="grouped">Agrupadas</option>
-              <option value="stacked">Empilhadas</option>
-            </select>
+
+        {/* seletor de tipo */}
+        <div>
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-widest mb-3">Tipo de gráfico</p>
+          <div className="flex flex-wrap gap-2">
+            {CHART_TYPES.map(ct => (
+              <button key={ct.id} onClick={() => setCfg(p => ({ ...p, chartType: ct.id }))}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
+                  cfg.chartType === ct.id
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-white text-gray-600 border-gray-200 hover:border-indigo-400 hover:text-indigo-600"
+                }`}>
+                <span className="font-mono text-base leading-none">{ct.icon}</span>
+                {ct.label}
+              </button>
+            ))}
           </div>
         </div>
-        <button onClick={() => setBuilt({ ...cfg })} disabled={!cfg.xField}
+
+        {/* campos de configuração */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">
+              {cfg.chartType === "pie" ? "Categoria" : "Eixo X"}
+            </label>
+            <select value={cfg.xField} onChange={e => setCfg(p => ({ ...p, xField: e.target.value }))}
+              className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              {columns.map(c => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">Métrica</label>
+            <select value={cfg.metricType} onChange={e => setCfg(p => ({ ...p, metricType: e.target.value as MetricType }))}
+              className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="count">Contagem</option>
+              <option value="sum">Soma</option>
+              <option value="avg">Média</option>
+            </select>
+          </div>
+
+          {cfg.metricType !== "count" && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">Coluna de valor</label>
+              <select value={cfg.valueField} onChange={e => setCfg(p => ({ ...p, valueField: e.target.value }))}
+                className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                {numericCols.length > 0
+                  ? numericCols.map(c => <option key={c} value={c}>{c}</option>)
+                  : <option value="">Nenhuma coluna numérica</option>}
+              </select>
+            </div>
+          )}
+
+          {cfg.chartType !== "pie" && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium text-gray-500 uppercase tracking-widest">Agrupar por</label>
+              <select value={cfg.groupField} onChange={e => setCfg(p => ({ ...p, groupField: e.target.value }))}
+                className="text-sm border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                <option value="">(sem agrupamento)</option>
+                {columns.filter(c => c !== cfg.xField).map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+          )}
+        </div>
+
+        {/* estilo agrupado/empilhado — só para barras com agrupamento */}
+        {cfg.chartType.startsWith("bar") && cfg.groupField && (
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-widest mr-1">Estilo</span>
+            {(["grouped", "stacked"] as ChartStyle[]).map(s => (
+              <button key={s} onClick={() => setCfg(p => ({ ...p, style: s }))}
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                  cfg.style === s ? "bg-indigo-600 text-white border-indigo-600" : "text-gray-600 border-gray-200 hover:border-indigo-400"
+                }`}>
+                {s === "grouped" ? "Agrupadas" : "Empilhadas"}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <button
+          onClick={() => setBuilt({ ...cfg })}
+          disabled={!cfg.xField || (cfg.metricType !== "count" && !cfg.valueField)}
           className="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors cursor-pointer">
           Gerar gráfico
         </button>
@@ -790,44 +881,11 @@ function CustomChartBuilder({ rows }: { rows: CsvRow[] }) {
 
       {result && built && (
         <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h3 className="text-sm font-semibold text-gray-800 mb-5 capitalize">
-            {built.groupField ? `${built.groupField} por ${built.xField}` : built.xField} ({metricLabel(built.metric)})
+          <h3 className="text-sm font-semibold text-gray-800 mb-5">
+            {labelMetric(built.metricType, built.valueField)} por {built.xField}
+            {built.groupField && built.chartType !== "pie" ? ` · agrupado por ${built.groupField}` : ""}
           </h3>
-          {result.data.length === 0
-            ? <p className="text-sm text-gray-400 text-center py-12">Nenhum dado encontrado.</p>
-            : result.groups
-              ? <ResponsiveContainer width="100%" height={360}>
-                  <BarChart data={result.data} margin={{ top: 16, right: 16, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false}
-                      tickFormatter={built.metric !== "count" ? v => `R$${(v/1000).toFixed(0)}k` : undefined} />
-                    <Tooltip formatter={(v, name) => [fmt(v as number), name as string]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
-                    {result.groups.map((g, i) => (
-                      <Bar key={g} dataKey={g} fill={PALETTE[i % PALETTE.length]}
-                        stackId={built.style === "stacked" ? "s" : undefined}
-                        radius={built.style === "stacked" ? undefined : [3, 3, 0, 0]} />
-                    ))}
-                  </BarChart>
-                </ResponsiveContainer>
-              : <ResponsiveContainer width="100%" height={320}>
-                  <BarChart data={result.data} margin={{ top: 20, right: 8, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="__x" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false}
-                      tickFormatter={built.metric !== "count" ? v => `R$${(v/1000).toFixed(0)}k` : undefined} />
-                    <Tooltip formatter={v => [fmt(v as number), metricLabel(built.metric)]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="valor" radius={[5, 5, 0, 0]}>
-                      <LabelList dataKey="valor" position="top" formatter={v => fmt(v as number)}
-                        style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                      {result.data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-          }
+          {renderChart()}
         </div>
       )}
 
@@ -872,274 +930,386 @@ function UploadIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 // ── aba previsões IA ──────────────────────────────────────────────────────────
 
-function AbaIA({ status, resultado, erroMsg, rows }: { status: IaStatus; resultado: IaResultado | null; erroMsg: string; rows: CsvRow[] }) {
+const TOOLTIP_STYLE = { borderRadius: 10, border: "none", boxShadow: "0 4px 20px #0002", fontSize: 12 }
+
+function AbaIA({ status, resultado, erroMsg }: { status: IaStatus; resultado: IaResultado | null; erroMsg: string; rows: CsvRow[] }) {
   if (status === "idle") {
     return (
-      <div className="text-center py-20 text-sm text-gray-400">
-        Importe um CSV para gerar as previsões de IA.
+      <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
+        <div className="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center">
+          <svg className="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+        </div>
+        <div>
+          <p className="text-base font-semibold text-gray-700">Inteligência artificial pronta</p>
+          <p className="text-sm text-gray-400 mt-1">Importe um CSV para o sistema aprender com seus dados e gerar previsões.</p>
+        </div>
       </div>
     )
   }
 
   if (status === "loading") {
     return (
-      <div className="flex flex-col items-center justify-center py-24 gap-4 text-gray-500">
-        <svg className="animate-spin w-8 h-8 text-indigo-500" fill="none" viewBox="0 0 24 24">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-        </svg>
-        <p className="text-sm font-medium">Analisando os dados do CSV…</p>
-        <p className="text-xs text-gray-400">Isso pode levar alguns segundos</p>
+      <div className="flex flex-col items-center justify-center py-24 gap-5 text-center">
+        <div className="relative w-16 h-16">
+          <div className="absolute inset-0 rounded-full border-4 border-indigo-100" />
+          <div className="absolute inset-0 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin" />
+          <div className="absolute inset-3 rounded-full bg-indigo-50 flex items-center justify-center">
+            <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <p className="text-base font-semibold text-gray-700">O sistema está aprendendo com seus dados…</p>
+          <p className="text-sm text-gray-400 mt-1">Isso pode levar alguns segundos. Não feche a página.</p>
+        </div>
+        <div className="flex gap-6 text-xs text-gray-400">
+          {["Lendo o arquivo", "Identificando padrões", "Gerando previsões"].map((step, i) => (
+            <div key={step} className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" style={{ animationDelay: `${i * 300}ms` }} />
+              {step}
+            </div>
+          ))}
+        </div>
       </div>
     )
   }
 
   if (status === "erro") {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-xl p-5 text-sm text-red-700 space-y-1">
-        <p className="font-semibold">Não foi possível processar o CSV</p>
-        <p className="text-red-600">{erroMsg}</p>
-        <p className="text-red-500 text-xs">Verifique se o arquivo possui as colunas obrigatórias: valor_pago, atraso_dias, atrasou, cancelou, bloqueado.</p>
+      <div className="max-w-lg mx-auto py-16 text-center space-y-4">
+        <div className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mx-auto">
+          <svg className="w-7 h-7 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <p className="text-base font-semibold text-gray-800">Não foi possível analisar este arquivo</p>
+          <p className="text-sm text-gray-500 mt-1">
+            O sistema precisa de pelo menos 40 registros e de colunas com números ou valores sim/não para gerar previsões.
+          </p>
+        </div>
+        <details className="text-left bg-red-50 border border-red-100 rounded-xl p-4 cursor-pointer">
+          <summary className="text-xs text-red-600 font-medium select-none">Ver detalhe do problema</summary>
+          <p className="text-xs text-red-500 mt-2 break-all">{erroMsg}</p>
+        </details>
       </div>
     )
   }
 
   if (status === "done" && resultado) {
-    const todos      = gerarInsights(resultado, rows)
-    const previsoes  = todos.filter(i => i.tipo === "previsao")
-    const riscos     = todos.filter(i => i.tipo === "risco")
-    const resumo     = getResumoGeral(rows)
-    const porProduto = getRiscosPorProduto(rows)
-    const sazon      = getSazonalidade(rows)
-    const comparativo = getComparativoValores(rows)
-    const distAtraso  = getDistribuicaoAtraso(rows)
-    const prevalencia = getPrevalenciaRiscos(rows)
+    const { regressao, classificacao, features_usadas, linhas_treino, linhas_teste } = resultado
+    const hasReg = Object.keys(regressao).length > 0
+    const hasCls = Object.keys(classificacao).length > 0
+    const totalRegistros = linhas_treino + linhas_teste
 
-    const ra = resultado.logisticos.atrasou
-    const rc = resultado.logisticos.cancelou
-    const rb = resultado.logisticos.bloqueado
+    const qualReg = (r2: number) =>
+      r2 >= 0.7 ? { label: "Alta confiança",    tag: "bg-emerald-100 text-emerald-700", bar: "#10b981", borda: "border-emerald-200", fundo: "bg-emerald-50" }
+      : r2 >= 0.4 ? { label: "Confiança média", tag: "bg-amber-100 text-amber-700",    bar: "#f59e0b", borda: "border-amber-200",   fundo: "bg-amber-50"   }
+      :             { label: "Use com cautela",  tag: "bg-gray-100 text-gray-600",      bar: "#9ca3af", borda: "border-gray-200",    fundo: "bg-gray-50"    }
+
+    const qualCls = (auc: number) =>
+      auc >= 0.8 ? { label: "Alta confiança",    tag: "bg-emerald-100 text-emerald-700", bar: "#10b981", borda: "border-emerald-200", fundo: "bg-emerald-50" }
+      : auc >= 0.6 ? { label: "Confiança média", tag: "bg-amber-100 text-amber-700",    bar: "#f59e0b", borda: "border-amber-200",   fundo: "bg-amber-50"   }
+      :              { label: "Use com cautela",  tag: "bg-gray-100 text-gray-600",      bar: "#9ca3af", borda: "border-gray-200",    fundo: "bg-gray-50"    }
+
+    const fmtN = (v: number) => v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })
 
     return (
       <div className="space-y-10">
 
-        {/* ── 1. Painel situação da carteira ── */}
-        <PainelCarteira resumo={resumo} />
-
-        {/* ── 2. Alertas financeiros ── */}
-        <section>
-          <SectionHeader
-            titulo="Alertas financeiros"
-            descricao="Os números mais importantes que você precisa acompanhar agora."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <CardAlerta
-              label="Valor em risco de inadimplência"
-              valor={brl(resumo.valorEmRisco)}
-              sub={`${resumo.nEmRisco.toLocaleString("pt-BR")} clientes com algum risco identificado`}
-              cor="red"
-            />
-            <CardAlerta
-              label="Dinheiro que deixou de entrar"
-              valor={brl(resumo.valorNaoRecebido)}
-              sub="diferença entre o que foi cobrado e o que foi pago"
-              cor="amber"
-            />
-            <CardAlerta
-              label="Clientes que atrasaram"
-              valor={resumo.nAtrasou.toLocaleString("pt-BR")}
-              sub={`${(resumo.taxaAtraso * 100).toFixed(1)}% da base — ticket médio ${brl(resumo.ticketMedio)}`}
-              cor="blue"
-            />
-          </div>
-        </section>
-
-        {/* ── 3. O que o sistema consegue detectar ── */}
-        <section>
-          <SectionHeader
-            titulo="O que o sistema consegue detectar com antecedência"
-            descricao="Para cada tipo de problema, veja quantos casos o sistema identifica antes de acontecer — assim você age a tempo."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {ra && (
-              <EmCada10
-                recall={ra.recall}
-                titulo="Atrasos de pagamento"
-                descricao="Clientes que vão pagar depois do vencimento"
-                corAtiva="#f59e0b"
-                corVazia="#fef9c3"
-              />
-            )}
-            {rc && (
-              <EmCada10
-                recall={rc.recall}
-                titulo="Cancelamentos de contrato"
-                descricao="Clientes que vão encerrar o serviço"
-                corAtiva="#ef4444"
-                corVazia="#fee2e2"
-              />
-            )}
-            {rb && (
-              <EmCada10
-                recall={rb.recall}
-                titulo="Bloqueios por inadimplência"
-                descricao="Clientes que serão bloqueados por falta de pagamento"
-                corAtiva="#7c3aed"
-                corVazia="#ede9fe"
-              />
-            )}
-          </div>
-          <p className="text-xs text-gray-400 mt-3">
-            Exemplo de leitura: "8 em cada 10" significa que, de 10 clientes que iriam atrasar, o sistema identifica 8 com antecedência — 2 passariam despercebidos.
-          </p>
-        </section>
-
-        {/* ── 4. Perfil de risco da base ── */}
-        <section>
-          <SectionHeader
-            titulo="Como o risco se distribui na sua base de clientes"
-            descricao="Veja quais produtos e períodos concentram mais problemas."
-          />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-            {porProduto.length > 0 && (
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h3 className="text-sm font-semibold text-gray-800 mb-1">Risco por produto</h3>
-                <p className="text-xs text-gray-400 mb-4">% de clientes com atraso, cancelamento ou bloqueio em cada produto</p>
-                <ResponsiveContainer width="100%" height={240}>
-                  <BarChart data={porProduto} layout="vertical" margin={{ top: 4, right: 48, left: 0, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
-                    <XAxis type="number" tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                    <YAxis type="category" dataKey="produto" tick={{ fontSize: 11 }} width={80} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={v => [`${v}%`, "taxa de risco"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="taxa" radius={[0, 5, 5, 0]}>
-                      <LabelList dataKey="taxa" position="right" formatter={(v: unknown) => `${v}%`}
-                        style={{ fontSize: 11, fill: "#6b7280", fontWeight: 600 }} />
-                      {porProduto.map((d, i) => (
-                        <Cell key={i} fill={d.taxa >= 40 ? "#ef4444" : d.taxa >= 25 ? "#f59e0b" : "#10b981"} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-                <p className="text-[11px] text-gray-400 mt-2">Verde = saudável · Amarelo = atenção · Vermelho = alto risco</p>
-              </div>
-            )}
-
-            {sazon.length > 0 && (
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h3 className="text-sm font-semibold text-gray-800 mb-1">Em que época do ano há mais atrasos?</h3>
-                <p className="text-xs text-gray-400 mb-4">Porcentagem de clientes que atrasaram em cada mês</p>
-                <ResponsiveContainer width="100%" height={240}>
-                  <BarChart data={sazon} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="mes" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                    <Tooltip formatter={v => [`${v}%`, "taxa de atraso"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="taxa" radius={[5, 5, 0, 0]}>
-                      <LabelList dataKey="taxa" position="top" formatter={(v: unknown) => `${v}%`}
-                        style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                      {sazon.map((d, i) => (
-                        <Cell key={i} fill={d.taxa >= 40 ? "#ef4444" : d.taxa >= 25 ? "#f59e0b" : "#4f46e5"} />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-                <p className="text-[11px] text-gray-400 mt-2">Meses em vermelho exigem reforço na cobrança preventiva.</p>
-              </div>
-            )}
-
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <h3 className="text-sm font-semibold text-gray-800 mb-1">Quanto os clientes costumam atrasar?</h3>
-              <p className="text-xs text-gray-400 mb-4">Distribuição dos dias de atraso em toda a base</p>
-              <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={distAtraso} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                  <XAxis dataKey="faixa" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={v => [v, "clientes"]}
-                    contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                  <Bar dataKey="total" radius={[5, 5, 0, 0]}>
-                    <LabelList dataKey="total" position="top" style={{ fontSize: 11, fill: "#6b7280", fontWeight: 600 }} />
-                    {distAtraso.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+        {/* ── Banner ── */}
+        <div className="bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl p-7 text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
             </div>
-
-            <div className="bg-white rounded-xl border border-gray-200 p-5">
-              <h3 className="text-sm font-semibold text-gray-800 mb-1">O que é cobrado versus o que entra no caixa</h3>
-              <p className="text-xs text-gray-400 mb-4">Valor médio por cliente: faturado vs efetivamente pago</p>
-              <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={comparativo} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                  <XAxis dataKey="categoria" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis tickFormatter={v => `R$${(v).toFixed(0)}`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={v => [brl(v as number), ""]}
-                    contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                  <Bar dataKey="valor" radius={[5, 5, 0, 0]}>
-                    <LabelList dataKey="valor" position="top" formatter={(v: unknown) => brl(v as number)}
-                      style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                    {comparativo.map((_, i) => <Cell key={i} fill={["#4f46e5", "#10b981"][i % 2]} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-              <p className="text-[11px] text-gray-400 mt-2">
-                A diferença entre as duas barras representa o valor médio não recebido por cliente.
+            <div>
+              <h2 className="text-lg font-bold">Análise concluída — previsões geradas</h2>
+              <p className="text-indigo-200 text-sm mt-0.5">
+                O sistema estudou <strong className="text-white">{totalRegistros.toLocaleString("pt-BR")} registros</strong> e produziu{" "}
+                <strong className="text-white">{Object.keys(regressao).length + Object.keys(classificacao).length} previsões</strong> sobre seus dados.
               </p>
             </div>
           </div>
-        </section>
-
-        {/* ── 5. Detalhamento das previsões ── */}
-        <section>
-          <SectionHeader
-            titulo="O que o sistema prevê para cada cliente"
-            descricao="Entenda em detalhes o que a análise identificou nos seus dados."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            {previsoes.map(i => <InsightCard key={i.titulo} insight={i} />)}
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {riscos.map(i => <InsightCard key={i.titulo} insight={i} />)}
-          </div>
-        </section>
-
-        {/* ── 6. O que fazer com essas informações ── */}
-        <section>
-          <SectionHeader
-            titulo="Como agir com base nessa análise"
-            descricao="Sugestões práticas para usar as previsões no dia a dia."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              {
-                cor: "border-l-red-500",
-                urgencia: "Ação imediata",
-                titulo: "Clientes com risco de bloqueio",
-                acao: `Entre em contato com os ${resumo.nBloqueado.toLocaleString("pt-BR")} clientes identificados com risco de bloqueio. Uma negociação antecipada costuma evitar o bloqueio e manter o relacionamento.`,
-              },
-              {
-                cor: "border-l-amber-500",
-                urgencia: "Monitorar de perto",
-                titulo: "Clientes com tendência a atrasar",
-                acao: `Reforce a régua de cobrança para os ${resumo.nAtrasou.toLocaleString("pt-BR")} clientes com histórico de atraso. Lembretes por SMS ou e-mail 3 dias antes do vencimento reduzem significativamente a inadimplência.`,
-              },
-              {
-                cor: "border-l-blue-500",
-                urgencia: "Planejamento",
-                titulo: "Projete seu fluxo de caixa",
-                acao: `Com ${brl(resumo.valorEmRisco)} em faturas de clientes em risco, planeje seu caixa considerando que uma parte desse valor pode atrasar ou não entrar. Use a previsão de valor pago como base.`,
-              },
-            ].map(card => (
-              <div key={card.titulo} className={`bg-white rounded-xl border border-gray-200 border-l-4 ${card.cor} p-5 space-y-2`}>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">{card.urgencia}</p>
-                <h3 className="text-sm font-semibold text-gray-800">{card.titulo}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{card.acao}</p>
+              { label: "Total de registros",        value: totalRegistros.toLocaleString("pt-BR") },
+              { label: "Usados no aprendizado",     value: linhas_treino.toLocaleString("pt-BR")  },
+              { label: "Usados na validação",       value: linhas_teste.toLocaleString("pt-BR")   },
+              { label: "Colunas analisadas",        value: String(features_usadas.length)          },
+            ].map(({ label, value }) => (
+              <div key={label} className="bg-white/10 rounded-xl px-4 py-3">
+                <p className="text-indigo-200 text-[11px] uppercase tracking-wide">{label}</p>
+                <p className="text-xl font-bold mt-0.5">{value}</p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+
+        {/* ── Previsões numéricas ── */}
+        {hasReg && (
+          <section>
+            <div className="mb-5">
+              <h2 className="text-base font-bold text-gray-900">Previsões de valores numéricos</h2>
+              <p className="text-sm text-gray-500 mt-0.5">
+                O sistema estimou o valor de cada campo abaixo para todos os {totalRegistros.toLocaleString("pt-BR")} registros do arquivo.
+              </p>
+            </div>
+            <div className="space-y-5">
+              {Object.entries(regressao).map(([col, m]) => {
+                const q = qualReg(m.R2)
+                const confPct = Math.max(0, Math.min(100, Math.round(m.R2 * 100)))
+                const descConf = confPct >= 70
+                  ? "O sistema acerta com consistência — pode usar para tomar decisões."
+                  : confPct >= 40
+                  ? "Acertos razoáveis — bom como referência, confirme casos importantes."
+                  : "Padrão muito variável — use como estimativa inicial apenas."
+                return (
+                  <div key={col} className={`bg-white rounded-2xl border-2 ${q.borda} overflow-hidden`}>
+                    {/* cabeçalho */}
+                    <div className={`${q.fundo} px-6 py-4 flex flex-wrap items-center justify-between gap-3`}>
+                      <div>
+                        <p className="text-[11px] text-gray-400 uppercase tracking-wide font-medium">Campo previsto</p>
+                        <p className="text-lg font-bold text-gray-800">{col}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${q.tag}`}>{q.label}</span>
+                    </div>
+
+                    {/* corpo: stats + gráfico */}
+                    <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] divide-y md:divide-y-0 md:divide-x divide-gray-100">
+
+                      {/* stats */}
+                      <div className="p-5 space-y-4">
+                        <div>
+                          <p className="text-xs text-gray-400 mb-1">Valor médio estimado</p>
+                          <p className="text-3xl font-bold text-gray-900">{fmtN(m.media_prevista)}</p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="bg-gray-50 rounded-xl p-3">
+                            <p className="text-[11px] text-gray-400">Mínimo previsto</p>
+                            <p className="text-sm font-bold text-gray-700 mt-0.5">{fmtN(m.min_previsto)}</p>
+                          </div>
+                          <div className="bg-gray-50 rounded-xl p-3">
+                            <p className="text-[11px] text-gray-400">Máximo previsto</p>
+                            <p className="text-sm font-bold text-gray-700 mt-0.5">{fmtN(m.max_previsto)}</p>
+                          </div>
+                        </div>
+                        <div className="space-y-1.5">
+                          <div className="flex justify-between text-xs">
+                            <span className="text-gray-500">Nível de acerto</span>
+                            <span className="font-bold text-gray-700">{confPct}%</span>
+                          </div>
+                          <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+                            <div className="h-full rounded-full" style={{ width: `${confPct}%`, backgroundColor: q.bar }} />
+                          </div>
+                          <p className="text-[11px] text-gray-400">{descConf}</p>
+                        </div>
+                        <div className="bg-gray-50 rounded-xl p-3 text-xs text-gray-500">
+                          Margem de erro média: <strong className="text-gray-800">±{fmtN(m.MAE)}</strong>
+                        </div>
+                      </div>
+
+                      {/* gráfico: distribuição das previsões */}
+                      <div className="p-5">
+                        <p className="text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wide">
+                          Como os valores previstos se distribuem ({m.total_registros.toLocaleString("pt-BR")} registros)
+                        </p>
+                        {m.distribuicao.length > 0 ? (
+                          <ResponsiveContainer width="100%" height={200}>
+                            <BarChart data={m.distribuicao} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
+                              <XAxis dataKey="faixa" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                              <YAxis tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                              <Tooltip
+                                formatter={(v) => [(v as number).toLocaleString("pt-BR"), "registros"]}
+                                contentStyle={TOOLTIP_STYLE}
+                              />
+                              <Bar dataKey="total" radius={[5, 5, 0, 0]} fill={q.bar}>
+                                <LabelList dataKey="total" position="top" style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        ) : (
+                          <p className="text-sm text-gray-400 py-10 text-center">Sem dados suficientes para o gráfico.</p>
+                        )}
+
+                        {/* comparativo real vs previsto */}
+                        {m.comparativo.length > 0 && (
+                          <>
+                            <p className="text-xs font-semibold text-gray-500 mt-5 mb-3 uppercase tracking-wide">
+                              Real vs. estimado — amostra de {m.comparativo.length} registros de validação
+                            </p>
+                            <ResponsiveContainer width="100%" height={160}>
+                              <LineChart data={m.comparativo} margin={{ top: 4, right: 8, left: 0, bottom: 4 }}>
+                                <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+                                <XAxis hide />
+                                <YAxis tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                                <Tooltip
+                                  formatter={(v, name) => [fmtN(v as number), name === "real" ? "Valor real" : "Estimativa da IA"]}
+                                  contentStyle={TOOLTIP_STYLE}
+                                />
+                                <Legend formatter={(v: string) => v === "real" ? "Valor real" : "Estimativa da IA"} wrapperStyle={{ fontSize: 11 }} />
+                                <Line type="monotone" dataKey="real"     stroke="#6b7280" dot={false} strokeWidth={1.5} />
+                                <Line type="monotone" dataKey="previsto" stroke={q.bar}   dot={false} strokeWidth={2} strokeDasharray="4 2" />
+                              </LineChart>
+                            </ResponsiveContainer>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* ── Detecção de eventos ── */}
+        {hasCls && (
+          <section>
+            <div className="mb-5">
+              <h2 className="text-base font-bold text-gray-900">Detecção de eventos sim/não</h2>
+              <p className="text-sm text-gray-500 mt-0.5">
+                Para cada campo abaixo, o sistema identificou quantos registros tendem a ter o valor "sim" (1).
+              </p>
+            </div>
+            <div className="space-y-5">
+              {Object.entries(classificacao).map(([col, m]) => {
+                const q = qualCls(m.AUC_ROC)
+                const acertos = Math.min(10, Math.max(0, Math.round(m.recall * 10)))
+                const descAcertos = acertos >= 8 ? "Detecção excelente — quase todos os casos são identificados antecipadamente."
+                  : acertos >= 6 ? "Detecção boa — a maioria dos eventos será sinalizada antes de acontecer."
+                  : acertos >= 4 ? "Detecção moderada — combine com outras informações para decisões importantes."
+                  : "Padrão difícil de detectar — use como indicativo, não como certeza."
+                const pieData = [
+                  { name: "Evento esperado (sim)", value: m.positivos,  fill: q.bar    },
+                  { name: "Não ocorre (não)",      value: m.negativos,  fill: "#e5e7eb" },
+                ]
+                return (
+                  <div key={col} className={`bg-white rounded-2xl border-2 ${q.borda} overflow-hidden`}>
+                    {/* cabeçalho */}
+                    <div className={`${q.fundo} px-6 py-4 flex flex-wrap items-center justify-between gap-3`}>
+                      <div>
+                        <p className="text-[11px] text-gray-400 uppercase tracking-wide font-medium">Evento detectado</p>
+                        <p className="text-lg font-bold text-gray-800">{col}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${q.tag}`}>{q.label}</span>
+                    </div>
+
+                    {/* corpo: stats + gráfico */}
+                    <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] divide-y md:divide-y-0 md:divide-x divide-gray-100">
+
+                      {/* stats */}
+                      <div className="p-5 space-y-4">
+                        <div>
+                          <p className="text-xs text-gray-400 mb-0.5">Registros com evento esperado</p>
+                          <p className="text-3xl font-bold text-gray-900">{m.positivos.toLocaleString("pt-BR")}</p>
+                          <p className="text-sm text-gray-400 mt-0.5">
+                            de {m.total_registros.toLocaleString("pt-BR")} no total — <strong style={{ color: q.bar }}>{m.pct_positivos}%</strong>
+                          </p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="rounded-xl p-3" style={{ backgroundColor: `${q.bar}18` }}>
+                            <p className="text-[11px] text-gray-500">Evento ocorre</p>
+                            <p className="text-base font-bold mt-0.5" style={{ color: q.bar }}>{m.positivos.toLocaleString("pt-BR")}</p>
+                          </div>
+                          <div className="bg-gray-50 rounded-xl p-3">
+                            <p className="text-[11px] text-gray-400">Não ocorre</p>
+                            <p className="text-base font-bold text-gray-600 mt-0.5">{m.negativos.toLocaleString("pt-BR")}</p>
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <p className="text-xs font-semibold text-gray-600">
+                            Capacidade de detecção antecipada
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            De cada 10 casos reais, o sistema sinaliza <strong className="text-gray-800">{acertos}</strong> com antecedência
+                          </p>
+                          <div className="flex gap-1">
+                            {Array.from({ length: 10 }, (_, i) => (
+                              <div key={i} className="flex-1 h-5 rounded-sm"
+                                style={{ backgroundColor: i < acertos ? q.bar : "#e5e7eb" }} />
+                            ))}
+                          </div>
+                          <p className="text-[11px] text-gray-400">{descAcertos}</p>
+                        </div>
+                      </div>
+
+                      {/* gráfico: pizza */}
+                      <div className="p-5 flex flex-col items-center justify-center">
+                        <p className="text-xs font-semibold text-gray-500 mb-2 uppercase tracking-wide self-start">
+                          Distribuição das previsões
+                        </p>
+                        <ResponsiveContainer width="100%" height={240}>
+                          <PieChart>
+                            <Pie
+                              data={pieData}
+                              dataKey="value"
+                              nameKey="name"
+                              cx="50%" cy="50%"
+                              innerRadius={55}
+                              outerRadius={95}
+                              paddingAngle={3}
+                              label={({ percent }) =>
+                                (percent ?? 0) > 0.05 ? `${((percent ?? 0) * 100).toFixed(0)}%` : ""
+                              }
+                              labelLine={false}
+                            >
+                              {pieData.map((entry, i) => (
+                                <Cell key={i} fill={entry.fill} />
+                              ))}
+                            </Pie>
+                            <Tooltip
+                              formatter={(v, name) => [(v as number).toLocaleString("pt-BR") + " registros", name as string]}
+                              contentStyle={TOOLTIP_STYLE}
+                            />
+                            <Legend wrapperStyle={{ fontSize: 12 }} />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* ── Colunas usadas ── */}
+        {features_usadas.length > 0 && (
+          <section>
+            <div className="mb-4">
+              <h2 className="text-base font-bold text-gray-900">O que o sistema levou em conta</h2>
+              <p className="text-sm text-gray-500 mt-0.5">
+                Estas {features_usadas.length} colunas foram lidas pelo sistema para identificar padrões e gerar as previsões acima.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-200 p-5">
+              <div className="flex flex-wrap gap-2">
+                {features_usadas.map(f => (
+                  <span key={f} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {!hasReg && !hasCls && (
+          <div className="text-center py-16 space-y-3">
+            <p className="text-base font-semibold text-gray-600">Nenhuma previsão gerada</p>
+            <p className="text-sm text-gray-400 max-w-md mx-auto">
+              O arquivo não tem colunas numéricas ou de sim/não em quantidade suficiente para o sistema aprender.
+            </p>
+          </div>
+        )}
 
       </div>
     )
@@ -1349,7 +1519,6 @@ export default function DashboardPage() {
         header: true,
         skipEmptyLines: true,
         complete: r => {
-          const hasIaCols = REQUIRED_IA_COLS.every(c => c in (r.data[0] ?? {}))
           const entry: CsvEntry = {
             id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
             name: file.name,
@@ -1357,7 +1526,7 @@ export default function DashboardPage() {
             rows: r.data,
             rowCount: r.data.length,
             rawText,
-            hasIaCols,
+            hasIaCols: true,
             savedOffline: true,
           }
           saveEntryToDB(entry)
@@ -1368,7 +1537,7 @@ export default function DashboardPage() {
           setIaStatus("idle")
           setIaResultado(null)
           setIaErroMsg("")
-          if (hasIaCols) treinarModelo(file)
+          treinarModelo(file)
         },
       })
     }
@@ -1381,7 +1550,7 @@ export default function DashboardPage() {
     setActiveId(entry.id)
     setTab("dashboard")
     setIaResultado(null)
-    if (entry.hasIaCols && entry.rawText) {
+    if (entry.rawText) {
       const blob = new Blob([entry.rawText], { type: "text/csv" })
       const file = new File([blob], entry.name, { type: "text/csv" })
       treinarModelo(file)
@@ -1408,18 +1577,19 @@ export default function DashboardPage() {
     }
   }
 
+
   const schema          = useMemo(() => analyzeSchema(rows),            [rows])
   const kpis            = useMemo(() => calcKPIs(rows),                 [rows])
-  // gráficos genéricos: até 6 colunas categóricas e 4 numéricas
+  const csvType         = useMemo(() => detectCsvType(rows),            [rows])
+  // gráficos genéricos: até 6 colunas categóricas e 4 numéricas (exclui IDs e colunas por tipo de CSV)
+  const isIdCol = (col: string) => /^id[_\W]|[_\W]id$/i.test(col) || /^id$/i.test(col)
+  const excludedCols = useMemo(() => new Set((CSV_TYPE_CONFIG[csvType]?.excludeCols ?? []).map(c => c.toLowerCase())), [csvType])
   const catCharts       = useMemo(() =>
-    schema.categorical.slice(0, 6).map(col => ({ col, data: freqChart(rows, col) })),
-    [rows, schema])
-  const numSummaries    = useMemo(() =>
-    schema.numeric.slice(0, 6).map(col => ({ col, info: numericSummary(rows, col) })).filter(x => x.info),
-    [rows, schema])
+    schema.categorical.filter(col => !isIdCol(col) && !excludedCols.has(col.toLowerCase())).slice(0, 6).map(col => ({ col, data: freqChart(rows, col) })),
+    [rows, schema, excludedCols])
   const numHistograms   = useMemo(() =>
-    schema.numeric.slice(0, 4).map(col => ({ col, data: numericHistogram(rows, col) })).filter(x => x.data.length > 1),
-    [rows, schema])
+    schema.numeric.filter(col => !isIdCol(col) && !excludedCols.has(col.toLowerCase())).slice(0, 4).map(col => ({ col, data: numericHistogram(rows, col) })).filter(x => x.data.length > 1),
+    [rows, schema, excludedCols])
   const binaryCards     = useMemo(() =>
     schema.binary.map(col => ({ col, data: binaryBreakdown(rows, col) })).filter(x => x.data),
     [rows, schema])
@@ -1429,16 +1599,10 @@ export default function DashboardPage() {
     const valueCol = schema.numeric[0]
     return [{ dateCol, valueCol, data: sazonalidadeAuto(rows, dateCol, valueCol) }]
   }, [rows, schema])
-  // blocos ISP (condicionais)
-  const tecnologiaData  = useMemo(() => getTecnologiaBreakdown(rows),   [rows])
-  const segmentoData    = useMemo(() => getSegmentoBreakdown(rows),     [rows])
-  const pagamentoData   = useMemo(() => getFormaPagamentoRisco(rows),   [rows])
-  const npsData         = useMemo(() => getNPSDistribuicao(rows),       [rows])
-  const canalData       = useMemo(() => getCanalVendaRisco(rows),       [rows])
-  const redeData        = useMemo(() => getRedeQualidade(rows),         [rows])
-  const equipData       = useMemo(() => getEquipamentoIdade(rows),      [rows])
-  const scoreData       = useMemo(() => getScoreCreditoFaixas(rows),    [rows])
-  const suporteResumo   = useMemo(() => getSuporteResumo(rows),         [rows])
+  const colCounts       = useMemo(() => getColumnCounts(rows),           [rows])
+  const hasIspCols      = useMemo(() =>
+    rows.length > 0 && REQUIRED_IA_COLS.every(c => c in rows[0]),
+    [rows])
 
   const TABS: { id: Tab; label: string; loading?: boolean; badge?: number }[] = [
     { id: "dashboard", label: "Dashboard" },
@@ -1508,7 +1672,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               <p className="font-medium text-gray-700">Arraste ou clique para importar um CSV</p>
-              <p className="text-sm text-gray-400 mt-1">Suporta o formato de dados ISP com colunas de fatura, pagamento e status</p>
+              <p className="text-sm text-gray-400 mt-1">Qualquer CSV — os gráficos são gerados automaticamente pelas colunas</p>
             </div>
             {historico.length > 0 && (
               <div className="flex items-center justify-center gap-3">
@@ -1526,19 +1690,29 @@ export default function DashboardPage() {
         {/* aba: dashboard */}
         {rows.length > 0 && tab === "dashboard" && (
           <>
-            {/* KPIs */}
-            {kpis && (
+            {/* KPIs gerais — sempre visíveis */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <KpiCard label="Total de Registros"   value={rows.length.toLocaleString("pt-BR")} />
+              <KpiCard label="Total de Colunas"      value={schema.all.length.toString()} />
+              <KpiCard label="Colunas Numéricas"     value={schema.numeric.length.toString()}
+                sub={schema.numeric.slice(0, 3).join(", ") || "—"} />
+              <KpiCard label="Colunas Categóricas"   value={schema.categorical.length.toString()}
+                sub={schema.categorical.slice(0, 3).join(", ") || "—"} />
+            </div>
+
+            {/* KPIs ISP — apenas se o CSV tiver colunas ISP */}
+            {hasIspCols && kpis && (
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 <KpiCard label="Total de Faturas" value={kpis.n.toLocaleString("pt-BR")} />
                 <KpiCard label="Valor Faturado"   value={brl(kpis.valorFaturado)} />
-                <KpiCard label="Valor Pago"        value={brl(kpis.valorPago)} />
-                <KpiCard label="Taxa de Atraso"    value={pct(kpis.nAtrasou / kpis.n)}   sub={`${kpis.nAtrasou} clientes`} />
-                <KpiCard label="Cancelamentos"     value={pct(kpis.nCancelou / kpis.n)}  sub={`${kpis.nCancelou} clientes`} />
-                <KpiCard label="Bloqueios"         value={pct(kpis.nBloqueado / kpis.n)} sub={`${kpis.nBloqueado} clientes`} />
+                <KpiCard label="Valor Pago"       value={brl(kpis.valorPago)} />
+                <KpiCard label="Taxa de Atraso"   value={pct(kpis.nAtrasou / kpis.n)}   sub={`${kpis.nAtrasou} clientes`} />
+                <KpiCard label="Cancelamentos"    value={pct(kpis.nCancelou / kpis.n)}  sub={`${kpis.nCancelou} clientes`} />
+                <KpiCard label="Bloqueios"        value={pct(kpis.nBloqueado / kpis.n)} sub={`${kpis.nBloqueado} clientes`} />
               </div>
             )}
 
-            {/* colunas */}
+            {/* colunas do arquivo */}
             <div>
               <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Colunas do arquivo</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -1546,301 +1720,118 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* gráficos */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* faturamento por estado */}
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h2 className="text-sm font-semibold text-gray-800 mb-5">Faturamento por Estado</h2>
-                <ResponsiveContainer width="100%" height={280}>
-                  <BarChart data={estadoData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="estado" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={v => [brl(v as number), "Faturamento"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="valor" radius={[5, 5, 0, 0]}>
-                      {estadoData.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              {/* distribuição de atraso */}
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h2 className="text-sm font-semibold text-gray-800 mb-5">Distribuição de Atraso</h2>
-                <ResponsiveContainer width="100%" height={280}>
-                  <BarChart data={atrasoData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="faixa" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={v => [v, "Faturas"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="total" radius={[5, 5, 0, 0]}>
-                      <LabelList dataKey="total" position="top" style={{ fontSize: 11, fill: "#6b7280", fontWeight: 600 }} />
-                      {atrasoData.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              {/* status dos clientes */}
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h2 className="text-sm font-semibold text-gray-800 mb-5">Status dos Clientes</h2>
-                <ResponsiveContainer width="100%" height={280}>
-                  <BarChart data={statusData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                    <XAxis dataKey="status" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={v => [v, "Clientes"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="total" radius={[5, 5, 0, 0]}>
-                      <LabelList dataKey="total" position="top" style={{ fontSize: 11, fill: "#6b7280", fontWeight: 600 }} />
-                      {statusData.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              {/* top empresas */}
-              <div className="bg-white rounded-xl border border-gray-200 p-5">
-                <h2 className="text-sm font-semibold text-gray-800 mb-5">Top Empresas por Faturamento</h2>
-                <ResponsiveContainer width="100%" height={280}>
-                  <BarChart data={empresaData} layout="vertical" margin={{ top: 4, right: 40, left: 0, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
-                    <XAxis type="number" tick={{ fontSize: 11 }} axisLine={false} tickLine={false}
-                      tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} />
-                    <YAxis type="category" dataKey="empresa" tick={{ fontSize: 11 }} width={120} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={v => [brl(v as number), "Faturamento"]}
-                      contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                    <Bar dataKey="valor" radius={[0, 5, 5, 0]}>
-                      <LabelList dataKey="valor" position="right" formatter={v => brl(v as number)}
-                        style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                      {empresaData.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* ── bloco: clientes & planos ── */}
-            {(tecnologiaData.length > 0 || segmentoData.length > 0) && (
+            {/* gráficos categóricos */}
+            {catCharts.length > 0 && (
               <>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-4">Clientes &amp; Planos</p>
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-2">Distribuição Categórica</p>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                  {tecnologiaData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Tecnologia de Conexão</h2>
-                      <p className="text-xs text-gray-400 mb-4">Clientes e taxa de risco por tipo de tecnologia</p>
-                      <ResponsiveContainer width="100%" height={260}>
-                        <BarChart data={tecnologiaData} margin={{ top: 16, right: 48, left: 4, bottom: 4 }} layout="vertical">
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" vertical={false} />
-                          <XAxis type="number" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis type="category" dataKey="tecnologia" tick={{ fontSize: 11 }} width={70} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={(v, name) => [name === "taxaRisco" ? `${v}%` : (v as number)?.toLocaleString("pt-BR"), name === "taxaRisco" ? "Taxa de risco" : "Total de clientes"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="total" name="Clientes" fill="#4f46e5" radius={[0, 3, 3, 0]} />
-                          <Bar dataKey="taxaRisco" name="Risco (%)" fill="#ef4444" radius={[0, 3, 3, 0]}>
-                            <LabelList dataKey="taxaRisco" position="right" formatter={(v: unknown) => `${v}%`}
-                              style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                  {segmentoData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Segmento de Clientes</h2>
-                      <p className="text-xs text-gray-400 mb-4">Residencial, empresarial e corporativo</p>
-                      <ResponsiveContainer width="100%" height={260}>
-                        <BarChart data={segmentoData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="segmento" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={(v, name) => [name === "taxaRisco" ? `${v}%` : brl(v as number), name === "taxaRisco" ? "Taxa de risco" : "Ticket médio"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="total" name="Clientes" fill="#06b6d4" radius={[4, 4, 0, 0]}>
-                            <LabelList dataKey="total" position="top" style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                          </Bar>
-                          <Bar dataKey="taxaRisco" name="Risco (%)" fill="#f59e0b" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                </div>
-              </>
-            )}
-
-            {/* ── bloco: financeiro ── */}
-            {(pagamentoData.length > 0 || scoreData.length > 0) && (
-              <>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-4">Financeiro</p>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                  {pagamentoData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Forma de Pagamento vs Inadimplência</h2>
-                      <p className="text-xs text-gray-400 mb-4">Taxa de atraso por método de pagamento</p>
-                      <ResponsiveContainer width="100%" height={240}>
-                        <BarChart data={pagamentoData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="forma" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                          <Tooltip formatter={v => [`${v}%`, "taxa de atraso"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Bar dataKey="taxaAtraso" radius={[5, 5, 0, 0]}>
-                            <LabelList dataKey="taxaAtraso" position="top" formatter={(v: unknown) => `${v}%`}
-                              style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                            {pagamentoData.map((d, i) => (
-                              <Cell key={i} fill={d.taxaAtraso >= 40 ? "#ef4444" : d.taxaAtraso >= 20 ? "#f59e0b" : "#10b981"} />
-                            ))}
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                  {scoreData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Score de Crédito vs Atraso</h2>
-                      <p className="text-xs text-gray-400 mb-4">Relação entre pontuação de crédito e inadimplência</p>
-                      <ResponsiveContainer width="100%" height={240}>
-                        <BarChart data={scoreData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="faixa" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis tickFormatter={v => `${v}%`} tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={(v, name) => [name === "taxaAtraso" ? `${v}%` : (v as number)?.toLocaleString("pt-BR"), name === "taxaAtraso" ? "Taxa de atraso" : "Clientes"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="total" name="Clientes" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey="taxaAtraso" name="Atraso (%)" fill="#ef4444" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                </div>
-              </>
-            )}
-
-            {/* ── bloco: suporte & comercial ── */}
-            {(npsData.length > 0 || canalData.length > 0) && (
-              <>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-4">Suporte &amp; Comercial</p>
-
-                {suporteResumo && (
-                  <div className="grid grid-cols-3 gap-4">
-                    <KpiCard label="NPS Score" value={`${suporteResumo.npsScore > 0 ? "+" : ""}${suporteResumo.npsScore}`} sub="promotores − detratores" />
-                    <KpiCard label="Satisfação Média" value={`${suporteResumo.npsMedia}/10`} sub="média de NPS dos clientes" />
-                    <KpiCard label="Chamados / mês" value={suporteResumo.ticketsMedia.toFixed(1)} sub="média por cliente" />
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                  {npsData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Satisfação dos Clientes (NPS)</h2>
-                      <p className="text-xs text-gray-400 mb-4">Promotores, neutros e detratores na base</p>
+                  {catCharts.map(({ col, data }) => (
+                    <div key={col} className="bg-white rounded-xl border border-gray-200 p-5">
+                      <h2 className="text-sm font-semibold text-gray-800 mb-5">{col}</h2>
                       <ResponsiveContainer width="100%" height={220}>
-                        <BarChart data={npsData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
+                        <BarChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 4 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="categoria" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={v => [(v as number)?.toLocaleString("pt-BR"), "clientes"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Bar dataKey="total" radius={[5, 5, 0, 0]}>
-                            <LabelList dataKey="total" position="top" style={{ fontSize: 11, fill: "#6b7280", fontWeight: 600 }} />
-                            {npsData.map((d, i) => (
-                              <Cell key={i} fill={["#ef4444","#f59e0b","#10b981"][i % 3]} />
-                            ))}
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                  {canalData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Canal de Venda</h2>
-                      <p className="text-xs text-gray-400 mb-4">Volume de clientes e risco por canal de aquisição</p>
-                      <ResponsiveContainer width="100%" height={220}>
-                        <BarChart data={canalData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="canal" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={(v, name) => [name === "taxaRisco" ? `${v}%` : (v as number)?.toLocaleString("pt-BR"), name === "taxaRisco" ? "Taxa de risco" : "Clientes"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="total" name="Clientes" fill="#14b8a6" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey="taxaRisco" name="Risco (%)" fill="#f97316" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                </div>
-              </>
-            )}
-
-            {/* ── bloco: rede & equipamentos ── */}
-            {(redeData.length > 0 || equipData.length > 0) && (
-              <>
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-4">Rede &amp; Equipamentos</p>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                  {redeData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Qualidade de Rede por Tecnologia</h2>
-                      <p className="text-xs text-gray-400 mb-4">Latência média (ms) e pacotes perdidos (%) por tipo de conexão</p>
-                      <ResponsiveContainer width="100%" height={240}>
-                        <BarChart data={redeData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="tecnologia" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
+                          <XAxis dataKey="valor" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                           <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
                           <Tooltip contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="latenciaMedia" name="Latência (ms)" fill="#4f46e5" radius={[4, 4, 0, 0]}>
-                            <LabelList dataKey="latenciaMedia" position="top" formatter={(v: unknown) => `${v}ms`}
-                              style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
-                          </Bar>
-                          <Bar dataKey="pacotesPerdidos" name="Pkt perdidos (%)" fill="#ef4444" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                  {equipData.length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-200 p-5">
-                      <h2 className="text-sm font-semibold text-gray-800 mb-1">Idade dos Equipamentos vs Risco</h2>
-                      <p className="text-xs text-gray-400 mb-4">Equipamentos mais antigos concentram mais riscos</p>
-                      <ResponsiveContainer width="100%" height={240}>
-                        <BarChart data={equipData} margin={{ top: 16, right: 8, left: 4, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-                          <XAxis dataKey="faixa" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <Tooltip formatter={(v, name) => [name === "taxaRisco" ? `${v}%` : (v as number)?.toLocaleString("pt-BR"), name === "taxaRisco" ? "Taxa de risco" : "Equipamentos"]}
-                            contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
-                          <Legend wrapperStyle={{ fontSize: 11 }} />
-                          <Bar dataKey="total" name="Equipamentos" fill="#84cc16" radius={[4, 4, 0, 0]} />
-                          <Bar dataKey="taxaRisco" name="Risco (%)" fill="#f59e0b" radius={[4, 4, 0, 0]}>
-                            {equipData.map((d, i) => (
-                              <Cell key={i} fill={d.taxaRisco >= 40 ? "#ef4444" : d.taxaRisco >= 25 ? "#f59e0b" : "#10b981"} />
-                            ))}
+                          <Bar dataKey="total" radius={[4, 4, 0, 0]}>
+                            <LabelList dataKey="total" position="top" style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
+                            {data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
                           </Bar>
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
-                  )}
-
+                  ))}
                 </div>
               </>
             )}
 
+            {/* histogramas numéricos */}
+            {numHistograms.length > 0 && !CSV_TYPE_CONFIG[csvType]?.hideNumHistograms && (
+              <>
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-2">Distribuição Numérica</p>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {numHistograms.map(({ col, data }) => (
+                    <div key={col} className="bg-white rounded-xl border border-gray-200 p-5">
+                      <h2 className="text-sm font-semibold text-gray-800 mb-5">{col}</h2>
+                      <ResponsiveContainer width="100%" height={220}>
+                        <BarChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 4 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+                          <XAxis dataKey="faixa" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
+                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <Tooltip formatter={v => [v, "registros"]} contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
+                          <Bar dataKey="total" fill="#4f46e5" radius={[4, 4, 0, 0]}>
+                            <LabelList dataKey="total" position="top" style={{ fontSize: 10, fill: "#6b7280", fontWeight: 600 }} />
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* colunas binárias */}
+            {binaryCards.length > 0 && (
+              <>
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-2">Colunas Binárias</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {binaryCards.map(({ col, data }) => data && (
+                    <div key={col} className="bg-white rounded-xl border border-gray-200 p-5">
+                      <h2 className="text-sm font-semibold text-gray-800 mb-4">{col}</h2>
+                      <div className="flex gap-3">
+                        {data.map((d, i) => (
+                          <div key={d.label} className="flex-1 rounded-lg p-3 text-center"
+                            style={{ backgroundColor: `${PALETTE[i]}20`, border: `1px solid ${PALETTE[i]}40` }}>
+                            <p className="text-2xl font-bold" style={{ color: PALETTE[i] }}>{d.pct}%</p>
+                            <p className="text-xs text-gray-500 mt-1">{d.label}</p>
+                            <p className="text-[11px] text-gray-400">{d.count.toLocaleString("pt-BR")} registros</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* séries temporais */}
+            {dateCharts.length > 0 && !CSV_TYPE_CONFIG[csvType]?.hideDateCharts && (
+              <>
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mt-2">Séries Temporais</p>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {dateCharts.map(({ dateCol, valueCol, data }) => (
+                    <div key={dateCol} className="bg-white rounded-xl border border-gray-200 p-5">
+                      <h2 className="text-sm font-semibold text-gray-800 mb-5">
+                        {valueCol ? `${valueCol} por ${dateCol}` : `Volume por ${dateCol}`}
+                      </h2>
+                      <ResponsiveContainer width="100%" height={220}>
+                        <BarChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 4 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
+                          <XAxis dataKey="mes" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <Tooltip contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 20px #0001" }} />
+                          <Bar dataKey={valueCol ? "media" : "total"} radius={[4, 4, 0, 0]}>
+                            {data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* fallback: CSV sem colunas identificáveis */}
+            {catCharts.length === 0 && numHistograms.length === 0 && binaryCards.length === 0 && dateCharts.length === 0 && (
+              <div className="text-center py-16 bg-white rounded-2xl border border-gray-200">
+                <p className="font-medium text-gray-700">Nenhum gráfico gerado automaticamente</p>
+                <p className="text-sm text-gray-400 mt-1">
+                  Este CSV não possui colunas categóricas, numéricas ou de data identificáveis.<br />
+                  Use a aba <strong>Criar Gráfico</strong> para configurar visualizações manualmente.
+                </p>
+              </div>
+            )}
           </>
         )}
 

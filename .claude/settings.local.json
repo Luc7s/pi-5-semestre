@@ -6,7 +6,20 @@
       "Bash(npm run *)",
       "Bash(echo \"PID: $!\")",
       "Bash(curl *)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\T-GAMER\\\\Desktop\\\\data-analysis\\\\public\" -Recurse)",
+      "Bash(Select-Object FullName)",
+      "Bash(Format-Table -AutoSize)",
+      "Bash(python -c \"import sklearn, pandas, numpy, joblib; print\\('deps ok'\\)\")",
+      "Bash(py --version)",
+      "Bash(where python3 *)",
+      "Bash(where py *)",
+      "Bash(py -c \"import sklearn, pandas, numpy; print\\('deps ok'\\)\")",
+      "Bash(py modelo_isp.py --csv \"public/isp_norte/faturas.csv\" --json)",
+      "Bash(py modelo_isp.py --csv \"public/isp_norte/features_clientes.csv\" --json)",
+      "Bash(py modelo_isp.py --csv \"public/isp_norte/contratos.csv\" --json)",
+      "Bash(py -c \"import pandas as pd; df = pd.read_csv\\('public/isp_norte/faturas.csv'\\); print\\(df.head\\(2\\).to_string\\(\\)\\); print\\(df.dtypes\\)\")",
+      "Bash(py modelo_isp.py --csv \"public/isp_norte/faturas.csv\")"
     ]
   }
 }

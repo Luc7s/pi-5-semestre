@@ -1,20 +1,13 @@
 """
-Modelos de IA para dados de ISP — contexto completo
-
-Regressao   (Random Forest):          valor_fatura, valor_pago, atraso_dias
-Classificacao (HistGradientBoosting): atrasou, cancelou, bloqueado
-
-Colunas obrigatorias no CSV:
-  valor_pago, atraso_dias, atrasou, cancelou, bloqueado
+Modelo de IA genérico — detecta automaticamente alvos de regressão e classificação.
+Retorna previsões reais sobre toda a base para exibição no dashboard.
 """
 
 import argparse
 import json
-import os
 import sys
 import warnings
 
-import joblib
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestRegressor
@@ -27,263 +20,237 @@ from sklearn.utils.class_weight import compute_sample_weight
 
 warnings.filterwarnings("ignore")
 
-DEFAULT_CSV  = "public/dados_isp.csv"
-MODEL_DIR    = "modelos_salvos"
-
-REQUIRED_TARGET_COLS = ["valor_pago", "atraso_dias", "atrasou", "cancelou", "bloqueado"]
-
-CATS_TO_ENCODE = [
-    "cidade", "estado", "segmento", "tipo_pessoa", "tecnologia",
-    "tipo_contrato", "forma_pagamento", "franquia_dados",
-    "protocolo_auth", "canal_venda",
-]
-
-BASE_FEATURES = [
-    # originais
-    "empresa_id", "produto_id", "categoria_id",
-    "prazo_dias", "mes_sin", "mes_cos", "dia_semana_emissao",
-    "cidade_enc", "estado_enc",
-    "valor_titulo", "valor_per_dia", "valor_fatura_ratio",
-    # cliente
-    "segmento_enc", "tipo_pessoa_enc", "tempo_cliente_meses",
-    # plano
-    "tecnologia_enc", "velocidade_download", "velocidade_upload",
-    "ip_fixo", "franquia_dados_enc",
-    # contrato
-    "tipo_contrato_enc", "meses_contrato", "fidelidade_meses",
-    # financeiro
-    "forma_pagamento_enc", "score_credito", "inadimplencia_historico", "desconto_aplicado",
-    # suporte
-    "tickets_mes", "tickets_abertos", "dias_sem_chamado",
-    "nps_score", "tempo_resolucao_horas",
-    # técnico
-    "visitas_mes", "dias_ultima_visita",
-    # rede
-    "sinal_potencia_dbm", "latencia_ms", "pacotes_perdidos_pct", "uptime_pct",
-    # autenticação
-    "protocolo_auth_enc", "sessoes_mes", "consumo_download_gb", "uso_plano_pct",
-    # comercial
-    "canal_venda_enc", "indicou_clientes",
-    # equipamentos
-    "ano_instalacao", "roteador_proprio", "firmware_atualizado",
-    # infraestrutura
-    "distancia_pop_km",
-]
+MAX_REG_TARGETS = 4
+MAX_CLS_TARGETS = 4
+MIN_ROWS        = 40
+HIST_BINS       = 7
 
 
-# ── pré-processamento ─────────────────────────────────────────────────────────
-
-def carregar_csv(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    faltando = [c for c in REQUIRED_TARGET_COLS if c not in df.columns]
-    if faltando:
-        print(json.dumps({"erro": f"Colunas ausentes: {faltando}"}))
-        sys.exit(1)
-    return df
+def _is_id_col(name: str) -> bool:
+    low = name.lower()
+    return low == "id" or low.startswith("id_") or low.endswith("_id")
 
 
-def engenharia_features(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df["data_emissao"]    = pd.to_datetime(df["data_emissao"],    errors="coerce")
-    df["data_vencimento"] = pd.to_datetime(df["data_vencimento"], errors="coerce")
-
-    prazo_calc = (df["data_vencimento"] - df["data_emissao"]).dt.days
-    if "prazo_dias" not in df.columns:
-        df["prazo_dias"] = prazo_calc.fillna(30).clip(lower=1)
-    else:
-        df["prazo_dias"] = df["prazo_dias"].fillna(prazo_calc).fillna(30).clip(lower=1)
-
-    mes = df["data_emissao"].dt.month.fillna(6)
-    df["mes_sin"]            = np.sin(2 * np.pi * mes / 12)
-    df["mes_cos"]            = np.cos(2 * np.pi * mes / 12)
-    df["dia_semana_emissao"] = df["data_emissao"].dt.dayofweek.fillna(0)
-    df["valor_per_dia"]      = df["valor_titulo"] / df["prazo_dias"].clip(lower=1)
-    df["valor_fatura_ratio"] = (
-        df["valor_fatura"] / df["valor_titulo"].replace(0, np.nan)
-    ).fillna(1.0).clip(0, 5)
-
-    return df
+def detectar_colunas(df: pd.DataFrame):
+    binary, numeric = [], []
+    for col in df.columns:
+        if _is_id_col(col):
+            continue
+        series = df[col].dropna()
+        if series.empty:
+            continue
+        num = pd.to_numeric(series, errors="coerce")
+        if num.notna().sum() / len(series) < 0.8:
+            continue
+        uniq = set(num.dropna().unique())
+        if uniq <= {0, 1, 0.0, 1.0} and len(uniq) == 2:
+            binary.append(col)
+        elif len(uniq) > 2:
+            numeric.append(col)
+    return binary, numeric
 
 
-def codificar_categoricas(df: pd.DataFrame, encoders: dict | None = None):
-    df = df.copy()
-    if encoders is None:
+def preparar_features(df: pd.DataFrame, targets: list, encoders: dict | None = None):
+    feat_cols = [c for c in df.columns if c not in targets and not _is_id_col(c)]
+    out = pd.DataFrame(index=df.index)
+    fit_mode = encoders is None
+    if fit_mode:
         encoders = {}
-        for col in CATS_TO_ENCODE:
-            if col in df.columns:
+    used_names: list[str] = []
+
+    for col in feat_cols:
+        series = df[col]
+        num = pd.to_numeric(series, errors="coerce")
+        if num.notna().sum() / max(len(series), 1) >= 0.8:
+            med = float(num.median()) if fit_mode else encoders.get(col, {}).get("median", 0.0)
+            if fit_mode:
+                encoders[col] = {"type": "numeric", "median": med}
+            out[col] = num.fillna(med)
+            used_names.append(col)
+        else:
+            if fit_mode:
                 le = LabelEncoder()
-                df[f"{col}_enc"] = le.fit_transform(df[col].astype(str))
-                encoders[col] = le
-    else:
-        for col, le in encoders.items():
-            if col in df.columns:
-                df[f"{col}_enc"] = df[col].map(
-                    lambda x, le=le: le.transform([x])[0] if x in le.classes_ else -1
-                )
-    return df, encoders
+                le.fit(series.astype(str).fillna("__na__"))
+                encoders[col] = {"type": "cat", "le": le}
+            le = encoders.get(col, {}).get("le")
+            if le is None:
+                continue
+            enc_col = f"__enc__{col}"
+
+            def _tfm(x, _le=le):
+                s = str(x) if pd.notna(x) else "__na__"
+                return int(_le.transform([s])[0]) if s in _le.classes_ else -1
+
+            out[enc_col] = series.apply(_tfm)
+            used_names.append(col)
+
+    return out.fillna(0), used_names, encoders
 
 
-def preparar(df: pd.DataFrame, encoders=None):
-    df = engenharia_features(df)
-    df, encoders = codificar_categoricas(df, encoders)
-    return df, encoders
+def _fmt_num(v: float) -> str:
+    if abs(v) >= 1_000_000:
+        return f"{v/1_000_000:.1f}M"
+    if abs(v) >= 1_000:
+        return f"{v/1_000:.1f}k"
+    if abs(v) < 10:
+        return f"{v:.2f}"
+    return f"{v:.0f}"
 
 
-def colunas_validas(df: pd.DataFrame, candidatas: list) -> list:
-    return [c for c in candidatas if c in df.columns]
+def histograma(vals: np.ndarray, bins: int = HIST_BINS) -> list:
+    vals = vals[~np.isnan(vals)]
+    if len(vals) < 2:
+        return []
+    vmin, vmax = float(np.min(vals)), float(np.max(vals))
+    if vmin == vmax:
+        return [{"faixa": _fmt_num(vmin), "total": int(len(vals))}]
+    counts, edges = np.histogram(vals, bins=bins)
+    result = []
+    for i, count in enumerate(counts):
+        if count == 0:
+            continue
+        result.append({
+            "faixa": f"{_fmt_num(edges[i])}–{_fmt_num(edges[i+1])}",
+            "total": int(count),
+        })
+    return result
 
 
-# ── regressão ─────────────────────────────────────────────────────────────────
+def treinar(csv_path: str, output_json: bool):
+    try:
+        df = pd.read_csv(csv_path)
+    except Exception as e:
+        print(json.dumps({"erro": f"Erro ao ler CSV: {e}"}))
+        sys.exit(1)
 
-class ModelosLineares:
-    FEATURE_CANDIDATAS = {
-        "valor_fatura": BASE_FEATURES,
-        "valor_pago":   BASE_FEATURES + ["valor_fatura"],
-        "atraso_dias":  BASE_FEATURES + ["valor_fatura", "atrasou"],
-    }
+    if len(df) < MIN_ROWS:
+        print(json.dumps({"erro": f"CSV precisa de ao menos {MIN_ROWS} linhas para treinar modelos."}))
+        sys.exit(1)
 
-    def __init__(self):
-        self.modelos = {
-            t: RandomForestRegressor(
-                n_estimators=400, max_depth=16, min_samples_leaf=3,
-                max_features="sqrt", n_jobs=-1, random_state=42,
-            )
-            for t in self.FEATURE_CANDIDATAS
-        }
-        self.encoders       = None
-        self._features_used = {}
+    binary_cols, numeric_cols = detectar_colunas(df)
+    cls_targets = binary_cols[:MAX_CLS_TARGETS]
+    reg_targets = numeric_cols[:MAX_REG_TARGETS]
+    all_targets = cls_targets + reg_targets
 
-    def fit(self, df: pd.DataFrame):
-        df, self.encoders = preparar(df)
-        for alvo, candidatas in self.FEATURE_CANDIDATAS.items():
-            cols = colunas_validas(df, candidatas)
-            self._features_used[alvo] = cols
-            self.modelos[alvo].fit(df[cols].fillna(0).values, df[alvo].fillna(0).values)
-        return self
+    if not all_targets:
+        print(json.dumps({"erro": "Nenhuma coluna numérica ou binária encontrada para treinar modelos."}))
+        sys.exit(1)
 
-    def predict(self, df: pd.DataFrame) -> dict:
-        df, _ = preparar(df, self.encoders)
-        return {
-            alvo: self.modelos[alvo].predict(df[cols].fillna(0).values)
-            for alvo, cols in self._features_used.items()
-        }
-
-    def avaliar(self, df: pd.DataFrame) -> dict:
-        preds = self.predict(df)
-        return {
-            alvo: {
-                "MAE": round(float(mean_absolute_error(df[alvo].fillna(0).values, preds[alvo])), 4),
-                "R2":  round(float(r2_score(df[alvo].fillna(0).values, preds[alvo])), 4),
-            }
-            for alvo in self._features_used
-        }
-
-    def salvar(self):
-        os.makedirs(MODEL_DIR, exist_ok=True)
-        joblib.dump(self, os.path.join(MODEL_DIR, "lineares.pkl"))
-
-    @classmethod
-    def carregar(cls):
-        return joblib.load(os.path.join(MODEL_DIR, "lineares.pkl"))
-
-
-# ── classificação ─────────────────────────────────────────────────────────────
-
-class ModelosLogisticos:
-    FEATURE_CANDIDATAS = BASE_FEATURES + ["valor_fatura"]
-    ALVOS              = ["atrasou", "cancelou", "bloqueado"]
-
-    def __init__(self):
-        self.modelos = {
-            t: HistGradientBoostingClassifier(
-                max_iter=500, max_depth=8, learning_rate=0.05,
-                min_samples_leaf=20, l2_regularization=0.1, random_state=42,
-            )
-            for t in self.ALVOS
-        }
-        self.encoders       = None
-        self._features_used = []
-
-    def fit(self, df: pd.DataFrame):
-        df, self.encoders   = preparar(df)
-        self._features_used = colunas_validas(df, self.FEATURE_CANDIDATAS)
-        X = df[self._features_used].fillna(0).values
-        for alvo in self.ALVOS:
-            y  = df[alvo].astype(int).values
-            sw = compute_sample_weight("balanced", y)
-            self.modelos[alvo].fit(X, y, sample_weight=sw)
-        return self
-
-    def predict(self, df: pd.DataFrame) -> dict:
-        df, _ = preparar(df, self.encoders)
-        X = df[self._features_used].fillna(0).values
-        return {
-            **{f"{a}_classe": self.modelos[a].predict(X)            for a in self.ALVOS},
-            **{f"{a}_proba":  self.modelos[a].predict_proba(X)[:,1] for a in self.ALVOS},
-        }
-
-    def avaliar(self, df: pd.DataFrame) -> dict:
-        preds = self.predict(df)
-        resultado = {}
-        for alvo in self.ALVOS:
-            y_true = df[alvo].astype(int).values
-            y_pred = preds[f"{alvo}_classe"]
-            rep = classification_report(y_true, y_pred, output_dict=True, zero_division=0)
-            resultado[alvo] = {
-                "AUC_ROC":   round(float(roc_auc_score(y_true, preds[f"{alvo}_proba"])), 4),
-                "precision": round(float(rep["weighted avg"]["precision"]), 4),
-                "recall":    round(float(rep["weighted avg"]["recall"]), 4),
-                "f1":        round(float(rep["weighted avg"]["f1-score"]), 4),
-            }
-        return resultado
-
-    def salvar(self):
-        os.makedirs(MODEL_DIR, exist_ok=True)
-        joblib.dump(self, os.path.join(MODEL_DIR, "logisticos.pkl"))
-
-    @classmethod
-    def carregar(cls):
-        return joblib.load(os.path.join(MODEL_DIR, "logisticos.pkl"))
-
-
-# ── treinar ───────────────────────────────────────────────────────────────────
-
-def modo_treinar(csv_path: str, output_json: bool):
-    df = carregar_csv(csv_path)
     treino, teste = train_test_split(df, test_size=0.2, random_state=42)
 
-    lin = ModelosLineares().fit(treino)
-    lin_metrics = lin.avaliar(teste)
-    lin.salvar()
+    X_tr, feat_names, encoders = preparar_features(treino, all_targets)
+    X_te, _, _                 = preparar_features(teste,  all_targets, encoders)
+    X_all, _, _                = preparar_features(df,     all_targets, encoders)
 
-    log = ModelosLogisticos().fit(treino)
-    log_metrics = log.avaliar(teste)
-    log.salvar()
+    res_reg: dict = {}
+    res_cls: dict = {}
+
+    # ── regressão ─────────────────────────────────────────────────────────────
+    for col in reg_targets:
+        y_tr  = pd.to_numeric(treino[col], errors="coerce").fillna(0).values
+        y_te  = pd.to_numeric(teste[col],  errors="coerce").fillna(0).values
+
+        if len(np.unique(y_tr)) < 2:
+            continue
+
+        mdl = RandomForestRegressor(
+            n_estimators=200, max_depth=10, min_samples_leaf=5,
+            max_features="sqrt", n_jobs=-1, random_state=42,
+        )
+        mdl.fit(X_tr.values, y_tr)
+
+        preds_te  = mdl.predict(X_te.values)
+        preds_all = mdl.predict(X_all.values)
+
+        # comparativo real vs previsto (teste, max 60 pontos)
+        sample_idx = np.random.default_rng(42).choice(len(y_te), min(60, len(y_te)), replace=False)
+        comparativo = [
+            {"real": round(float(y_te[i]), 2), "previsto": round(float(preds_te[i]), 2)}
+            for i in sorted(sample_idx)
+        ]
+
+        res_reg[col] = {
+            "MAE":             round(float(mean_absolute_error(y_te, preds_te)), 4),
+            "R2":              round(float(r2_score(y_te, preds_te)), 4),
+            "media_prevista":  round(float(np.mean(preds_all)), 2),
+            "min_previsto":    round(float(np.min(preds_all)), 2),
+            "max_previsto":    round(float(np.max(preds_all)), 2),
+            "total_registros": int(len(preds_all)),
+            "distribuicao":    histograma(preds_all),
+            "comparativo":     comparativo,
+        }
+
+    # ── classificação ─────────────────────────────────────────────────────────
+    for col in cls_targets:
+        y_tr  = pd.to_numeric(treino[col], errors="coerce").fillna(0).astype(int).values
+        y_te  = pd.to_numeric(teste[col],  errors="coerce").fillna(0).astype(int).values
+
+        if len(np.unique(y_tr)) < 2:
+            continue
+
+        sw = compute_sample_weight("balanced", y_tr)
+        mdl = HistGradientBoostingClassifier(
+            max_iter=300, max_depth=6, learning_rate=0.05,
+            min_samples_leaf=10, l2_regularization=0.1, random_state=42,
+        )
+        mdl.fit(X_tr.values, y_tr, sample_weight=sw)
+
+        y_pred  = mdl.predict(X_te.values)
+        y_proba = mdl.predict_proba(X_te.values)[:, 1]
+        preds_all = mdl.predict(X_all.values)
+
+        rep = classification_report(y_te, y_pred, output_dict=True, zero_division=0)
+        try:
+            auc = float(roc_auc_score(y_te, y_proba))
+        except Exception:
+            auc = 0.5
+
+        positivos = int(np.sum(preds_all == 1))
+        negativos = int(np.sum(preds_all == 0))
+        total     = positivos + negativos
+
+        res_cls[col] = {
+            "AUC_ROC":        round(auc, 4),
+            "precision":      round(float(rep["weighted avg"]["precision"]), 4),
+            "recall":         round(float(rep["weighted avg"]["recall"]), 4),
+            "f1":             round(float(rep["weighted avg"]["f1-score"]), 4),
+            "positivos":      positivos,
+            "negativos":      negativos,
+            "total_registros": total,
+            "pct_positivos":  round(positivos / total * 100, 1) if total else 0,
+        }
+
+    clean_names = [n.replace("__enc__", "") if n.startswith("__enc__") else n for n in feat_names]
+
+    result = {
+        "regressao":       res_reg,
+        "classificacao":   res_cls,
+        "features_usadas": clean_names,
+        "linhas_treino":   len(treino),
+        "linhas_teste":    len(teste),
+    }
 
     if output_json:
-        print(json.dumps({"lineares": lin_metrics, "logisticos": log_metrics}))
+        print(json.dumps(result))
     else:
-        print("=" * 55)
-        print("REGRESSAO (Random Forest)")
-        print("=" * 55)
-        for alvo, m in lin_metrics.items():
-            print(f"  {alvo:<18}  MAE={m['MAE']:.4f}   R2={m['R2']:.4f}")
-
-        print("\n" + "=" * 55)
-        print("CLASSIFICACAO (HistGradientBoosting + balanced)")
-        print("=" * 55)
-        for alvo, m in log_metrics.items():
-            print(f"  {alvo:<12}  AUC={m['AUC_ROC']:.4f}  F1={m['f1']:.4f}  Recall={m['recall']:.4f}")
-
-        print(f"\nModelos salvos em '{MODEL_DIR}/'")
+        print("=" * 60)
+        print(f"Treino: {len(treino)} | Teste: {len(teste)}")
+        if res_reg:
+            print("\nREGRESSAO:")
+            for col, m in res_reg.items():
+                print(f"  {col:<22} MAE={m['MAE']:.2f}  R2={m['R2']:.3f}  média_prevista={m['media_prevista']:.2f}")
+        if res_cls:
+            print("\nCLASSIFICACAO:")
+            for col, m in res_cls.items():
+                print(f"  {col:<22} AUC={m['AUC_ROC']:.3f}  +:{m['positivos']}({m['pct_positivos']}%)  -:{m['negativos']}")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Modelos de IA para ISP")
-    parser.add_argument("--csv",  default=DEFAULT_CSV)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--csv",  required=True)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    modo_treinar(args.csv, args.json)
+    treinar(args.csv, args.json)
 
 
 if __name__ == "__main__":
