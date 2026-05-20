@@ -64,8 +64,11 @@ pi-5-semestre/
 ├── modelo_isp.py           # Motor de IA (regressão + classificação)
 ├── requirements.txt        # Dependências Python
 ├── package.json            # Dependências Node.js
-├── dev.db                  # Banco SQLite local
-└── isp_historico.db        # Banco de histórico de dados
+├── pnpm-lock.yaml          # Lockfile (use pnpm, não npm)
+├── .env.example            # Modelo de variáveis de ambiente
+├── prisma.config.ts        # URL do banco para o Prisma 7
+├── dev.db                  # SQLite do Prisma (criado no db:push)
+└── isp_historico.db        # SQLite do histórico de CSVs (criado ao usar a API)
 ```
 
 ---
@@ -73,34 +76,95 @@ pi-5-semestre/
 ## ⚙️ Como Rodar
 
 ### Pré-requisitos
-- Node.js 20+
-- Python 3.10+
-- pip
 
-### 1. Instale as dependências
+| Ferramenta | Versão |
+|------------|--------|
+| [Node.js](https://nodejs.org/) | 20+ |
+| [pnpm](https://pnpm.io/installation) | 10+ (`corepack enable` ou `npm i -g pnpm`) |
+| [Python](https://www.python.org/) | 3.10+ |
+| pip | incluso no Python |
+
+> Use **pnpm** neste projeto (`pnpm-lock.yaml`). Evite `npm install` para não misturar lockfiles.
+
+### 1. Clone e entre na pasta
 
 ```bash
-# Dependências do Next.js
-npm install
+git clone <url-do-repositorio>
+cd pi-5-semestre
+```
 
-# Dependências do Python
+### 2. Variáveis de ambiente
+
+```powershell
+# Windows (PowerShell)
+Copy-Item .env.example .env
+```
+
+```bash
+# Linux / macOS
+cp .env.example .env
+```
+
+Edite `.env` se precisar:
+
+| Variável | Uso |
+|----------|-----|
+| `DATABASE_URL` | Prisma (`db push` / `generate`) → arquivo `dev.db` |
+| `SQLITE_HISTORICO_PATH` | API de histórico → `isp_historico.db` |
+| `PYTHON_PATH` | Comando Python (`py` no Windows, `python3` no Linux/macOS) |
+
+### 3. Dependências Node (pnpm)
+
+```bash
+pnpm install
+```
+
+O `pnpm install` já roda `prisma generate` (script `postinstall`). Pacotes nativos `better-sqlite3` e `sharp` são compilados automaticamente via `onlyBuiltDependencies` no `package.json`.
+
+> Se aparecer aviso de `prebuild-install@7.1.3` **deprecated**, é só informativo (subdependência do `better-sqlite3`), não impede a instalação.
+
+### 4. Dependências Python
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Configure o banco de dados
+Aguarde o comando terminar **sem** pressionar Ctrl+C (mensagem `Operation cancelled by user` no final costuma ser interrupção acidental, não falha de instalação).
+
+### 5. Banco de dados (Prisma)
 
 ```bash
-npx prisma generate
-npx prisma db push
+pnpm db:setup
 ```
 
-### 3. Rode o servidor de desenvolvimento
+Equivale a `prisma generate` + `prisma db push`. Cria/atualiza `dev.db` conforme `prisma/schema.prisma`.
+
+### 6. Servidor de desenvolvimento
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000) no navegador.
+Acesse [http://localhost:3000](http://localhost:3000).
+
+### Resumo (copiar e colar)
+
+```bash
+cp .env.example .env          # ou Copy-Item no PowerShell
+pnpm install
+pip install -r requirements.txt
+pnpm db:setup
+pnpm dev
+```
+
+### Problemas comuns
+
+| Sintoma | Solução |
+|---------|---------|
+| `datasource.url property is required` | Crie `.env` a partir de `.env.example` |
+| `Ignored build scripts: better-sqlite3` | Rode `pnpm install` de novo (já configurado no `package.json`) |
+| Modelo de IA não roda na API | Ajuste `PYTHON_PATH` no `.env` (`py` vs `python3`) |
+| `prebuild-install` deprecated | Pode ignorar; vem do `better-sqlite3` |
 
 ---
 
@@ -133,7 +197,7 @@ O modelo detecta automaticamente colunas numéricas (regressão) e binárias (cl
 O projeto pode ser publicado na [Vercel](https://vercel.com) com um único comando:
 
 ```bash
-vercel deploy
+pnpm exec vercel deploy
 ```
 
 ---

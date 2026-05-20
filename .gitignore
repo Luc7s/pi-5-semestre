@@ -2,6 +2,8 @@
 .next/
 .env
 .env.local
+*.db
+*.db-journal
 *.pkl
 *.joblib
 *.h5

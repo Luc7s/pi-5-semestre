@@ -1,7 +1,10 @@
 import Database from "better-sqlite3"
 import path from "path"
 
-const DB_PATH = path.join(process.cwd(), "isp_historico.db")
+const DB_PATH = path.join(
+  process.cwd(),
+  process.env.SQLITE_HISTORICO_PATH ?? "isp_historico.db"
+)
 
 let _db: ReturnType<typeof Database> | null = null
 
